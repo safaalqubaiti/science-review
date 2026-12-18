@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مغامرة المراجعة الكبرى · الصف الخامس</title>
+<meta name="claude:search" content="لعبة مراجعة تفاعلية باللغة العربية لعلوم الصف الخامس الابتدائي تغطي التكاثر ودورات الحياة وبنية الأرض والزلازل والبراكين والتجوية والتعرية والتربة. يتنقل اللاعب بين كوكبين، يتعلم ببطاقات مصورة متحركة ثم يلعب مرحلة قفز ومغامرات بشخصية يختارها يجمع فيها مفاتيح بوابة الهروب بالإجابة عن الأسئلة، وسباق أسئلة وترتيبًا وتصنيفًا ومطابقة وتحدي زعيم، فرديًا أو بتنافس خمس مجموعات. تصميم فضائي ملون يشبه ألعاب المنصات والمسابقات الصفية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky:#0b1446;--sky2:#16246b;--ink:#fff;--card:#fff;--cink:#1a1840;--pink:#ff4fa3;--yel:#ffd23f;--teal:#19d3c5;--org:#ff8a3d;--blue:#3d7bff;--red:#ff4b5c;--grn:#2ed47a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:500 20px/1.5 "Baloo Bhaijaan 2",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:4px solid var(--yel);outline-offset:3px}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:8px 28px;border-radius:20px;font-weight:800;font-size:24px;background:var(--yel);color:#2a1a00;box-shadow:0 6px 0 #c99a00;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c99a00}
+.btn.pk{background:var(--pink);color:#fff;box-shadow:0 6px 0 #b8216f}.btn.tl{background:var(--teal);color:#05302c;box-shadow:0 6px 0 #0f8f86}.btn.gh{background:rgba(255,255,255,.14);color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.screen{display:none;min-height:100vh;padding:16px clamp(12px,3vw,36px) 40px;position:relative;z-index:1}
+.screen.on{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+@keyframes tw{50%{opacity:.25}}
+@keyframes breathe{50%{transform:scale(1.08)}}
+.shake{animation:shake .4s}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s infinite}
+#sky .neb1{position:absolute;width:60vmax;height:60vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,79,163,.22),transparent 65%);top:-20vmax;left:-20vmax}
+#sky .neb2{position:absolute;width:55vmax;height:55vmax;border-radius:50%;background:radial-gradient(circle,rgba(25,211,197,.18),transparent 65%);bottom:-22vmax;right:-15vmax}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.topbar .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:999px;padding:6px 16px;font-weight:800;font-size:20px}
+.ib{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:24px}
+.ib svg{width:28px;height:28px}
+#teams{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+#teams .tm{flex:1 1 130px;border-radius:16px;padding:6px 12px;background:rgba(255,255,255,.1);border:3px solid transparent;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:19px;transition:.2s}
+#teams .tm.cur{border-color:var(--yel);transform:scale(1.05);background:rgba(255,255,255,.2)}
+#teams .tm b{font-size:24px}
+@media(max-width:600px){#teams .tm{flex:1 1 30%;font-size:14px;padding:4px 8px;line-height:1.2}#teams .tm b{font-size:18px}}
+</style>
+<div id="sky"><div class="neb1"></div><div class="neb2"></div></div>
+
+<!-- HOME -->
+<style>
+#home .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;max-width:1240px;margin:0 auto;min-height:calc(100vh - 60px)}
+#home h1{font-size:clamp(44px,6.5vw,86px);line-height:1.02;text-shadow:0 6px 0 rgba(0,0,0,.25)}
+#home h1 span{color:var(--yel)}
+#home .sub{font-size:clamp(20px,2.2vw,28px);opacity:.9;margin:10px 0 22px}
+#home .credit{display:inline-flex;flex-wrap:wrap;gap:6px 18px;align-items:center;background:rgba(255,255,255,.12);border:2px solid rgba(255,210,63,.6);border-radius:18px;padding:8px 20px;margin:0 0 20px;font-size:clamp(20px,2vw,25px)}
+#home .credit b{color:var(--yel)}
+#home .tags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+#home .tags span{padding:6px 18px;border-radius:999px;font-weight:800;font-size:20px;color:#1a1840}
+.robo{width:100%;max-width:460px;margin:auto;display:block;animation:float 4s ease-in-out infinite}
+.setup{background:rgba(255,255,255,.1);border-radius:26px;padding:18px;margin-bottom:20px}
+.seg{display:flex;gap:8px;background:rgba(0,0,0,.25);padding:6px;border-radius:18px}
+.seg button{flex:1;min-height:52px;border-radius:14px;font-weight:800;font-size:22px}
+.seg button.on{background:var(--pink)}
+#tnames{display:none;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+#tnames.on{display:grid}
+#tnames input{width:100%;min-height:50px;border-radius:14px;border:0;padding:4px 14px;font-weight:800;font-size:19px;color:#1a1840}
+.opts{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:19px}
+.opts label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.opts input{width:24px;height:24px;accent-color:var(--pink)}
+@media(max-width:820px){#home .hero{grid-template-columns:1fr;text-align:center}#home .tags{justify-content:center}.robo{max-width:260px;order:-1}}
+</style>
+<section id="home" class="screen on">
+ <div class="hero">
+  <div>
+   <h1>مغامرة <span>المراجعة</span> الكبرى</h1>
+   <p class="sub">مراجعة الفصلين الرابع والخامس · علوم الصف الخامس</p>
+   <div class="credit"><span>إعداد: <b>أ. صفاء القبيطي</b></span><span>مدرسة هاجر الابتدائية للبنات</span></div>
+   <div class="tags"><span style="background:var(--grn)">الآباء والأبناء</span><span style="background:var(--org)">سطح الأرض المتغيّر</span></div>
+   <div class="setup">
+    <div class="seg" role="tablist"><button id="mSolo" class="on">لعب فردي / للصف</button><button id="mTeam">تحدي المجموعات</button></div>
+    <div id="tnames"></div>
+    <div class="opts"><label><input type="checkbox" id="optTimer" checked> مؤقت للأسئلة</label><label><input type="checkbox" id="optSound" checked> المؤثرات الصوتية</label></div>
+   </div>
+   <button class="btn gh fsb2" id="fsHome" style="margin-inline-end:10px">ملء الشاشة</button><button class="btn pk" id="goStart" style="font-size:30px;min-height:72px;padding:8px 44px">ابدئي المغامرة</button>
+  </div>
+  <svg class="robo" viewBox="0 0 300 320" aria-label="الروبوت نور مرشدة الرحلة">
+   <ellipse cx="150" cy="300" rx="90" ry="12" fill="rgba(0,0,0,.3)"/>
+   <rect x="138" y="18" width="24" height="34" rx="8" fill="#c9d4ff"/><circle cx="150" cy="16" r="14" fill="var(--pink)"><animate attributeName="r" values="12;16;12" dur="1.5s" repeatCount="indefinite"/></circle>
+   <rect x="52" y="48" width="196" height="150" rx="60" fill="#f2f5ff"/>
+   <rect x="72" y="70" width="156" height="100" rx="44" fill="#1a2266"/>
+   <g fill="#7ff7ec"><ellipse cx="118" cy="116" rx="16" ry="20"><animate attributeName="ry" values="20;20;2;20" keyTimes="0;.9;.95;1" dur="4s" repeatCount="indefinite"/></ellipse><ellipse cx="182" cy="116" rx="16" ry="20"><animate attributeName="ry" values="20;20;2;20" keyTimes="0;.9;.95;1" dur="4s" repeatCount="indefinite"/></ellipse></g>
+   <path d="M128 146q22 16 44 0" stroke="#7ff7ec" stroke-width="7" fill="none" stroke-linecap="round"/>
+   <circle cx="92" cy="146" r="9" fill="var(--pink)" opacity=".6"/><circle cx="208" cy="146" r="9" fill="var(--pink)" opacity=".6"/>
+   <rect x="86" y="196" width="128" height="86" rx="34" fill="#f2f5ff"/>
+   <circle cx="150" cy="236" r="22" fill="var(--yel)"/><path d="M150 222l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#fff"/>
+   <rect x="34" y="204" width="44" height="22" rx="11" fill="#c9d4ff" transform="rotate(-30 56 215)"/><rect x="222" y="204" width="44" height="22" rx="11" fill="#c9d4ff" transform="rotate(30 244 215)"/>
+   <rect x="104" y="276" width="30" height="24" rx="10" fill="#c9d4ff"/><rect x="166" y="276" width="30" height="24" rx="10" fill="#c9d4ff"/>
+  </svg>
+ </div>
+</section>
+
+<!-- MAP -->
+<style>
+#map h2{font-size:clamp(32px,4.4vw,52px);text-align:center;margin:6px 0 4px}
+#map .lead{text-align:center;font-size:22px;opacity:.85;margin:0 0 18px}
+.planets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.5vw,32px);max-width:1240px;margin:0 auto}
+.planet{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 8px;border-radius:30px;transition:transform .2s}
+.planet:hover{transform:translateY(-6px)}
+.orb{width:min(30vw,250px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;animation:float 5s ease-in-out infinite}
+.orb::after{content:"";position:absolute;inset:-14%;border:4px dashed rgba(255,255,255,.35);border-radius:50%;animation:spin 30s linear infinite}
+.orb svg{width:52%;height:52%}
+.planet h3{font-size:clamp(24px,2.8vw,36px)}
+.planet .st{font-size:24px;letter-spacing:2px;color:var(--yel)}
+.p-space{background:radial-gradient(circle at 32% 28%,#a4ecff,#2f7cf0 55%,#1a2d8f);box-shadow:0 0 60px rgba(61,123,255,.6),inset -24px -24px 0 rgba(0,0,0,.18)}
+.p-body{background:radial-gradient(circle at 32% 28%,#ffc2df,#ff4fa3 55%,#a81565);box-shadow:0 0 60px rgba(255,79,163,.55),inset -24px -24px 0 rgba(0,0,0,.18)}
+.p-life{background:radial-gradient(circle at 32% 28%,#c8ffd8,#2ed47a 55%,#11804a);box-shadow:0 0 60px rgba(46,212,122,.5),inset -24px -24px 0 rgba(0,0,0,.18)}
+.p-earth{background:radial-gradient(circle at 32% 28%,#ffd2a8,#ff8a3d 55%,#a8401a);box-shadow:0 0 60px rgba(255,138,61,.55),inset -24px -24px 0 rgba(0,0,0,.18)}
+.p-food{background:radial-gradient(circle at 32% 28%,#fff1a8,#ffb21f 55%,#d0620a);box-shadow:0 0 60px rgba(255,210,63,.5),inset -24px -24px 0 rgba(0,0,0,.18)}
+.boss-wide{display:flex;align-items:center;justify-content:center;gap:16px;max-width:760px;margin:26px auto 0;padding:16px 22px;border-radius:26px;background:linear-gradient(90deg,var(--red),var(--org));font-weight:800;font-size:clamp(22px,2.6vw,32px);box-shadow:0 8px 0 #a3202c;width:100%}
+.boss-wide svg{width:54px;height:54px;flex:none}
+@media(max-width:700px){.planets{grid-template-columns:1fr}.planet{flex-direction:row;justify-content:flex-start;gap:18px;background:rgba(255,255,255,.08)}.orb{width:110px}.planet>div{text-align:start}}
+</style>
+<section id="map" class="screen">
+ <div class="topbar"><button class="ib" data-go="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg></button><span class="sp"></span><span class="chip" id="coinChip"></span><button class="ib" id="sndBtn" aria-label="الصوت"></button><button class="ib fsb" aria-label="ملء الشاشة"></button></div>
+ <div id="teamsMap"></div>
+ <h2>اختاري كوكبًا لتبدأ الرحلة</h2>
+ <p class="lead" id="mapTip">في كل كوكب: تعلّمي أولًا ثم العبي التحديات واجمعي النجوم</p>
+ <div class="planets" id="planets"></div>
+ <button class="boss-wide" id="grandBtn"><svg viewBox="0 0 64 64"><path d="M8 46l6-28 12 14 6-20 6 20 12-14 6 28z" fill="var(--yel)" stroke="#7a4b00" stroke-width="3" stroke-linejoin="round"/><rect x="8" y="46" width="48" height="8" rx="3" fill="var(--yel)" stroke="#7a4b00" stroke-width="3"/></svg>التحدي الكبير: أسئلة من الفصلين</button>
+ <p style="text-align:center;margin:22px 0 0;font-size:20px;opacity:.85">إعداد: أ. صفاء القبيطي · مدرسة هاجر الابتدائية للبنات</p>
+</section>
+
+<!-- WORLD -->
+<style>
+#world .head{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto 18px}
+#world .head .orb{width:120px;flex:none;animation:none}
+#world .head .orb::after{display:none}
+#world h2{font-size:clamp(32px,4.4vw,54px)}
+#world .head p{margin:2px 0 0;font-size:22px;opacity:.85}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;max-width:1240px;margin:0 auto}
+.stage{display:flex;align-items:center;gap:16px;text-align:start;padding:18px;border-radius:24px;background:#fff;color:var(--cink);box-shadow:0 8px 0 rgba(0,0,0,.25);transition:transform .15s;min-height:120px}
+.stage:hover{transform:translateY(-4px)}
+.stage .ic{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;flex:none}
+.stage .ic svg{width:46px;height:46px}
+.stage h3{font-size:27px}
+.stage p{margin:0;font-size:18px;opacity:.75;line-height:1.3}
+.stage .s{color:#f0a500;font-size:22px;letter-spacing:2px}
+.stage.first{grid-column:1/-1;background:var(--yel)}
+.stage.feat{grid-column:1/-1;background:linear-gradient(90deg,#ff4fa3,#ff8a3d);color:#fff;min-height:140px}.stage.feat h3{font-size:34px}.stage.feat p{opacity:.95}.stage.feat .s{color:#fff}.stage.feat .ic{background:#2a1a50!important}
+</style>
+<section id="world" class="screen">
+ <div class="topbar"><button class="ib" data-go="map" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 4l8 8-8 8-2-2 6-6-6-6z"/></svg></button><span class="sp"></span><span class="chip" id="coinChip2"></span><button class="ib fsb" aria-label="ملء الشاشة"></button></div>
+ <div class="head"><div class="orb" id="wOrb"></div><div><h2 id="wName"></h2><p id="wDesc"></p></div></div>
+ <div class="stages" id="stages"></div>
+</section>
+
+<!-- LEARN -->
+<style>
+#learn .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;padding:6px 4px 16px;scrollbar-width:none;max-width:1240px;margin:0 auto}
+#learn .track::-webkit-scrollbar{display:none}
+.lcard{flex:0 0 100%;scroll-snap-align:center;background:#fff;color:var(--cink);border-radius:32px;padding:clamp(16px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(14px,3vw,36px);align-items:center;min-height:min(68vh,560px)}
+.lcard .art{background:var(--sky);border-radius:26px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.lcard .art svg{width:100%;height:100%}
+.lcard .art.food{background:#fff6d6;font-size:clamp(44px,6vw,74px);grid-template-columns:repeat(3,1fr);gap:4px;padding:10px;text-align:center;line-height:1.2}
+.lcard .art.food small{display:block;font-size:16px;font-weight:800;color:var(--cink)}
+.lcard .n{display:inline-block;background:var(--pink);color:#fff;border-radius:999px;padding:2px 16px;font-weight:800;font-size:18px;margin-bottom:8px}
+.lcard h3{font-size:clamp(30px,3.6vw,46px);margin-bottom:10px;color:#2a2a8a}
+.lcard ul{margin:0;padding-inline-start:26px;font-size:clamp(21px,2.2vw,27px);line-height:1.55}
+.lcard li{margin-bottom:6px}
+.lcard b{color:#d6247f}
+.lnav{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.3)}.dots i.on{background:var(--yel);width:30px;border-radius:6px}
+@media(max-width:780px){.lcard{grid-template-columns:1fr;min-height:0}.lcard .art{aspect-ratio:16/10}}
+</style>
+<section id="learn" class="screen">
+ <div class="topbar"><button class="ib" id="learnBack" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 4l8 8-8 8-2-2 6-6-6-6z"/></svg></button><h2 id="learnTitle" style="font-size:clamp(24px,3vw,36px)"></h2><span class="sp"></span><button class="ib fsb" aria-label="ملء الشاشة"></button></div>
+ <div class="track" id="track"></div>
+ <div class="lnav"><button class="btn gh" id="lPrev">السابق</button><div class="dots" id="dots"></div><button class="btn" id="lNext">التالي</button></div>
+</section>
+
+<!-- PLAY -->
+<style>
+#play .hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:1240px;margin:0 auto 10px}
+.bar{flex:1 1 200px;height:18px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--yel));border-radius:9px;transition:width .4s}
+.hearts{font-size:28px;color:var(--red);letter-spacing:2px}
+.ring{width:64px;height:64px;position:relative;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px}
+.turn{max-width:1240px;margin:0 auto 10px;text-align:center;font-size:clamp(22px,2.6vw,30px);font-weight:800;padding:6px;border-radius:16px}
+.qbox{max-width:1240px;margin:0 auto;background:#fff;color:var(--cink);border-radius:30px;padding:clamp(18px,3vw,34px);text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.qbox .kind{display:inline-block;border-radius:999px;padding:2px 18px;font-weight:800;font-size:19px;color:#fff;background:var(--blue);margin-bottom:10px}
+.qbox .q{font-size:clamp(28px,3.6vw,46px);font-weight:800;line-height:1.3}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1240px;margin:16px auto 0}
+.ans{min-height:96px;border-radius:24px;padding:12px 18px;font-weight:800;font-size:clamp(23px,2.7vw,34px);line-height:1.25;color:#fff;display:flex;align-items:center;gap:14px;text-align:start;box-shadow:0 7px 0 rgba(0,0,0,.3);transition:transform .1s,opacity .2s}
+.ans:active{transform:translateY(4px)}
+.ans .sh{width:46px;height:46px;flex:none}
+.ans:nth-child(1){background:#e8344e}.ans:nth-child(2){background:#2f6fe4}.ans:nth-child(3){background:#e0a000}.ans:nth-child(4){background:#1fa25a}
+.answers.tf .ans:nth-child(1){background:#1fa25a}.answers.tf .ans:nth-child(2){background:#e8344e}
+.ans.dim{opacity:.35}.ans.ok{outline:6px solid #fff;box-shadow:0 0 0 12px var(--grn)}.ans.bad{outline:6px solid #fff;box-shadow:0 0 0 12px var(--red)}
+.fb{max-width:1240px;margin:16px auto 0;border-radius:24px;padding:16px 20px;display:none;align-items:center;gap:16px;flex-wrap:wrap;font-size:clamp(21px,2.3vw,28px)}
+.fb.on{display:flex;animation:pop .3s}
+.fb.good{background:var(--grn);color:#043218}.fb.bad{background:#ffe1e5;color:#7a0f1c}
+.fb .t{flex:1 1 300px}.fb h3{font-size:clamp(26px,3vw,36px)}
+@media(max-width:640px){.answers{grid-template-columns:1fr}.ans{min-height:76px}}
+/* order / sort / match */
+.slots{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+.slot{min-width:140px;min-height:84px;border-radius:20px;border:4px dashed #b9bde6;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 10px;font-weight:800;font-size:22px;position:relative}
+.slot .num{position:absolute;top:-14px;inset-inline-start:-10px;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-size:18px;display:grid;place-items:center}
+.slot.fill{border-style:solid;border-color:var(--blue);background:#eef3ff}
+.slot.ok{border-color:var(--grn);background:#dcfbe9}.slot.bad{border-color:var(--red);background:#ffe1e5}
+.pool{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
+.tile{min-height:76px;min-width:120px;border-radius:20px;background:var(--sky2);color:#fff;padding:8px 18px;font-weight:800;font-size:clamp(21px,2.4vw,28px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 6px 0 rgba(0,0,0,.3);transition:transform .15s}
+.tile.sel{background:var(--pink);transform:scale(1.08)}
+.tile.gone{visibility:hidden}
+.tile .em{font-size:44px;line-height:1}
+.tile svg,.slot svg{width:56px;height:56px}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:18px}
+.bin{border-radius:24px;padding:12px;min-height:150px;color:#fff;display:flex;flex-direction:column;gap:6px;align-items:center;box-shadow:0 7px 0 rgba(0,0,0,.25);transition:transform .15s}
+.bin h4{margin:0;font-size:clamp(22px,2.4vw,28px)}
+.bin .in{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.bin .in span{background:rgba(255,255,255,.9);color:var(--cink);border-radius:12px;padding:2px 10px;font-size:18px;font-weight:800}
+.bin.hint{transform:scale(1.04);outline:4px solid var(--yel)}
+.mcols{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;margin-top:16px}
+.mcols>div{display:flex;flex-direction:column;gap:10px}
+.mi{min-height:74px;border-radius:18px;padding:8px 16px;font-weight:800;font-size:clamp(19px,2.2vw,26px);line-height:1.3;background:#eef0ff;color:var(--cink);border:4px solid #d4d8ff;text-align:center;transition:.15s}
+.mi.term{background:var(--sky2);color:#fff;border-color:var(--sky2)}
+.mi.sel{border-color:var(--pink);background:#ffe0f0;color:var(--cink);transform:scale(1.03)}
+.mi.done{background:#dcfbe9;border-color:var(--grn);color:#0b5a2f;pointer-events:none}
+.ctrl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.inst{font-size:20px;opacity:.75;margin-top:4px}
+</style>
+<section id="play" class="screen">
+ <div class="hud"><button class="ib" id="quit" aria-label="خروج"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 14-2 2L4 6zM18 4l2 2L6 20l-2-2z"/></svg></button><span class="chip" id="pScore">0</span><div class="bar"><i id="prog"></i></div><span class="hearts" id="hearts"></span><span class="chip" id="streak" hidden></span><button class="ib fsb" aria-label="ملء الشاشة"></button><div class="ring" id="ring" hidden><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" stroke="rgba(255,255,255,.2)" stroke-width="7" fill="none"/><circle id="ringC" cx="32" cy="32" r="27" stroke="var(--yel)" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="0"/></svg><b id="ringT"></b></div></div>
+ <div id="teamsPlay"></div>
+ <div class="turn" id="turn" hidden></div>
+ <div id="stageArea"></div>
+ <div class="fb" id="fb"><div class="t"><h3 id="fbH"></h3><div id="fbT"></div></div><button class="btn pk" id="nextBtn">التالي</button></div>
+</section>
+
+
+<!-- JUMP -->
+<style>
+#jump{padding-top:10px}
+#jwrap{position:relative;max-width:1240px;margin:0 auto;display:flex;justify-content:center}
+#jcv{display:block;border-radius:24px;box-shadow:0 10px 0 rgba(0,0,0,.3);background:#000;touch-action:none;outline:none}
+.pad{position:absolute;bottom:14px;display:flex;gap:12px;direction:ltr}
+.pad.l{left:14px}.pad.r{right:14px}
+.pad button{width:clamp(64px,8vw,92px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.28);border:3px solid rgba(255,255,255,.6);color:#fff;font-size:34px;font-weight:800;backdrop-filter:blur(4px);user-select:none;-webkit-user-select:none;touch-action:none}
+.pad button.down{background:rgba(255,210,63,.75)}
+.pad .jb{width:clamp(80px,10vw,116px);background:rgba(255,79,163,.6)}
+.jover{position:fixed;inset:0;z-index:5;background:rgba(5,10,40,.72);display:grid;place-items:center;padding:16px;overflow:auto}
+.jover[hidden]{display:none!important}
+.jqbox{width:min(1100px,100%)}
+.jqbox .turn{margin-bottom:10px;color:#fff}
+.pickbox{background:#fff;color:var(--cink);border-radius:32px;padding:clamp(16px,3vw,32px);text-align:center;max-width:900px}
+.pickbox h2{font-size:clamp(32px,4vw,48px);color:#2a2a8a}
+.chars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.char{border-radius:24px;border:5px solid #e3e6ff;background:#f3f5ff;padding:10px;display:flex;flex-direction:column;align-items:center;transition:.15s}
+.char canvas{width:min(100%,140px);height:auto}
+.char b{font-size:28px}.char small{font-size:17px;opacity:.7}
+.char.on{border-color:var(--pink);background:#ffe8f4;transform:scale(1.04)}
+.how{text-align:start;font-size:clamp(19px,2vw,23px);line-height:1.6;margin:0 0 16px;padding-inline-start:26px}
+.how b{color:#d6247f}
+</style>
+<section id="jump" class="screen">
+ <div class="topbar"><button class="ib" id="jQuit" aria-label="خروج"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 14-2 2L4 6zM18 4l2 2L6 20l-2-2z"/></svg></button><h2 id="jName" style="font-size:clamp(22px,2.6vw,32px)"></h2><span class="sp"></span><button class="ib fsb" aria-label="ملء الشاشة"></button><button class="ib" id="jHelp" aria-label="الشخصيات والتعليمات"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 4-8 8-8s8 3 8 8z"/></svg></button></div>
+ <div id="jwrap"><canvas id="jcv" tabindex="0" aria-label="مرحلة لعبة القفز"></canvas>
+  <div class="pad l"><button data-k="l" aria-label="يسار">◀</button><button data-k="r" aria-label="يمين">▶</button></div>
+  <div class="pad r"><button class="jb" data-k="j" aria-label="قفز">⤒</button></div></div>
+ <div class="jover" id="jpick" hidden></div>
+ <div class="jover" id="jq" hidden></div>
+</section>
+
+<!-- END -->
+<style>
+#end{text-align:center}
+#end .box{max-width:760px;margin:4vh auto 0;background:#fff;color:var(--cink);border-radius:36px;padding:clamp(20px,4vw,44px);box-shadow:0 12px 0 rgba(0,0,0,.25)}
+#end h2{font-size:clamp(36px,5vw,60px);color:#2a2a8a}
+.bigstars{display:flex;justify-content:center;gap:10px;margin:14px 0}
+.bigstars svg{width:clamp(70px,12vw,110px);height:auto}
+.bigstars svg.on{animation:pop .5s both}
+#endTxt{font-size:clamp(22px,2.6vw,30px)}
+.podium{display:flex;flex-direction:column;gap:8px;margin:16px 0;text-align:start}
+.podium div{display:flex;justify-content:space-between;align-items:center;padding:8px 18px;border-radius:16px;color:#fff;font-weight:800;font-size:24px}
+#end .ctrl{margin-top:22px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
+#fsNote{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:10;background:var(--pink);color:#fff;font-weight:800;font-size:19px;padding:10px 20px;border-radius:18px;max-width:min(92vw,720px);text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+body.pfs .screen{padding-top:8px}body.pfs .topbar{margin-bottom:6px}
+</style>
+<section id="end" class="screen">
+ <div class="box"><h2 id="endH"></h2><div class="bigstars" id="bigStars"></div><p id="endTxt"></p><div class="podium" id="podium"></div>
+ <div class="ctrl"><button class="btn gh" style="background:#e9ebff;color:var(--cink);box-shadow:0 6px 0 #b9bde6" id="again">العبي مرة أخرى</button><button class="btn pk" id="toWorld">التحدي التالي</button></div></div>
+</section>
+<canvas id="confetti"></canvas>
+<div id="fsNote" hidden>المتصفح منع ملء الشاشة هنا، فكبّرتُ اللعبة داخل الصفحة. لملء الشاشة كاملًا: افتحي الصفحة في نافذة مستقلة، أو اضغطي ⌃⌘F على الماك.</div>
+
+<script>
+{
+/* ===================== DATA ===================== */
+const W={
+life:{name:"كوكب الآباء والأبناء",cls:"p-life",color:"#2ed47a",desc:"التكاثر · دورات الحياة",
+ learn:[
+  {t:"التكاثر",art:"sexual",l:["تنتج المخلوقات الحية من مخلوقات حية أخرى من نوعها بعملية <b>التكاثر</b>.","تنتقل <b>المادة الوراثية</b> من الآباء إلى الأبناء، وتتحكم في شكل المخلوق وصفاته.","<b>الصفة الوراثية</b> مثل طول النبات ولون أزهاره.","للتكاثر نوعان: <b>جنسي</b> و<b>لاجنسي</b>."]},
+  {t:"التكاثر الجنسي",art:"sexual",l:["<b>المشيج</b>: خلية جنسية ذكرية أو أنثوية؛ في الإنسان: <b>الحيوان المنوي</b> و<b>البويضة</b>.","<b>التكاثر الجنسي</b>: إنتاج مخلوق جديد من <b>أبوين</b> باتحاد مشيج مذكر ومشيج مؤنث.","يسمى هذا الاتحاد <b>الإخصاب</b>، وينتج خلية مخصبة تحمل صفات الأبوين.","ميزته: <b>التنوع</b> في الصفات وقدرة الأبناء على <b>التكيف</b>."]},
+  {t:"التكاثر اللاجنسي: الانقسام",art:"split",l:["<b>التكاثر اللاجنسي</b>: من <b>أب واحد</b>، والأبناء <b>مطابقون</b> للأب.","<b>الانقسام</b>: تنقسم الخلية الواحدة إلى خليتين، كما في <b>البكتيريا</b> والطلائعيات.","بعض أنواع البكتيريا تنقسم كل 10 إلى 20 دقيقة!","ميزته: لا يحتاج إلى شريك، فيستطيع المخلوق العيش في عزلة عن أفراد نوعه."]},
+  {t:"التبرعم",art:"bud",l:["<b>التبرعم</b>: يبرز جزء من جسم المخلوق الأب فيكوّن مخلوقًا جديدًا.","يحدث في <b>الهيدرا</b> والإسفنجيات وبعض الفطريات.","قد ينفصل البرعم عن الأب ويستمر في النمو، وفي <b>المرجان</b> يبقى البرعم متصلًا بالأب."]},
+  {t:"التكاثر الخضري",art:"runner",l:["<b>التكاثر الخضري</b>: تكاثر لاجنسي في النباتات من الأوراق أو الجذور أو السيقان.","<b>الساق الجارية</b>: ساق تنمو على سطح التربة وتنتج نباتًا جديدًا، كما في <b>الفراولة</b>.","ينمو نبات جديد من كل <b>برعم</b> في <b>درنة البطاطس</b>.","في بعض الأسماك والحشرات تنتج الإناث أبناء <b>دون إخصاب</b>، مثل <b>ذكور النحل</b>."]},
+  {t:"التحول الكامل",art:"meta",l:["<b>دورة الحياة</b>: سلسلة مراحل النمو من تكوّن المخلوق حتى البلوغ.","<b>التحول</b>: التغيرات التي تطرأ على المخلوق أثناء مراحل نموه.","<b>التحول الكامل</b> 4 مراحل: بيضة ← <b>يرقة</b> ← <b>عذراء</b> ← حشرة بالغة (الفراشة، العث، الذباب، النحل).","<b>العذراء</b>: مرحلة لا يتغذى فيها المخلوق ويُغلَّف بشرنقة."]},
+  {t:"التحول غير الكامل",art:"nymph",l:["<b>التحول غير الكامل</b> 3 مراحل: بيضة ← <b>حورية</b> ← حشرة بالغة (الجراد، النمل الأبيض).","<b>الحورية</b> تشبه الحشرة البالغة لكنها أصغر، وبلا أجنحة ولا تراكيب تكاثر.","لا تنمو الحشرة تدريجيًا؛ بل تخلع هيكلها الصلب عدة مرات حتى تبلغ.","لا يمر التحول غير الكامل بمرحلتي اليرقة والعذراء."]},
+  {t:"الإخصاب الخارجي والداخلي",art:"fert",l:["<b>الإخصاب الخارجي</b>: خارج جسم الأنثى في الماء، في معظم <b>الأسماك</b> و<b>البرمائيات</b>.","تنتج أعدادًا <b>هائلة</b> من البويضات لأن القليل منها فقط ينجو (بويضة أو اثنتان من كل ألف).","<b>الإخصاب الداخلي</b>: داخل جسم الأنثى في حيوانات اليابسة؛ يحمي الأمشاج من <b>الجفاف</b>."]},
+  {t:"البيض والولادة",art:"f:🐢بيض بقشرة|🐣يفقس الصغير|🐟بيض في الماء|🦁ولادة|🦆منقار البط يبيض|🍳المحّ غذاء الجنين",l:["بيض الزواحف والطيور له <b>قشرة</b> تحميه من الجفاف، والجنين يتغذى على <b>المحّ</b>.","بويضات الأسماك والضفادع يحيط بها <b>هلام</b> لحمايتها.","معظم <b>الثدييات</b> تلد، ويعيش الجنين وينمو داخل جسم أمه.","عدا <b>آكل النمل</b> و<b>منقار البط</b> فهما يتكاثران بالبيض."]},
+  {t:"تركيب الزهرة والتلقيح",art:"flower",l:["<b>الأزهار</b> أعضاء التكاثر في النباتات الزهرية.","<b>السداة</b> عضو التذكير، تنتج <b>حبوب اللقاح</b> (مسحوق أصفر). <b>الكربلة</b> عضو التأنيث، وفيها <b>المبيض</b>.","<b>التلقيح</b>: انتقال حبوب اللقاح من السداة إلى الكربلة بالرياح أو الماء أو النحل والطيور.","<b>ذاتي</b>: في الزهرة نفسها أو النبات نفسه. <b>خلطي</b>: من زهرة نبات إلى زهرة نبات آخر."]},
+  {t:"دورة حياة النبات الزهري",art:"plantcycle",l:["بعد التلقيح تنمو حبة اللقاح أنبوبًا عبر <b>القلم</b> حتى <b>المبيض</b>، فيحدث <b>الإخصاب</b>.","تتكون <b>البذرة</b>، وينمو المبيض ليصبح <b>ثمرة</b>.","تنبت البذرة وتنمو إلى نبات مكتمل النمو يُكوِّن أزهارًا، وهكذا تتكرر الدورة.","لا يحدث الإخصاب في النبات دون حدوث التلقيح."]}
+ ],
+ qs:[
+  ["التكاثر الذي ينتج فيه الأبناء من أبوين اثنين:",["التكاثر الجنسي","التكاثر اللاجنسي","الانقسام","التبرعم"],"التكاثر الجنسي يحتاج إلى مشيج مذكر من الأب ومشيج مؤنث من الأم."],
+  ["المشيج المؤنث في الإنسان يسمى:",["البويضة","الحيوان المنوي","البرعم","الحورية"],"والمشيج المذكر يسمى الحيوان المنوي."],
+  ["ماذا يسمى اتحاد المشيج المذكر بالمشيج المؤنث؟",["الإخصاب","التلقيح","الانقسام","التحول"],"ينتج عن الإخصاب خلية مخصبة تحمل صفات الأبوين."],
+  ["في التكاثر اللاجنسي يكون الأبناء مطابقين للأب.",true,"لأنهم ينتجون من أب واحد فقط."],
+  ["أي المخلوقات التالية يتكاثر عن طريق الانقسام؟",["البكتيريا","قنفذ البحر","نبات الفراولة","النحل"],"تنقسم الخلية الواحدة إلى خليتين."],
+  ["تتكاثر الهيدرا عن طريق:",["التبرعم","الانقسام","البذور","حبوب اللقاح"],"يبرز جزء من جسمها فيكوّن مخلوقًا جديدًا."],
+  ["أي جزء من نبات الفراولة ينتج نباتات جديدة دون بذور؟",["الساق الجارية","الزهرة","الثمرة","البتلة"],"الساق الجارية من أمثلة التكاثر الخضري."],
+  ["من أمثلة التكاثر الخضري:",["نمو نبات من برعم في درنة البطاطس","فقس بيض الطيور","انقسام البكتيريا","الإخصاب الخارجي"],"التكاثر الخضري لاجنسي من أجزاء النبات."],
+  ["ما ميزة التكاثر الجنسي؟",["التنوع وقدرة الأبناء على التكيف","أبناء مطابقون للأب تمامًا","لا يحتاج إلى أبوين","يحدث في البكتيريا"],"الأبناء يحملون صفات من الأبوين فيختلفون."],
+  ["المخلوق الذي يتكاثر لاجنسيًا يستطيع العيش في عزلة عن أفراد نوعه.",true,"لأنه لا يحتاج إلى شريك."],
+  ["ما مراحل التحول الكامل بالترتيب؟",["بيضة ← يرقة ← عذراء ← حشرة بالغة","بيضة ← حورية ← حشرة بالغة","يرقة ← بيضة ← حشرة بالغة","بيضة ← حشرة بالغة"],"أربع مراحل، مثل الفراشة."],
+  ["المرحلة التي لا يتغذى فيها المخلوق ويُغلَّف بشرنقة:",["العذراء","اليرقة","الحورية","البيضة"],"داخل الشرنقة تتكون الأجنحة والعضلات والأرجل الجديدة."],
+  ["أي الحشرات التالية تمر بتحول غير كامل؟",["الجرادة","الفراشة","النحلة","الذبابة"],"الجرادة: بيضة ← حورية ← بالغة."],
+  ["الحورية تشبه الحشرة البالغة لكنها أصغر وبلا أجنحة.",true,"وتفتقر أيضًا إلى تراكيب التكاثر."],
+  ["أي مرحلة لا يمر بها التحول غير الكامل؟",["العذراء","البيضة","الحشرة البالغة"],"التحول غير الكامل لا يمر باليرقة ولا العذراء."],
+  ["الإخصاب الذي يحدث في الماء خارج جسم الأنثى:",["الإخصاب الخارجي","الإخصاب الداخلي","التلقيح الذاتي","التلقيح الخلطي"],"يحدث في معظم الأسماك والبرمائيات."],
+  ["لماذا تضع الأسماك أعدادًا كبيرة جدًا من البويضات؟",["لأن عددًا قليلًا فقط منها ينجو وينمو","لأن بويضاتها كبيرة","لأن الإخصاب داخلي","لأنها تعيش على اليابسة"],"تبقى بويضة أو اثنتان من كل ألف لتصل إلى البلوغ."],
+  ["الإخصاب الداخلي يحمي الأمشاج من الجفاف على اليابسة.",true,"يحدث داخل جسم الأنثى."],
+  ["أي الحيوانات التالية من الثدييات التي تتكاثر بالبيض؟",["منقار البط","الأسد","الأرنب","الحوت"],"منقار البط وآكل النمل يتكاثران بالبيض."],
+  ["يتغذى الجنين داخل بيضة الطائر على:",["المحّ","القشرة","الهواء","حبوب اللقاح"],"المحّ هو الغذاء المخزن في البيضة."],
+  ["عضو التذكير في الزهرة الذي ينتج حبوب اللقاح:",["السداة","الكربلة","البتلة","السبلة"],"الكربلة عضو التأنيث."],
+  ["ما التلقيح؟",["انتقال حبوب اللقاح من السداة إلى الكربلة","اتحاد المشيجين","نمو البذرة","سقوط الأوراق"],"ينقلها الرياح أو الماء أو النحل والطيور."],
+  ["الأجزاء الخارجية الملونة في الزهرة التي تجذب الحشرات:",["البتلات","السبلات","المبيض","القلم"],"البتلات بألوانها الجميلة تجذب الحيوانات الملقِّحة."],
+  ["التلقيح الخلطي هو انتقال حبوب اللقاح:",["من زهرة نبات إلى زهرة نبات آخر","داخل الزهرة نفسها","من الجذر إلى الورقة"],"أما الذاتي ففي الزهرة نفسها أو النبات نفسه."],
+  ["لا يحدث الإخصاب في النبات دون حدوث التلقيح.",true,"يجب أن تصل حبوب اللقاح إلى الكربلة أولًا."]
+ ],
+ order:[
+  {p:"رتّبي مراحل التحول الكامل للفراشة",items:[["بيضة"],["يرقة"],["عذراء"],["فراشة بالغة"]]},
+  {p:"رتّبي مراحل التحول غير الكامل للجرادة",items:[["بيضة"],["حورية"],["جرادة بالغة"]]},
+  {p:"رتّبي دورة حياة النبات الزهري",items:[["تلقيح"],["إخصاب"],["بذرة وثمرة"],["إنبات"],["نبات مكتمل يُزهر"]]}
+ ],
+ sort:[
+  {p:"تكاثر جنسي أم لاجنسي؟",bins:[["تكاثر جنسي","#d6247f"],["تكاثر لاجنسي","#19a99c"]],items:[["يحتاج إلى أبوين",0],["من أب واحد فقط",1],["يحدث فيه إخصاب",0],["الأبناء مطابقون للأب",1],["ينتج تنوعًا في الصفات",0],["انقسام البكتيريا",1],["تبرعم الهيدرا",1],["الساق الجارية في الفراولة",1]]},
+  {p:"تحول كامل أم غير كامل؟",bins:[["تحول كامل","#e09a00"],["تحول غير كامل","#4a3fb5"]],items:[["🦋|الفراشة",0],["🦗|الجرادة",1],["🐝|النحلة",0],["🪰|الذبابة",0],["🐜|النمل الأبيض",1],["🐛|مرحلة اليرقة",0],["مرحلة الحورية",1],["مرحلة العذراء",0]]},
+  {p:"إخصاب خارجي أم داخلي؟",bins:[["إخصاب خارجي","#3d7bff"],["إخصاب داخلي","#e0603a"]],items:[["🐟|معظم الأسماك",0],["🐸|الضفادع",0],["🐦|الطيور",1],["🦎|الزواحف",1],["🐄|الثدييات",1],["أعداد هائلة من البويضات",0],["يحمي الأمشاج من الجفاف",1]]}
+ ],
+ match:[
+  {p:"صِلي كل مصطلح بمعناه",pairs:[["المشيج","خلية جنسية ذكرية أو أنثوية"],["الإخصاب","اتحاد مشيج مذكر بمشيج مؤنث"],["التبرعم","بروز جزء من جسم الأب يكوّن مخلوقًا جديدًا"],["التكاثر الخضري","تكاثر النبات من ساق أو جذر أو ورقة"]]},
+  {p:"صِلي كل مصطلح بمعناه",pairs:[["دورة الحياة","مراحل النمو من التكوّن حتى البلوغ"],["التحول","تغيرات تطرأ على المخلوق أثناء نموه"],["التلقيح","انتقال حبوب اللقاح إلى الكربلة"],["حبوب اللقاح","مسحوق أصفر تنتجه السداة"]]}
+ ]},
+earth:{name:"كوكب الأرض المتغيّرة",cls:"p-earth",color:"#ff8a3d",desc:"بنية الأرض · الزلازل والبراكين · التجوية والتعرية والتربة",
+ learn:[
+  {t:"أغلفة الأرض",art:"spheres",l:["<b>الغلاف الجوي</b>: الغازات المحيطة بالأرض.","<b>الغلاف المائي</b>: المياه بحالاتها الثلاث؛ يغطي الماء نحو <b>70%</b> من سطح الأرض.","<b>الغلاف الصخري</b>: القشرة الأرضية والجزء العلوي من الوشاح.","<b>الغلاف الحيوي</b>: الجزء الذي تعيش فيه المخلوقات الحية، من الغلاف الجوي حتى قاع المحيط."]},
+  {t:"طبقات الأرض",art:"layers",l:["<b>القشرة الأرضية</b>: الطبقة الخارجية، تشمل القارات وقيعان المحيطات.","<b>الوشاح</b>: يلي القشرة، وينقسم إلى علوي وسفلي.","<b>الطبقة اللدنة</b>: صخور حارة شبه منصهرة تحت القشرة.","في المركز <b>اللب الخارجي</b> ثم <b>اللب الداخلي</b>."]},
+  {t:"الصفائح الأرضية",art:"plates",l:["القشرة مقسمة إلى <b>صفائح</b> تتحرك ببطء فوق الطبقة اللدنة بدفع <b>الماجما</b>.","<b>تباعد</b> صفيحتين يكوّن صدعًا يتسع ليصبح محيطًا، مثل <b>البحر الأحمر</b>.","<b>تصادم</b> صفيحتين قد يثنيهما فتتكون <b>الجبال</b>، مثل السلاسل الجبلية المحاذية لإيران.","شبه الجزيرة العربية مثال على إحدى الصفائح."]},
+  {t:"الزلازل",art:"quake",l:["<b>الزلزال</b>: اهتزاز قشرة الأرض بسبب تحرك الصفائح المفاجئ في مناطق <b>الصدوع</b>.","<b>بؤرة الزلزال</b>: موقع حدوثه تحت سطح الأرض.","<b>المركز السطحي</b>: نقطة على السطح فوق البؤرة مباشرة.","يسجل جهاز <b>السيزموميتر</b> الموجات الزلزالية، ونحتاج <b>3 محطات رصد</b> لتحديد المركز السطحي."]},
+  {t:"قوة الزلزال والتسونامي",art:"richter",l:["<b>قوة الزلزال</b>: مقدار الطاقة التي تتحرر عند حدوثه، وتقاس بمقياس <b>ريختر</b>.","كل زيادة درجة واحدة = طاقة أكبر <b>30 ضعفًا</b>؛ فالزلزال 7 أقوى من 5 بـ 900 ضعف.","<b>التسونامي</b>: أمواج عملاقة سببها زلزال في قاع المحيط، سرعتها بين 500 و1000 كم/ساعة.","نواجه الخطر بمواصفات خاصة للأبنية، ونشرات تثقيفية، وتدريب على إجراءات السلامة."]},
+  {t:"البراكين",art:"volcano",l:["<b>البركان</b>: فتحة في القشرة الأرضية تندفع منها <b>الماجما</b> (صخور منصهرة).","تسمى الماجما <b>لابة</b> عندما تصل إلى سطح الأرض.","تتراكم المواد حول الفتحة فيتكون <b>مخروط بركاني</b> وفي قمته <b>فوهة</b>.","أنواعها: <b>نشطة</b> (ثارت حديثًا)، <b>خامدة</b> (توقف ثورانها)، <b>ساكنة</b> (قد تعود للثوران، مثل بركان أيسلندا 2010).","<b>الحرّات</b> في الجزيرة العربية من آثار نشاط بركاني قديم."]},
+  {t:"التجوية",art:"weather",l:["<b>التجوية</b>: تفتت الصخور إلى أجزاء أصغر.","<b>التجوية الفيزيائية</b>: تجمد الماء في الشقوق فيزداد حجمه ويكسر الصخر، ونمو جذور النباتات، واحتكاك الرمال بالرياح.","<b>التجوية الكيميائية</b>: تغير تركيب الصخر بالمواد الكيميائية في المياه والأمطار الحمضية؛ تغير ألوان المباني.","تتكون <b>الكهوف</b> بذوبان الصخور بالمياه الجوفية المحملة بالمواد الكيميائية."]},
+  {t:"التعرية",art:"erosion",l:["<b>التعرية</b>: نقل التربة وفتات الصخور من مكان إلى آخر على سطح الأرض.","عواملها: <b>الجاذبية الأرضية</b> (الانهيار الطيني والانزلاق الأرضي)، <b>الجليديات</b>، <b>المياه المتحركة</b>، <b>الرياح</b>.","إزالة النباتات تزيد التعرية، لأن جذورها تثبت التربة."]},
+  {t:"الترسيب",art:"deposit",l:["<b>الترسيب</b>: هبوط الفتات الصخري واستقراره في مكان جديد.","التعرية والترسيب معًا يغيّران شكل سطح الأرض.","تترسب الرسوبيات في <b>طبقات</b> تكوّن الصخور، والفيضانات تكوّن <b>السهول الفيضية</b>.","الرياح تكوّن <b>الكثبان الرملية</b> التي تحمي اليابسة الداخلية.","<b>الأراضي الرطبة</b> تمتص المياه الفائضة وتقلل الفيضانات."]},
+  {t:"التربة ونطاقاتها",art:"soil",l:["<b>التربة</b>: خليط من فتات الصخور وبقايا نباتات ومخلوقات حية.","<b>الدبال</b>: بقايا المخلوقات الحية المتحللة، يمتص الماء ويحتفظ به.","<b>النطاق أ</b> (التربة السطحية): معظم المغذيات والدبال وجذور النباتات.","<b>النطاق ب</b>: دبال أقل وصلصال. <b>النطاق ج</b>: فتات صخري وصخور غير مجواة.","التربة الصحراوية رملية وفقيرة بالدبال."]},
+  {t:"التلوث وحفظ التربة",art:"f:🌾الدورة الزراعية|⛰️المدرجات|🚜الحراثة الكنتورية|🌳مصدات الرياح|🧪الأسمدة|♻️جمع النفايات",l:["<b>التلوث</b>: إضافة مواد ضارة إلى التربة، مثل المبيدات والنفايات والبلاستيك.","<b>الأسمدة</b> تعيد المغذيات، و<b>الدورة الزراعية</b> تبدّل المحاصيل كالبقوليات.","<b>الحراثة الكنتورية</b>: عمودية على اتجاه الانحدار. <b>المدرجات</b> تبطئ تدفق المياه.","<b>مصدات الرياح</b> (الأشجار) تقلل تعرية الرياح، والقوانين والجهود الفردية تحمي التربة."]}
+ ],
+ qs:[
+  ["الغلاف الذي يشمل المياه بحالاتها الثلاث:",["الغلاف المائي","الغلاف الجوي","الغلاف الصخري","الغلاف الحيوي"],"الصلبة والسائلة والغازية."],
+  ["يغطي الماء تقريبًا ... من سطح الأرض:",["70%","30%","50%","90%"],"نحو سبعين في المئة."],
+  ["يتكون الغلاف الصخري من:",["القشرة الأرضية والجزء العلوي من الوشاح","اللب الداخلي فقط","الغازات","المحيطات"],"ويشمل القارات وقيعان المحيطات."],
+  ["الطبقة اللدنة هي:",["صخور حارة شبه منصهرة تحت القشرة","الطبقة الخارجية للأرض","طبقة من الغازات","مياه المحيطات"],"تتحرك فوقها الصفائح الأرضية."],
+  ["ما أعمق طبقات الأرض؟",["اللب الداخلي","القشرة الأرضية","الوشاح","اللب الخارجي"],"الترتيب من الخارج: قشرة ← وشاح ← لب خارجي ← لب داخلي."],
+  ["الغلاف الحيوي هو الجزء الذي تعيش فيه المخلوقات الحية.",true,"من الغلاف الجوي حتى قاع المحيط."],
+  ["تكوّن البحر الأحمر بسبب:",["تباعد الصفائح الأرضية","تصادم الصفائح","هطول الأمطار","ذوبان الجليد"],"تباعد الصفيحتين كوّن صدعًا اتسع مع الزمن."],
+  ["عندما تتصادم صفيحتان قد تتكون:",["الجبال","المحيطات","الكهوف","الكثبان"],"تنثني الصفائح فتتكون مناطق جبلية."],
+  ["الزلزال هو:",["اهتزاز قشرة الأرض","ثوران الماجما","حركة الرياح","تفتت الصخور"],"يحدث في مناطق الصدوع."],
+  ["موقع حدوث الزلزال تحت سطح الأرض يسمى:",["بؤرة الزلزال","المركز السطحي","الفوهة","الصدع"],"والمركز السطحي فوقها مباشرة على السطح."],
+  ["الجهاز الذي يسجل الموجات الزلزالية:",["السيزموميتر","الترمومتر","المجهر","البارومتر"],"يوجد في محطات الرصد."],
+  ["كم محطة رصد نحتاج لتحديد المركز السطحي للزلزال؟",["3","1","2","10"],"نقطة تقاطع الدوائر الثلاث هي المركز السطحي."],
+  ["زيادة درجة واحدة على مقياس ريختر تعني طاقة أكبر بـ:",["30 ضعفًا","ضعفين","10 أضعاف","100 ضعف"],"ودرجتان = 30×30 = 900 ضعف."],
+  ["تحدث معظم الزلازل في مناطق الصدوع.",true,"حيث تتحرك الصفائح بشكل مفاجئ."],
+  ["أمواج عملاقة سببها زلزال في قاع المحيط:",["التسونامي","المد والجزر","الكثبان الرملية","الفيضان النهري"],"تتحرك بسرعة 500 إلى 1000 كم في الساعة."],
+  ["تسمى الماجما عندما تصل إلى سطح الأرض:",["اللابة","الدبال","الصلصال","الرسوبيات"],"الماجما صخور منصهرة تحت الأرض."],
+  ["بركان أيسلندا عاد للثوران عام 2010 بعد سكون طويل، فهو بركان:",["ساكن","خامد"],"الساكن قد يعود للثوران، أما الخامد فتوقف ثورانه."],
+  ["التجوية هي تفتت الصخور إلى أجزاء أصغر.",true,"وهي نوعان: فيزيائية وكيميائية."],
+  ["تجمّد الماء في شقوق الصخور يسبب تجوية:",["فيزيائية","كيميائية"],"الماء يزداد حجمه عند التجمد فيكسر الصخر."],
+  ["تتكون الكهوف بسبب:",["ذوبان الصخور بالمواد الكيميائية في المياه الجوفية","الرياح","الزلازل","جذور النباتات"],"وهذا من التجوية الكيميائية."],
+  ["التعرية هي:",["نقل التربة وفتات الصخور من مكان إلى آخر","تفتت الصخور","استقرار الفتات","تلوث التربة"],"عواملها الجاذبية والجليديات والمياه والرياح."],
+  ["الترسيب هو:",["هبوط الفتات الصخري واستقراره","نقل الفتات","تفتت الصخور","ذوبان الجليد"],"يحدث عندما تتوقف المياه أو الرياح عن حمل الفتات."],
+  ["تتكون الكثبان الرملية بفعل:",["الرياح","الزلازل","البراكين","الجليديات"],"تحمل الرياح الرمال ثم ترسبها."],
+  ["النطاق الذي يحتوي معظم المغذيات والدبال:",["النطاق أ","النطاق ب","النطاق ج"],"وفيه معظم جذور النباتات."],
+  ["جذور النباتات تثبت التربة وتقلل التعرية.",true,"إزالة النباتات تزيد التعرية."],
+  ["الحراثة في اتجاه متعامد على اتجاه الانحدار تسمى:",["الحراثة الكنتورية","المدرجات","الدورة الزراعية","الأسمدة"],"تبطئ تدفق مياه الأمطار إلى أسفل المنحدر."],
+  ["التربة الصحراوية غنية بالدبال.",false,"التربة الصحراوية رملية وفقيرة بالدبال."],
+  ["أي مما يلي يلوث التربة؟",["المبيدات الكيميائية والنفايات البلاستيكية","زراعة الأشجار","الحراثة الكنتورية","الدورة الزراعية"],"التلوث إضافة مواد ضارة إلى التربة."]
+ ],
+ order:[
+  {p:"رتّبي طبقات الأرض من الخارج إلى الداخل",items:[["القشرة الأرضية"],["الوشاح"],["اللب الخارجي"],["اللب الداخلي"]]},
+  {p:"رتّبي نطاقات التربة من الأعلى إلى الأسفل",items:[["النطاق أ"],["النطاق ب"],["النطاق ج"]]},
+  {p:"رتّبي ما يحدث للصخر حتى يتكوّن في مكان جديد",items:[["تجوية: تفتت الصخر"],["تعرية: نقل الفتات"],["ترسيب: استقرار الفتات"]]}
+ ],
+ sort:[
+  {p:"تجوية فيزيائية أم كيميائية؟",bins:[["تجوية فيزيائية","#e0603a"],["تجوية كيميائية","#4a3fb5"]],items:[["تجمد الماء في الشقوق",0],["الأمطار الحمضية",1],["نمو جذور النباتات",0],["تكوّن الكهوف",1],["احتكاك الرمال بالرياح",0],["تغير ألوان المباني",1]]},
+  {p:"إلى أي غلاف ينتمي كل شيء؟",bins:[["الغلاف الجوي","#3d7bff"],["الغلاف المائي","#19a99c"],["الغلاف الصخري","#a8672e"],["الغلاف الحيوي","#1fa25a"]],items:[["الأكسجين",0],["المحيطات",1],["القارات",2],["الأسماك",3],["الأنهار والجليديات",1],["قيعان المحيطات",2],["الأشجار",3],["الغازات المحيطة بالأرض",0]]},
+  {p:"يحفظ التربة أم يضرها؟",bins:[["يحفظ التربة","#1fa25a"],["يضر التربة","#e8344e"]],items:[["الحراثة الكنتورية",0],["رمي النفايات البلاستيكية",1],["المدرجات",0],["الإفراط في المبيدات",1],["الدورة الزراعية",0],["إزالة النباتات",1],["زراعة مصدات الرياح",0]]}
+ ],
+ match:[
+  {p:"صِلي كل مصطلح بمعناه",pairs:[["بؤرة الزلزال","موقع الزلزال تحت سطح الأرض"],["المركز السطحي","نقطة على السطح فوق البؤرة"],["الماجما","صخور منصهرة تحت الأرض"],["اللابة","ماجما وصلت إلى سطح الأرض"]]},
+  {p:"صِلي كل مصطلح بمعناه",pairs:[["التجوية","تفتت الصخور إلى أجزاء أصغر"],["التعرية","نقل التربة وفتات الصخور"],["الترسيب","استقرار الفتات في مكان جديد"],["الدبال","بقايا مخلوقات حية متحللة في التربة"]]}
+ ]}
+};
+const STG={
+ learn:{n:"تعلّمي أولًا",d:"بطاقات مصورة تشرح الدرس",c:"#ffd23f",i:'<path d="M6 10h20v36H6zM30 10h20v36H30z" fill="#fff" stroke="#2a1a00" stroke-width="3"/><path d="M10 18h12M10 25h12M10 32h9M34 18h12M34 25h12M34 32h9" stroke="#d6247f" stroke-width="3"/>'},
+ race:{n:"سباق الأسئلة",d:"8 أسئلة سريعة · اختيار وصح وخطأ",c:"#3d7bff",i:'<path d="M32 4L12 34h16l-4 22 22-32H30z" fill="#ffd23f" stroke="#7a4b00" stroke-width="3" stroke-linejoin="round"/>'},
+ order:{n:"تحدي الترتيب",d:"رتّبي الخطوات بالتسلسل الصحيح",c:"#19d3c5",i:'<g fill="#fff" stroke="#05302c" stroke-width="3"><rect x="8" y="8" width="40" height="11" rx="5"/><rect x="8" y="23" width="40" height="11" rx="5"/><rect x="8" y="38" width="40" height="11" rx="5"/></g><g fill="#05302c" font-size="10" font-weight="800"><text x="40" y="17">1</text><text x="40" y="32">2</text><text x="40" y="47">3</text></g>'},
+ sort:{n:"تحدي التصنيف",d:"ضعي كل بطاقة في سلّتها",c:"#ff8a3d",i:'<path d="M8 22h40l-5 28H13z" fill="#fff" stroke="#5a2a00" stroke-width="3" stroke-linejoin="round"/><path d="M18 22l10-14M38 22L28 8" stroke="#5a2a00" stroke-width="3"/><circle cx="22" cy="34" r="4" fill="#ff4fa3"/><circle cx="34" cy="38" r="4" fill="#3d7bff"/>'},
+ match:{n:"تحدي المطابقة",d:"صِلي المصطلح بمعناه",c:"#ff4fa3",i:'<rect x="4" y="12" width="18" height="12" rx="4" fill="#fff"/><rect x="34" y="32" width="18" height="12" rx="4" fill="#fff"/><path d="M22 18c14 0 0 20 12 20" stroke="#ffd23f" stroke-width="4" fill="none"/>'},
+ jump:{n:"مغامرة القفز والهروب",d:"العبي بشخصيتك: اقفزي، اضربي صناديق ؟ وأجيبي لتجمعي مفاتيح بوابة الهروب",c:"#ff4fa3",i:'<rect x="6" y="40" width="44" height="10" rx="3" fill="#fff"/><rect x="34" y="12" width="14" height="14" rx="3" fill="#ffd23f" stroke="#7a4b00" stroke-width="2.5"/><text x="41" y="24" font-size="11" text-anchor="middle" fill="#7a4b00" font-weight="800">؟</text><circle cx="18" cy="16" r="7" fill="#fff"/><path d="M12 24h12v10l-4 6M16 34l-6 6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>'},
+ boss:{n:"معركة الزعيم",d:"10 أسئلة · 3 قلوب · نقاط مضاعفة",c:"#e8344e",i:'<path d="M8 40l4-22 10 10 6-18 6 18 10-10 4 22z" fill="#ffd23f" stroke="#7a2000" stroke-width="3" stroke-linejoin="round"/><rect x="8" y="40" width="40" height="8" rx="3" fill="#ffd23f" stroke="#7a2000" stroke-width="3"/>'}
+};
+
+/* ===================== ART ===================== */
+const moon=(p,s=60)=>{const r=s/2-3,c=s/2,k=Math.cos(2*Math.PI*p),rx=Math.abs(k)*r,wax=p<=.5;
+ const d=wax?`M${c},${c-r} A${r},${r} 0 0 1 ${c},${c+r} A${rx},${r} 0 0 ${k>0?0:1} ${c},${c-r}Z`:`M${c},${c-r} A${r},${r} 0 0 0 ${c},${c+r} A${rx},${r} 0 0 ${k>0?1:0} ${c},${c-r}Z`;
+ return `<svg viewBox="0 0 ${s} ${s}" width="${s}" height="${s}"><circle cx="${c}" cy="${c}" r="${r}" fill="#2b2f55" stroke="#8a90c0" stroke-width="1.5"/>${p>.01?`<path d="${d}" fill="#fff6c8"/>`:''}</svg>`};
+const T=(x,y,t,s=16,c="#fff")=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" text-anchor="middle" font-weight="800" font-family="Baloo Bhaijaan 2">${t}</text>`;
+const SUN=(x,y,r)=>`<g><circle cx="${x}" cy="${y}" r="${r*1.35}" fill="#ffd23f" opacity=".25"/><circle cx="${x}" cy="${y}" r="${r}" fill="#ffc21f"/></g>`;
+const EARTH=(x,y,r)=>`<g><circle cx="${x}" cy="${y}" r="${r}" fill="#3d8bff"/><path d="M${x-r*.6},${y-r*.3}q${r*.3},-${r*.4} ${r*.6},-${r*.1}t${r*.3},${r*.5}q-${r*.4},${r*.3} -${r*.7},${r*.1}z" fill="#2ed47a"/><path d="M${x+r*.1},${y+r*.3}q${r*.3},-${r*.2} ${r*.5},${r*.1}q-${r*.1},${r*.4} -${r*.4},${r*.3}z" fill="#2ed47a"/></g>`;
+const EM=(x,y,e,s=44)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="middle">${e}</text>`;
+const ARR=(x1,y1,x2,y2,c="#ffd23f")=>{const a=Math.atan2(y2-y1,x2-x1),h=12;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M${x2},${y2} L${x2-h*Math.cos(a-.5)},${y2-h*Math.sin(a-.5)} L${x2-h*Math.cos(a+.5)},${y2-h*Math.sin(a+.5)}Z" fill="${c}"/>`};
+const CYC=(items,cx=200,cy=135,r=92)=>{const n=items.length;return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="4" stroke-dasharray="8 8"><animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="360 ${cx} ${cy}" dur="30s" repeatCount="indefinite"/></circle>`+items.map((it,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;return `<circle cx="${x}" cy="${y}" r="34" fill="#1d2a7a" stroke="#ffd23f" stroke-width="3"/>${it[2]?it[2](x,y):EM(x,y+2,it[0],36)}${T(x,y+54,it[1],15)}`}).join('')};
+const ART={
+sexual:()=>`<svg viewBox="0 0 400 300"><g><ellipse cx="70" cy="110" rx="14" ry="11" fill="#7fb2ff"/><path d="M56 110q-20-12-40 0t-20 0" stroke="#7fb2ff" stroke-width="4" fill="none"><animate attributeName="d" values="M56 110q-20-12-40 0t-20 0;M56 110q-20 12-40 0t-20 0;M56 110q-20-12-40 0t-20 0" dur="1s" repeatCount="indefinite"/></path><animateTransform attributeName="transform" type="translate" values="0 0;40 0;0 0" dur="4s" repeatCount="indefinite"/></g>
+ ${T(55,150,"مشيج مذكر",15)}<circle cx="200" cy="110" r="42" fill="#ff9ed0"/><circle cx="200" cy="110" r="14" fill="#ff4fa3"/>${T(200,180,"مشيج مؤنث (بويضة)",15)}
+ ${ARR(255,110,300,110)}<circle cx="345" cy="110" r="36" fill="#ffd23f"/><circle cx="345" cy="110" r="13" fill="#e09a00"/>${T(345,175,"خلية مخصبة",15)}
+ ${T(200,255,"الإخصاب = اتحاد المشيجين",21,"#ffd23f")}</svg>`,
+split:()=>`<svg viewBox="0 0 400 300"><g transform="translate(200 120)"><rect x="-90" y="-28" width="180" height="56" rx="28" fill="#c84cd0"><animate attributeName="width" values="180;180;80;80" dur="4s" repeatCount="indefinite"/><animate attributeName="x" values="-90;-90;-95;-95" dur="4s" repeatCount="indefinite"/></rect>
+ <rect x="-90" y="-28" width="180" height="56" rx="28" fill="#c84cd0"><animate attributeName="width" values="180;180;80;80" dur="4s" repeatCount="indefinite"/><animate attributeName="x" values="-90;-90;15;15" dur="4s" repeatCount="indefinite"/></rect></g>
+ ${T(200,60,"بكتيريا",20)}${T(200,200,"خلية واحدة ← خليتان متطابقتان",19,"#ffd23f")}${T(200,240,"الانقسام · كل 10 إلى 20 دقيقة",16)}</svg>`,
+bud:()=>`<svg viewBox="0 0 400 300"><rect x="80" y="230" width="240" height="14" rx="7" fill="#6b5a3a"/>
+ <path d="M190 230v-120" stroke="#5ccf6a" stroke-width="26" stroke-linecap="round"/>${[-50,-25,0,25,50].map(a=>`<path d="M190 112q${a*.8} -40 ${a*1.4} -60" stroke="#5ccf6a" stroke-width="6" fill="none" stroke-linecap="round"/>`).join('')}
+ <g><path d="M200 185q30-5 45-35" stroke="#8fe09a" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M245 150q5-20 15-28M245 150q12-10 24-10" stroke="#8fe09a" stroke-width="4" fill="none"/><animateTransform attributeName="transform" type="scale" values=".2;1;1" dur="4s" repeatCount="indefinite" additive="sum"/></g>
+ ${T(120,170,"الهيدرا (الأب)",17)}${T(310,140,"برعم",19,"#ffd23f")}${T(200,280,"التبرعم",20,"#ffd23f")}</svg>`,
+runner:()=>`<svg viewBox="0 0 400 300"><rect y="210" width="400" height="90" fill="#7a5230"/>
+ <g transform="translate(90 210)"><path d="M0 0v-40" stroke="#2e9a4a" stroke-width="5"/>${[-1,0,1].map(s=>`<ellipse cx="${s*22}" cy="-52" rx="16" ry="12" fill="#2ed47a"/>`).join('')}<path d="M-14 -20q14-14 28 0q-6 18-14 22q-8-4-14-22z" fill="#e8344e"/></g>
+ <path d="M100 205Q190 170 290 205" stroke="#2e9a4a" stroke-width="5" fill="none" stroke-dasharray="300" stroke-dashoffset="300"><animate attributeName="stroke-dashoffset" values="300;0;0" dur="4s" repeatCount="indefinite"/></path>
+ <g transform="translate(300 210)"><path d="M0 0v-24" stroke="#2e9a4a" stroke-width="4"/><ellipse cx="-12" cy="-30" rx="11" ry="8" fill="#2ed47a"/><ellipse cx="12" cy="-30" rx="11" ry="8" fill="#2ed47a"/><path d="M0 0l-10 18M0 0l8 20" stroke="#c9a070" stroke-width="3"/></g>
+ ${T(190,160,"الساق الجارية",19,"#ffd23f")}${T(90,250,"نبات الفراولة",15)}${T(300,262,"نبات جديد",15)}${T(200,40,"التكاثر الخضري",21)}</svg>`,
+meta:()=>`<svg viewBox="0 0 400 300">${CYC([["🥚","بيضة"],["🐛","يرقة"],["","عذراء",(x,y)=>`<ellipse cx="${x}" cy="${y+4}" rx="12" ry="22" fill="#c98a4a"/><path d="M${x} ${y-18}v-8" stroke="#5a3a00" stroke-width="3"/><path d="M${x-8} ${y-4}h16M${x-9} ${y+6}h18M${x-8} ${y+16}h16" stroke="#8a5a2a" stroke-width="2"/>`],["🦋","حشرة بالغة"]])}</svg>`,
+nymph:()=>`<svg viewBox="0 0 400 300">${EM(60,130,"🥚",50)}${T(60,190,"بيضة",18)}${ARR(100,130,140,130)}${EM(190,135,"🦗",36)}${T(190,190,"حورية",18)}${T(190,212,"صغيرة بلا أجنحة",14,"#ffd23f")}${ARR(235,130,275,130)}${EM(330,128,"🦗",72)}${T(330,190,"جرادة بالغة",18)}${T(200,270,"تحول غير كامل: 3 مراحل",20,"#ffd23f")}</svg>`,
+fert:()=>`<svg viewBox="0 0 400 300"><rect x="10" y="40" width="180" height="200" rx="20" fill="#1f5fbf"/>${Array.from({length:40},(_,i)=>`<circle cx="${30+(i*37)%150}" cy="${120+(i*53)%100}" r="5" fill="#ffd9a0"/>`).join('')}${EM(100,80,"🐟",40)}${T(100,270,"إخصاب خارجي",19)}${T(100,292,"في الماء · بويضات كثيرة",14,"#ffd23f")}
+ <rect x="210" y="40" width="180" height="200" rx="20" fill="#6b4a2a"/><ellipse cx="300" cy="150" rx="46" ry="60" fill="#fff6e0" stroke="#d9c39a" stroke-width="4"/><circle cx="300" cy="160" r="22" fill="#ffc21f"/>${T(300,90+0,"قشرة",14,"#1a1840")}${T(300,166,"المحّ",13,"#5a3a00")}${T(300,270,"إخصاب داخلي",19)}${T(300,292,"يحمي من الجفاف",14,"#ffd23f")}</svg>`,
+flower:()=>`<svg viewBox="0 0 400 300"><path d="M200 290V200" stroke="#2e9a4a" stroke-width="8"/><path d="M200 250q-40-20-60 0q30 20 60 0z" fill="#2ed47a"/>
+ <path d="M150 190q-60-60-10-120q40 40 50 110z" fill="#ff7fb0"/><path d="M250 190q60-60 10-120q-40 40-50 110z" fill="#ff7fb0"/><path d="M160 200q40 10 80 0l-10 10h-60z" fill="#2e9a4a"/>
+ <path d="M200 195v-90" stroke="#9adf6a" stroke-width="10"/><ellipse cx="200" cy="185" rx="18" ry="14" fill="#7dd34a"/><circle cx="194" cy="186" r="4" fill="#fff"/><circle cx="206" cy="186" r="4" fill="#fff"/><ellipse cx="200" cy="100" rx="12" ry="7" fill="#9adf6a"/>
+ <path d="M178 190q-14-50-26-80M222 190q14-50 26-80" stroke="#c9b060" stroke-width="3" fill="none"/><ellipse cx="152" cy="106" rx="8" ry="11" fill="#ffd23f"/><ellipse cx="248" cy="106" rx="8" ry="11" fill="#ffd23f"/>
+ <circle r="4" fill="#ffd23f"><animateMotion dur="3s" repeatCount="indefinite" path="M152 100Q175 60 200 96"/></circle>
+ ${T(70,110,"السداة",16,"#ffd23f")}${T(70,130,"حبوب اللقاح",13)}${T(320,95,"الميسم",15)}${T(320,145,"القلم",15)}${T(330,190,"المبيض",15)}${T(330,208,"(البويضات)",12)}${T(70,190,"البتلات",15,"#ff9ed0")}${T(310,248,"الكربلة: ميسم+قلم+مبيض",13,"#ffd23f")}</svg>`,
+plantcycle:()=>`<svg viewBox="0 0 400 300">${CYC([["🌸","زهرة"],["🐝","تلقيح"],["🍎","بذرة وثمرة"],["🌱","إنبات"],["🌿","نبات مكتمل"]])}</svg>`,
+spheres:()=>`<svg viewBox="0 0 400 300"><circle cx="160" cy="150" r="118" fill="#7fc8ff" opacity=".3"/>${T(160,24,"الغلاف الجوي",15)}${EARTH(160,150,90)}<path d="M100 200q30-10 60 10q-30 25-60-10z" fill="#a8672e"/>
+ ${EM(200,190,"🐟",22)}${EM(135,120,"🌳",24)}
+ <g font-weight="800">${T(330,70,"الجوي: الغازات",15,"#bfe6ff")}${T(330,120,"المائي: المياه 70%",15,"#7fb2ff")}${T(330,170,"الصخري: القشرة",15,"#ffb46b")}${T(330,220,"الحيوي: المخلوقات",15,"#8fe09a")}</g></svg>`,
+layers:()=>`<svg viewBox="0 0 400 300"><g transform="translate(150 280)"><path d="M-130 0A130 130 0 0 1 130 0Z" fill="#a8672e"/><path d="M-122 0A122 122 0 0 1 122 0Z" fill="#e0603a"/><path d="M-68 0A68 68 0 0 1 68 0Z" fill="#ff9a3d"/><path d="M-32 0A32 32 0 0 1 32 0Z" fill="#ffe28a"/></g>
+ <g stroke="#fff" stroke-width="2">${[[150,150,"القشرة الأرضية",40],[150,180,"الوشاح",95],[150,225,"اللب الخارجي",160],[150,265,"اللب الداخلي",230]].map(r=>`<line x1="${r[0]+40}" y1="${r[3]===40?152:r[1]}" x2="295" y2="${r[3]===40?60:r[3]===95?120:r[3]===160?180:240}"/>`).join('')}</g>
+ ${T(345,64,"القشرة الأرضية",15)}${T(345,124,"الوشاح",15)}${T(345,184,"اللب الخارجي",15)}${T(345,244,"اللب الداخلي",15)}</svg>`,
+plates:()=>`<svg viewBox="0 0 400 300">${T(100,30,"تباعد الصفائح",18,"#ffd23f")}<rect x="0" y="120" width="200" height="60" fill="#e0603a"/>
+ <g><rect x="0" y="80" width="90" height="40" fill="#a8672e"/><animateTransform attributeName="transform" type="translate" values="0;-12;0" dur="4s" repeatCount="indefinite"/></g><g><rect x="110" y="80" width="90" height="40" fill="#a8672e"/><animateTransform attributeName="transform" type="translate" values="0;12;0" dur="4s" repeatCount="indefinite"/></g>
+ <rect x="90" y="96" width="20" height="24" fill="#3d7bff"/>${ARR(100,175,100,128,"#ffd23f")}${T(100,215,"يتكوّن بحر (البحر الأحمر)",14)}
+ ${T(300,30,"تصادم الصفائح",18,"#ffd23f")}<rect x="200" y="120" width="200" height="60" fill="#e0603a"/><rect x="210" y="90" width="85" height="30" fill="#a8672e"/><rect x="305" y="90" width="85" height="30" fill="#a8672e"/><path d="M270 90L300 45L330 90Z" fill="#8a5222"/>${ARR(225,105,265,105,"#fff")}${ARR(375,105,335,105,"#fff")}${T(300,215,"تتكوّن الجبال",14)}
+ ${T(200,268,"الطبقة اللدنة والماجما تحرك الصفائح",16,"#ff9ea8")}</svg>`,
+quake:()=>`<svg viewBox="0 0 400 300"><rect y="70" width="400" height="230" fill="#a8672e"/><rect y="60" width="400" height="14" fill="#46d36a"/><path d="M230 60L205 300" stroke="#3a2210" stroke-width="4" stroke-dasharray="10 6"/>
+ ${[1,2,3].map(i=>`<circle cx="215" cy="200" r="10" fill="none" stroke="#ffd23f" stroke-width="3"><animate attributeName="r" values="10;120" dur="3s" begin="${i}s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="3s" begin="${i}s" repeatCount="indefinite"/></circle>`).join('')}
+ <path d="M215 200l8-18 4 14 14-6-10 12 14 6-16 2 4 14-12-10-8 14-2-16-16 2 12-10-12-10 16 2z" fill="#ff4b5c"/><line x1="215" y1="185" x2="225" y2="70" stroke="#fff" stroke-width="3" stroke-dasharray="6 5"/><circle cx="226" cy="66" r="9" fill="#ff4b5c"/>
+ ${T(120,212,"البؤرة",19)}${T(320,40,"المركز السطحي",18,"#ffd23f")}${T(110,120,"الصدع",17)}</svg>`,
+richter:()=>`<svg viewBox="0 0 400 300">${[1,2,3,4,5,6,7].map((n,i)=>{const h=8+Math.pow(1.8,i)*6;return `<rect x="${30+i*50}" y="${240-h}" width="36" height="${h}" rx="6" fill="hsl(${40-i*7} 95% 55%)"/>${T(48+i*50,264,n,18)}`}).join('')}
+ ${T(200,40,"مقياس ريختر",22,"#ffd23f")}${T(200,70,"كل درجة = طاقة أكبر 30 ضعفًا",17)}${T(200,292,"🌊 التسونامي: أمواج عملاقة من زلزال في قاع المحيط",13)}</svg>`,
+volcano:()=>`<svg viewBox="0 0 400 300"><rect y="250" width="400" height="50" fill="#8a5222"/><path d="M60 250L170 90h60l110 160z" fill="#7a5a4a"/><path d="M190 255v-165" stroke="#ff4b5c" stroke-width="16"/><ellipse cx="200" cy="275" rx="70" ry="18" fill="#ff6a3d"/>
+ <path d="M175 90q25 20 50 0l-8 40q-10 60 10 90q-30 10-50-30z" fill="#ff8a3d"><animate attributeName="opacity" values="1;.7;1" dur="1.5s" repeatCount="indefinite"/></path>
+ ${[0,1,2].map(i=>`<circle cx="200" cy="80" r="16" fill="#aaa" opacity=".7"><animate attributeName="cy" values="80;10" dur="3s" begin="${i}s" repeatCount="indefinite"/><animate attributeName="r" values="12;34" dur="3s" begin="${i}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="3s" begin="${i}s" repeatCount="indefinite"/></circle>`).join('')}
+ ${T(330,120,"الفوهة",16)}${T(340,200,"لابة",17,"#ffd23f")}${T(90,288,"خزان الماجما",15)}${T(80,180,"مخروط بركاني",15)}</svg>`,
+weather:()=>`<svg viewBox="0 0 400 300">${T(100,30,"تجوية فيزيائية",18,"#ffd23f")}<path d="M20 250l20-140 60-20 60 30 10 130z" fill="#9a8a7a"/><path d="M95 95l-8 60 10 40" stroke="#3a3030" stroke-width="6" fill="none"/><path d="M90 110l-5 40" stroke="#bfe6ff" stroke-width="8"><animate attributeName="stroke-width" values="4;10;4" dur="3s" repeatCount="indefinite"/></path>${T(100,275,"الماء يتجمد فيتمدد",14)}
+ ${T(300,30,"تجوية كيميائية",18,"#ffd23f")}<path d="M230 250V110h140v140z" fill="#d9c9a8"/><path d="M270 250q0-60 30-60t30 60z" fill="#1d1640"/>${[0,1,2,3].map(i=>`<line x1="${250+i*30}" y1="60" x2="${245+i*30}" y2="80" stroke="#7fd8ff" stroke-width="3"><animate attributeName="y1" values="50;110" dur="1s" begin="${i*.25}s" repeatCount="indefinite"/><animate attributeName="y2" values="60;120" dur="1s" begin="${i*.25}s" repeatCount="indefinite"/></line>`).join('')}${T(300,275,"المواد الكيميائية تذيب الصخر · كهف",14)}</svg>`,
+erosion:()=>`<svg viewBox="0 0 400 300"><path d="M0 120Q120 110 200 200T400 260V300H0z" fill="#a8672e"/><path d="M0 120Q120 110 200 200T400 260" stroke="#46d36a" stroke-width="8" fill="none"/>
+ <path id="er" d="M40 115Q120 112 200 196T395 255" fill="none"/>${[0,1,2,3,4].map(i=>`<circle r="6" fill="#d9c39a"><animateMotion dur="4s" begin="${i*.8}s" repeatCount="indefinite"><mpath href="#er"/></animateMotion></circle>`).join('')}
+ ${[0,1,2].map(i=>`<path d="M${30+i*20} ${50+i*18}h70" stroke="#bfe6ff" stroke-width="4" stroke-linecap="round"><animate attributeName="opacity" values="0;1;0" dur="2s" begin="${i*.5}s" repeatCount="indefinite"/></path>`).join('')}
+ ${T(90,40,"الرياح",17)}${T(300,150,"المياه والجاذبية",17)}${T(200,290,"نقل الفتات من مكان إلى آخر",17,"#ffd23f")}</svg>`,
+deposit:()=>`<svg viewBox="0 0 400 300"><rect y="0" width="400" height="300" fill="#16246b"/><path d="M0 60Q100 80 160 140T200 300H0z" fill="#3d7bff"/>
+ ${[0,1,2,3].map(i=>`<path d="M${20+i*40} ${210+i*8}h${150-i*20}" stroke="hsl(${30+i*8} 60% ${55-i*6}%)" stroke-width="14" stroke-linecap="round"/>`).join('')}${T(110,180,"طبقات رسوبية",16)}
+ <path d="M220 260q40-60 80 0q40-50 90 0v40H220z" fill="#e8c27a"/><path d="M230 250q35-45 70 0" stroke="#c99a50" stroke-width="3" fill="none"/>${T(305,190,"كثبان رملية",17)}${T(305,212,"تكوّنها الرياح",14,"#ffd23f")}
+ ${T(200,40,"الترسيب: استقرار الفتات",20,"#ffd23f")}</svg>`,
+soil:()=>`<svg viewBox="0 0 400 300"><rect x="60" y="20" width="200" height="12" fill="#46d36a"/><rect x="60" y="32" width="200" height="80" fill="#4a2f1a"/><rect x="60" y="112" width="200" height="80" fill="#8a5a30"/><rect x="60" y="192" width="200" height="90" fill="#b8a080"/>
+ ${[[90,210],[140,236],[200,220],[230,255],[110,262]].map(p=>`<path d="M${p[0]} ${p[1]}l18-8 14 10-6 14-20 2z" fill="#8a7a6a"/>`).join('')}
+ <path d="M120 32v50l-10 20M120 70l14 16M200 32v70l8 30M200 60l-14 22" stroke="#e8d9b0" stroke-width="3" fill="none"/>
+ ${T(330,70,"النطاق أ",20,"#ffd23f")}${T(330,92,"دبال ومغذيات",14)}${T(330,150,"النطاق ب",20,"#ffd23f")}${T(330,172,"دبال أقل وصلصال",14)}${T(330,235,"النطاق ج",20,"#ffd23f")}${T(330,257,"فتات صخري",14)}</svg>`
+};
+const WICON={
+ life:'<svg viewBox="0 0 64 64"><path d="M32 30C20 8 4 14 8 28s20 10 24 2zM32 30c12-22 28-16 24-2s-20 10-24 2zM32 32c-10 14-22 18-20 6M32 32c10 14 22 18 20 6" fill="#fff"/><path d="M32 18v32" stroke="#1a6a3a" stroke-width="4" stroke-linecap="round"/><path d="M32 18l-6-8M32 18l6-8" stroke="#1a6a3a" stroke-width="3"/></svg>',
+ earth:'<svg viewBox="0 0 64 64"><path d="M6 56L26 18h12l20 38z" fill="#fff"/><path d="M26 18q6 6 12 0l-3 12q2 10-3 14q-6-6-4-14z" fill="#ff4b5c"/><circle cx="30" cy="10" r="5" fill="#fff" opacity=".8"/><circle cx="38" cy="6" r="4" fill="#fff" opacity=".6"/></svg>'
+};
+const artHTML=k=>{if(k.startsWith('f:')){return `<div class="art food">${k.slice(2).split('|').map(s=>{const em=[...s][0];const rest=s.slice(em.length);return `<div>${em}${rest?`<small>${rest}</small>`:''}</div>`}).join('')}</div>`}return `<div class="art">${ART[k]()}</div>`};
+
+/* ===================== STATE ===================== */
+const $=id=>document.getElementById(id);
+const TC=["#ff4fa3","#3d7bff","#ffb21f","#19c9a0","#a77bff"];
+const S={mode:"solo",teams:["النجمات","الكواكب","الأقمار","الشهب","المجرات"].map((n,i)=>({n:"فريق "+n,c:TC[i],s:0})),turn:0,timer:true,sound:true,coins:0,stars:{},world:null};
+try{const sv=JSON.parse(localStorage.getItem("g5r3")||"{}");if(sv.stars)S.stars=sv.stars;if(sv.coins)S.coins=sv.coins}catch(e){}
+const save=()=>{try{localStorage.setItem("g5r3",JSON.stringify({stars:S.stars,coins:S.coins}))}catch(e){}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const STAR=(on)=>`<svg viewBox="0 0 64 64" class="${on?'on':''}"><path d="M32 4l8 18 20 2-15 13 4 20-17-10-17 10 4-20L4 24l20-2z" fill="${on?'#ffd23f':'#d9dcf2'}" stroke="${on?'#c99a00':'#b9bde6'}" stroke-width="3" stroke-linejoin="round"/></svg>`;
+const starTxt=n=>"★".repeat(n)+"☆".repeat(3-n);
+
+/* sound */
+let AC=null;
+const tone=(f,d=.12,type="sine",dl=0,v=.18)=>{if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+dl;o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}};
+const SFX={ok:()=>{tone(660,.12,"triangle");tone(990,.2,"triangle",.1)},bad:()=>{tone(180,.25,"sawtooth",0,.12);tone(140,.3,"sawtooth",.12,.1)},tap:()=>tone(520,.06,"square",0,.06),win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.25,"triangle",i*.13)),tick:()=>tone(880,.04,"square",0,.04)};
+
+/* screens */
+const show=id=>{document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));window.scrollTo(0,0);if(id==="map")renderMap();if(id==="world")renderWorld()};
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{SFX.tap();show(b.dataset.go)});
+
+/* starfield */
+(()=>{const sk=$("sky");let h="";for(let i=0;i<90;i++){const s=Math.random()*2.5+1;h+=`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;width:${s}px;height:${s}px;animation-delay:${Math.random()*3}s;opacity:${.4+Math.random()*.6}"></i>`}sk.insertAdjacentHTML("beforeend",h)})();
+
+/* ===================== HOME ===================== */
+const renderNames=()=>{$("tnames").innerHTML=S.teams.map((t,i)=>`<input aria-label="اسم المجموعة ${i+1}" data-i="${i}" style="background:${t.c};color:#fff" value="">`).join('');$("tnames").querySelectorAll("input").forEach(inp=>{inp.value=S.teams[inp.dataset.i].n;inp.oninput=()=>S.teams[inp.dataset.i].n=inp.value||("فريق "+(+inp.dataset.i+1))})};
+renderNames();
+$("mSolo").onclick=()=>{S.mode="solo";$("mSolo").classList.add("on");$("mTeam").classList.remove("on");$("tnames").classList.remove("on");SFX.tap()};
+$("mTeam").onclick=()=>{S.mode="team";$("mTeam").classList.add("on");$("mSolo").classList.remove("on");$("tnames").classList.add("on");SFX.tap()};
+$("optTimer").onchange=e=>S.timer=e.target.checked;
+$("optSound").onchange=e=>{S.sound=e.target.checked;sndIcon()};
+const sndIcon=()=>{$("sndBtn").innerHTML=`<svg viewBox="0 0 24 24" fill="#fff"><path d="M4 9h4l5-4v14l-5-4H4z"/>${S.sound?'<path d="M16 8q3 4 0 8M18.5 5.5q5 6.5 0 13" stroke="#fff" stroke-width="2" fill="none"/>':'<path d="M16 9l6 6M22 9l-6 6" stroke="#fff" stroke-width="2"/>'}</svg>`};
+sndIcon();$("sndBtn").onclick=()=>{S.sound=!S.sound;$("optSound").checked=S.sound;sndIcon();SFX.tap()};
+$("goStart").onclick=()=>{S.teams.forEach(t=>t.s=0);S.turn=0;SFX.win();show("map")};
+
+const teamBar=()=>S.mode!=="team"?"":`<div id="teams">${S.teams.map((t,i)=>`<div class="tm ${i===S.turn?'cur':''}" style="background:${t.c}33;border-color:${i===S.turn?'#ffd23f':t.c}"><span>${esc(t.n)}</span><b>${t.s}</b></div>`).join('')}</div>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const coinsTxt=()=>`<svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd23f" stroke="#c99a00" stroke-width="2"/><path d="M12 6l2 4 4 .5-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.5z" fill="#fff"/></svg> ${S.coins}`;
+
+/* ===================== MAP ===================== */
+const wStars=k=>Object.keys(STG).filter(s=>s!=="learn"&&(k!=="food"||s!=="order")).reduce((a,s)=>a+(S.stars[k+"."+s]||0),0);
+const wMax=k=>(k==="food"?5:6)*3;
+const TIPS=["التكاثر الجنسي يحتاج إلى أبوين","الفراشة تمر بتحول كامل: بيضة ← يرقة ← عذراء ← بالغة","الجرادة تمر بتحول غير كامل","زيادة درجة على مقياس ريختر = طاقة أكبر 30 ضعفًا","النطاق أ في التربة غني بالدبال","كل كوكب فيه بطاقات تعلّم قبل التحديات"];
+function renderMap(){$("coinChip").innerHTML=coinsTxt();$("teamsMap").innerHTML=teamBar();$("mapTip").textContent=TIPS[Math.floor(Math.random()*TIPS.length)];
+ $("planets").innerHTML=Object.entries(W).map(([k,w])=>`<button class="planet" data-w="${k}"><div class="orb ${w.cls}">${WICON[k]}</div><div><h3>${w.name.replace("كوكب ","")}</h3><div class="st">★ ${wStars(k)} / ${wMax(k)}</div></div></button>`).join('');
+ $("planets").querySelectorAll(".planet").forEach(b=>b.onclick=()=>{SFX.tap();S.world=b.dataset.w;show("world")})}
+$("grandBtn").onclick=()=>{SFX.tap();S.world="all";startStage("boss")};
+
+/* ===================== WORLD ===================== */
+function renderWorld(){const w=W[S.world];$("coinChip2").innerHTML=coinsTxt();$("wOrb").className="orb "+w.cls;$("wOrb").innerHTML=WICON[S.world];$("wName").textContent=w.name;$("wDesc").textContent=w.desc;
+ const list=["learn","jump","race","order","sort","match","boss"].filter(s=>s==="learn"||w[s==="race"||s==="boss"||s==="jump"?"qs":s]);
+ $("stages").innerHTML=list.map(s=>{const st=STG[s],n=S.stars[S.world+"."+s]||0;return `<button class="stage ${s==="learn"?"first":s==="jump"?"feat":""}" data-s="${s}"><div class="ic" style="background:${st.c}"><svg viewBox="0 0 56 56">${st.i}</svg></div><div><h3>${st.n}</h3><p>${st.d}${s==="learn"?" · "+w.learn.length+" بطاقات":""}</p>${s==="learn"?"":`<div class="s">${starTxt(n)}</div>`}</div></button>`}).join('');
+ $("stages").querySelectorAll(".stage").forEach(b=>b.onclick=()=>{SFX.tap();b.dataset.s==="learn"?openLearn():startStage(b.dataset.s)})}
+
+/* ===================== LEARN ===================== */
+let li=0;
+function openLearn(){const w=W[S.world];$("learnTitle").textContent="تعلّمي أولًا · "+w.name;
+ $("track").innerHTML=w.learn.map((c,i)=>`<article class="lcard">${artHTML(c.art)}<div><span class="n">${i+1} / ${w.learn.length}</span><h3>${c.t}</h3><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
+ $("dots").innerHTML=w.learn.map(()=>"<i></i>").join('');li=0;show("learn");goCard(0,true)}
+function goCard(i,inst){const n=W[S.world].learn.length;li=Math.max(0,Math.min(n-1,i));const c=$("track").children[li];c.scrollIntoView({inline:"center",block:"nearest",behavior:inst?"auto":"smooth"});upDots()}
+function upDots(){const n=W[S.world].learn.length;[...$("dots").children].forEach((d,j)=>d.classList.toggle("on",j===li));$("lNext").textContent=li===n-1?"ابدئي مغامرة القفز":"التالي";$("lPrev").style.visibility=li?"visible":"hidden"}
+$("track").addEventListener("scroll",()=>{const t=$("track"),w=t.clientWidth+20;const i=Math.round(Math.abs(t.scrollLeft)/w);if(i!==li&&i<W[S.world].learn.length){li=i;upDots()}},{passive:true});
+$("lPrev").onclick=()=>{SFX.tap();goCard(li-1)};
+$("lNext").onclick=()=>{SFX.tap();if(li===W[S.world].learn.length-1)startStage("jump");else goCard(li+1)};
+$("learnBack").onclick=()=>show("world");
+document.addEventListener("keydown",e=>{if(!$("learn").classList.contains("on"))return;if(e.key==="ArrowLeft")goCard(li+1);if(e.key==="ArrowRight")goCard(li-1)});
+
+/* ===================== PLAY ENGINE ===================== */
+let G=null,timerId=null;
+function startStage(stage){
+ if(stage==="jump")return startJump();
+ const pool=S.world==="all"?Object.values(W).flatMap(w=>w.qs):W[S.world].qs;
+ let tasks=[];
+ if(stage==="race")tasks=shuf(pool).slice(0,8).map(q=>({t:"q",q}));
+ else if(stage==="boss")tasks=shuf(pool).slice(0,S.world==="all"?12:10).map(q=>({t:"q",q}));
+ else tasks=W[S.world][stage].map(x=>({t:stage,x}));
+ G={stage,tasks,i:0,score:0,got:0,max:0,hearts:stage==="boss"?3:0,streak:0,lock:false};
+ $("ring").hidden=!(S.timer&&(stage==="race"||stage==="boss"));
+ show("play");nextTask()}
+function hud(){$("pScore").innerHTML=coinsTxt().replace(/ \d+$/," "+G.score);$("prog").style.width=(G.i/G.tasks.length*100)+"%";
+ $("hearts").textContent=G.stage==="boss"?"♥".repeat(G.hearts)+"♡".repeat(3-G.hearts):"";
+ $("streak").hidden=G.streak<2;$("streak").textContent="سلسلة ×"+G.streak;
+ $("teamsPlay").innerHTML=teamBar();
+ const tn=$("turn");if(S.mode==="team"){const t=S.teams[S.turn];tn.hidden=false;tn.style.background=t.c;tn.textContent="الدور الآن: "+t.n}else tn.hidden=true}
+function nextTask(){clearInterval(timerId);$("fb").className="fb";G.lock=false;G.bonus=0;
+ if(G.i>=G.tasks.length||(G.stage==="boss"&&G.hearts<=0))return endStage();
+ hud();const k=G.tasks[G.i];({q:renderQ,order:renderOrder,sort:renderSort,match:renderMatch})[k.t](k)}
+function award(frac,why,head){
+ const pts=Math.round(frac*100*(G.stage==="boss"?2:1))+(frac===1&&G.streak>0?G.streak*20:0)+(G.bonus||0);
+ G.max+=1;G.got+=frac;
+ if(frac>=.99){G.streak++;SFX.ok()}else{G.streak=0;SFX.bad();if(G.stage==="boss")G.hearts--}
+ G.score+=frac>0?pts:0;S.coins+=frac>0?Math.round(pts/10):0;
+ if(S.mode==="team"&&frac>0)S.teams[S.turn].s+=pts;
+ const good=frac>=.99;$("fb").className="fb on "+(good?"good":"bad");
+ $("fbH").textContent=head||(good?["رائع! إجابة صحيحة","ممتاز يا بطلة!","أحسنتِ! استمري","عبقرية علمية!"][Math.floor(Math.random()*4)]+(pts&&good?"  +"+pts:""):"لا بأس، نتعلم من الخطأ");
+ $("fbT").innerHTML=why||"";G.i++;hud();
+ $("prog").style.width=(G.i/G.tasks.length*100)+"%";
+ if(S.mode==="team")S.turn=(S.turn+1)%S.teams.length;
+ $("nextBtn").textContent=G.i>=G.tasks.length||(G.stage==="boss"&&G.hearts<=0)?"النتيجة":"التالي";
+ setTimeout(()=>$("fb").scrollIntoView({behavior:"smooth",block:"nearest"}),60)}
+$("nextBtn").onclick=()=>{SFX.tap();if(S.mode==="team"){hud()}nextTask()};
+$("quit").onclick=()=>{clearInterval(timerId);show(S.world==="all"?"map":"world")};
+
+const SH=['<svg class="sh" viewBox="0 0 40 40"><path d="M20 4l16 30H4z" fill="#fff"/></svg>','<svg class="sh" viewBox="0 0 40 40"><path d="M20 3l17 17-17 17L3 20z" fill="#fff"/></svg>','<svg class="sh" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#fff"/></svg>','<svg class="sh" viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="4" fill="#fff"/></svg>'];
+function renderQ(k){const [q,a,why]=k.q,tf=typeof a==="boolean";
+ const opts=tf?[["صح",a===true],["خطأ",a===false]]:shuf(a.map((o,i)=>[o,i===0]));
+ $("stageArea").innerHTML=`<div class="qbox"><span class="kind" style="background:${tf?'#ff8a3d':'#3d7bff'}">${tf?"صح أم خطأ؟":"اختاري الإجابة الصحيحة"}${G.stage==="boss"?" · نقاط ×2":""}</span><div class="q">${q}</div></div>
+ <div class="answers ${tf?'tf':''}">${opts.map((o,i)=>`<button class="ans" data-c="${o[1]?1:0}">${tf?(i?'<svg class="sh" viewBox="0 0 40 40"><path d="M8 8l24 24M32 8L8 32" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>':'<svg class="sh" viewBox="0 0 40 40"><path d="M6 21l10 10L34 9" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></svg>'):SH[i]}<span>${o[0]}</span></button>`).join('')}</div>`;
+ const right=tf?(a?"صح":"خطأ"):a[0];
+ const btns=[...$("stageArea").querySelectorAll(".ans")];
+ const finish=(b)=>{if(G.lock)return;G.lock=true;clearInterval(timerId);btns.forEach(x=>{x.classList.add(x.dataset.c==="1"?"ok":"dim")});if(b&&b.dataset.c!=="1"){b.classList.remove("dim");b.classList.add("bad","shake")}
+  const ok=b&&b.dataset.c==="1";award(ok?1:0,`${ok?"":"الإجابة الصحيحة: <b>"+right+"</b><br>"}${why}`,b?null:"انتهى الوقت!")};
+ btns.forEach(b=>b.onclick=()=>finish(b));
+ G.bonus=0;if(!$("ring").hidden){const tot=G.stage==="boss"?15:20;let t=tot;const C=$("ringC");$("ringT").textContent=t;C.style.strokeDashoffset=0;
+  timerId=setInterval(()=>{t--;$("ringT").textContent=t;C.style.strokeDashoffset=169.6*(1-t/tot);G.bonus=t*3;if(t<=5&&t>0)SFX.tick();if(t<=0){G.bonus=0;finish(null)}},1000);G.bonus=tot*3}}
+
+function renderOrder(k){const x=k.x,n=x.items.length;
+ const lab=(it)=>x.moon?`${moon(it[1],56)}<span>${it[0]}</span>`:x.planet?`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="${it[1]}"/></svg><span>${it[0]}</span>`:`<span>${it[0]}</span>`;
+ const items=x.items.map((it,i)=>({it,i}));let order=shuf(items);if(order.every((o,j)=>o.i===j))order=order.reverse();
+ const placed=[];
+ $("stageArea").innerHTML=`<div class="qbox"><span class="kind" style="background:#19a99c">تحدي الترتيب</span><div class="q">${x.p}</div><div class="inst">اضغطي البطاقات بالترتيب الصحيح</div>
+ <div class="slots">${items.map((_,j)=>`<div class="slot" data-j="${j}"><span class="num">${j+1}</span></div>`).join('')}</div>
+ <div class="pool">${order.map(o=>`<button class="tile" data-i="${o.i}">${lab(o.it)}</button>`).join('')}</div>
+ <div class="ctrl"><button class="btn gh" style="background:#e9ebff;color:#1a1840;box-shadow:0 6px 0 #b9bde6" id="undo">تراجع</button><button class="btn tl" id="check">تحقّقي</button></div></div>`;
+ const slots=[...$("stageArea").querySelectorAll(".slot")];
+ const paint=()=>slots.forEach((s,j)=>{const p=placed[j];s.classList.toggle("fill",p!==undefined);s.innerHTML=`<span class="num">${j+1}</span>${p!==undefined?lab(x.items[p]):""}`});
+ $("stageArea").querySelectorAll(".tile").forEach(t=>t.onclick=()=>{if(G.lock||placed.length>=n)return;SFX.tap();placed.push(+t.dataset.i);t.classList.add("gone");paint()});
+ $("undo").onclick=()=>{if(G.lock||!placed.length)return;const v=placed.pop();$("stageArea").querySelector(`.tile[data-i="${v}"]`).classList.remove("gone");paint()};
+ $("check").onclick=()=>{if(G.lock)return;if(placed.length<n){$("check").classList.add("shake");setTimeout(()=>$("check").classList.remove("shake"),400);return}G.lock=true;
+  let c=0;slots.forEach((s,j)=>{const ok=placed[j]===j;if(ok)c++;s.classList.add(ok?"ok":"bad")});
+  award(c/n,`الترتيب الصحيح: <b>${x.items.map(i=>i[0]).join(" ← ")}</b>`,c===n?"ترتيب مثالي!":`${c} من ${n} في مكانها الصحيح`)}}
+
+function renderSort(k){const x=k.x;let sel=null,errs=0,done=0;const items=shuf(x.items.map((it,i)=>({it,i})));
+ const lab=s=>s.includes("|")?`<span class="em">${s.split("|")[0]}</span><span>${s.split("|")[1]}</span>`:`<span>${s}</span>`;
+ $("stageArea").innerHTML=`<div class="qbox"><span class="kind" style="background:#ff8a3d">تحدي التصنيف</span><div class="q">${x.p}</div><div class="inst">اختاري بطاقة ثم اضغطي السلة المناسبة</div>
+ <div class="pool">${items.map(o=>`<button class="tile" data-i="${o.i}">${lab(o.it[0])}</button>`).join('')}</div>
+ <div class="bins">${x.bins.map((b,j)=>`<button class="bin" data-b="${j}" style="background:${b[1]}"><h4>${b[0]}</h4><div class="in"></div></button>`).join('')}</div></div>`;
+ const tiles=[...$("stageArea").querySelectorAll(".tile")],bins=[...$("stageArea").querySelectorAll(".bin")];
+ tiles.forEach(t=>t.onclick=()=>{if(G.lock)return;SFX.tap();tiles.forEach(z=>z.classList.remove("sel"));t.classList.add("sel");sel=+t.dataset.i;bins.forEach(b=>b.classList.add("hint"))});
+ bins.forEach(b=>b.onclick=()=>{if(sel===null||G.lock)return;const it=x.items[sel],t=tiles.find(z=>+z.dataset.i===sel);
+  if(it[1]===+b.dataset.b){SFX.ok();t.classList.add("gone");b.querySelector(".in").insertAdjacentHTML("beforeend",`<span>${it[0].replace("|"," ")}</span>`);done++}
+  else{SFX.bad();errs++;b.classList.add("shake");t.classList.add("shake");setTimeout(()=>{b.classList.remove("shake");t.classList.remove("shake")},400)}
+  t.classList.remove("sel");sel=null;bins.forEach(z=>z.classList.remove("hint"));
+  if(done===x.items.length){G.lock=true;const f=Math.max(0,(x.items.length-errs)/x.items.length);award(errs===0?1:f,errs?`عدد المحاولات الخاطئة: ${errs}`:"صنّفتِ كل البطاقات من أول مرة!",errs===0?"تصنيف مثالي!":"أكملتِ التصنيف!")}})}
+
+function renderMatch(k){const x=k.x;let st=null,errs=0,done=0;const L=shuf(x.pairs.map((p,i)=>({t:p[0],i}))),R=shuf(x.pairs.map((p,i)=>({t:p[1],i})));
+ $("stageArea").innerHTML=`<div class="qbox"><span class="kind" style="background:#ff4fa3">تحدي المطابقة</span><div class="q">${x.p}</div><div class="inst">اضغطي المصطلح ثم معناه</div>
+ <div class="mcols"><div>${L.map(o=>`<button class="mi term" data-i="${o.i}" data-s="L">${o.t}</button>`).join('')}</div><div>${R.map(o=>`<button class="mi" data-i="${o.i}" data-s="R">${o.t}</button>`).join('')}</div></div></div>`;
+ const all=[...$("stageArea").querySelectorAll(".mi")];
+ all.forEach(b=>b.onclick=()=>{if(G.lock)return;
+  if(!st||st.dataset.s===b.dataset.s){all.forEach(z=>z.classList.remove("sel"));b.classList.add("sel");st=b;SFX.tap();return}
+  if(st.dataset.i===b.dataset.i){SFX.ok();st.classList.remove("sel");st.classList.add("done");b.classList.add("done");done++}
+  else{SFX.bad();errs++;[st,b].forEach(z=>{z.classList.add("shake");setTimeout(()=>z.classList.remove("shake"),400)});st.classList.remove("sel")}
+  st=null;if(done===x.pairs.length){G.lock=true;award(errs===0?1:Math.max(0,(x.pairs.length-errs)/x.pairs.length),errs?`عدد المحاولات الخاطئة: ${errs}`:"كل الأزواج صحيحة من أول مرة!",errs===0?"مطابقة مثالية!":"أكملتِ المطابقة!")}})}
+
+/* ===================== END ===================== */
+function endStage(){clearInterval(timerId);const frac=G.max?G.got/G.max:0;const lost=G.stage==="boss"&&G.hearts<=0&&G.i<G.tasks.length;
+ const n=lost?0:frac>=.9?3:frac>=.65?2:frac>=.35?1:0;const key=S.world+"."+G.stage;
+ if(n>(S.stars[key]||0))S.stars[key]=n;save();
+ $("endH").textContent=lost?"نفدت القلوب!":n===3?"أسطورة العلوم!":n===2?"عمل رائع!":n===1?"بداية جيدة!":"حاولي مرة أخرى";
+ $("bigStars").innerHTML=[0,1,2].map(i=>STAR(i<n).replace('class="on"',`class="on" style="animation-delay:${i*.25}s"`)).join('');
+ $("endTxt").innerHTML=`${STG[G.stage].n} · النقاط: <b>${G.score}</b> · الدقة: <b>${Math.round(frac*100)}%</b>`;
+ $("podium").innerHTML=S.mode==="team"?[...S.teams].sort((a,b)=>b.s-a.s).map((t,i)=>`<div style="background:${t.c}"><span>${i+1}. ${esc(t.n)}</span><span>${t.s}</span></div>`).join(''):"";
+ const w=S.world;const order=["jump","race","order","sort","match","boss"].filter(s=>w!=="all"&&W[w][s==="race"||s==="boss"||s==="jump"?"qs":s]);const nx=order[order.indexOf(G.stage)+1];
+ $("toWorld").textContent=w==="all"?"خريطة الكواكب":nx?STG[nx].n:"العودة للكوكب";
+ $("toWorld").onclick=()=>{SFX.tap();if(w==="all")show("map");else if(nx)startStage(nx);else show("world")};
+ $("again").onclick=()=>{SFX.tap();startStage(G.stage)};
+ show("end");if(n>=2){SFX.win();confetti()}else if(n===1)SFX.ok()}
+
+function confetti(){const c=$("confetti"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+ const cols=["#ff4fa3","#ffd23f","#19d3c5","#3d7bff","#ff8a3d","#fff"];const P=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,v:2+Math.random()*4,s:6+Math.random()*8,r:Math.random()*6,w:Math.random()*.2-.1,c:cols[Math.floor(Math.random()*6)]}));
+ let f=0;const step=()=>{x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.x+=Math.sin((f+p.r*10)/15)*1.5;p.r+=p.w;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<220)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)};step()}
+/* ===================== JUMP ADVENTURE (platformer + escape) ===================== */
+const TS=45,ROWS=12,VW=960,VH=540,NEED=6;
+const CHARS=[{id:"astro",n:"نجمة",d:"رائدة الفضاء"},{id:"robo",n:"نور",d:"الروبوت الذكي"},{id:"alien",n:"كوكو",d:"الصديق الفضائي"}];
+let CH="astro";try{CH=localStorage.getItem("g4r3ch")||"astro"}catch(e){}
+const THEME={
+ life:{bgk:"food",top:"#46d36a",dirt:"#8a5a30",dot:"#6a4220",brick:"#e0913f",brick2:"#b86e25",en:"germ",enN:"الآفات الضارة"},
+ earth:{bgk:"volcano",top:"#e8b067",dirt:"#a8502a",dot:"#7a3a1a",brick:"#9a6a4a",brick2:"#6e4a30",en:"meteor",enN:"الصخور الملتهبة"}
+};
+let J=null,jRaf=0;
+const K={l:0,r:0,j:0,jp:0};
+const cv=$("jcv"),cx=cv.getContext("2d");
+
+function buildLevel(){const L=150,g=Array.from({length:ROWS},()=>Array(L).fill("."));
+ for(let x=0;x<L;x++){g[10][x]="=";g[11][x]="="}
+ const gaps=[[22,24],[48,50],[78,81],[108,110]];
+ gaps.forEach(([a,b])=>{for(let x=a;x<=b;x++){g[10][x]=".";g[11][x]="."}});
+ [8,16,30,40,57,68,88,98,118,128].forEach(x=>g[6][x]="?");
+ [15,17,39,41,56,58,97,99,117,119].forEach(x=>g[6][x]="#");
+ [[64,2],[65,2],[92,1],[93,2],[102,1]].forEach(([x,h])=>{for(let i=0;i<h;i++)g[9-i][x]="#"});
+ for(let i=0;i<5;i++)for(let h=0;h<=i;h++)g[9-h][134+i]="#";
+ const coins=[];const C=(x,y)=>coins.push({x:x*TS+TS/2,y:y*TS+TS/2,t:0});
+ gaps.forEach(([a,b])=>{for(let x=a-1;x<=b+1;x++)C(x,7)});
+ [4,5,6,44,45,72,73,74,113,114].forEach(x=>C(x,8));
+ [15,16,17,39,40,41,97,98,99].forEach(x=>C(x,4));
+ for(let i=0;i<5;i++)C(134+i,8-i-1);
+ const enemies=[12,27,36,45,54,70,85,95,104,115,124,131].map(x=>({x:x*TS,y:9*TS+9,w:40,h:36,vx:-1.3,vy:0,dead:0}));
+ return {g,L,gaps,coins,enemies,door:{x:143*TS,y:8*TS-10,w:TS*1.5,h:2*TS+10}}}
+
+const solid=(tx,ty)=>{if(!J)return false;if(tx<0||tx>=J.lv.L)return true;if(ty<0||ty>=ROWS)return false;return "=#?UXS".includes(J.lv.g[ty][tx])};
+function moveCollide(o,dx,dy,onHead){
+ o.x+=dx;let hit=false;
+ let x0=Math.floor(o.x/TS),x1=Math.floor((o.x+o.w-.01)/TS),y0=Math.floor(o.y/TS),y1=Math.floor((o.y+o.h-.01)/TS);
+ for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++)if(solid(tx,ty)){if(dx>0)o.x=tx*TS-o.w;else if(dx<0)o.x=(tx+1)*TS;hit=true}
+ o.y+=dy;let land=false,head=null;
+ x0=Math.floor(o.x/TS);x1=Math.floor((o.x+o.w-.01)/TS);y0=Math.floor(o.y/TS);y1=Math.floor((o.y+o.h-.01)/TS);
+ for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++)if(solid(tx,ty)){
+  if(dy>0){o.y=ty*TS-o.h;land=true}else if(dy<0){o.y=(ty+1)*TS;const c=Math.abs((tx+.5)*TS-(o.x+o.w/2));if(!head||c<head.c)head={tx,ty,c}}
+  o.vy=0}
+ if(head&&onHead)onHead(head.tx,head.ty);
+ return {hit,land}}
+
+function startJump(){const w=S.world;J={w,th:THEME[w],lv:buildLevel(),p:{x:2*TS,y:8*TS,w:34,h:66,vx:0,vy:0,on:false,face:1,inv:0,anim:0,coy:0,buf:0},
+ cam:0,hearts:3,keys:0,score:0,got:0,max:0,pause:true,toast:null,parts:[],safe:{x:2*TS,y:8*TS},t:0,qpool:shuf(W[w].qs),qi:0,stars:Array.from({length:120},()=>[Math.random()*VW*3,Math.random()*VH*.75,Math.random()*2+1])};
+ $("jName").textContent=W[w].name;show("jump");sizeCv();showPick();cancelAnimationFrame(jRaf);let last=performance.now(),acc=0;
+ const loop=now=>{if(!$("jump").classList.contains("on"))return;acc+=Math.min(100,now-last);last=now;while(acc>=16.67){if(!J.pause)step();J.t++;acc-=16.67}draw();jRaf=requestAnimationFrame(loop)};jRaf=requestAnimationFrame(loop)}
+
+function sizeCv(){const wrap=$("jwrap"),r=Math.min(wrap.clientWidth,(innerHeight-(isFS()?80:120))*16/9);cv.style.width=r+"px";cv.style.height=r*9/16+"px";const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r*d);cv.height=Math.round(r*9/16*d)}
+addEventListener("resize",()=>{if(J&&$("jump").classList.contains("on"))sizeCv()});
+const FSI=on=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round">${on?'<path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6"/>':'<path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/>'}</svg>`;
+const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement)||document.body.classList.contains("pfs");
+const fsUI=()=>{const on=isFS();document.querySelectorAll(".fsb").forEach(b=>{b.innerHTML=FSI(on);b.setAttribute("aria-label",on?"الخروج من ملء الشاشة":"ملء الشاشة")});$("fsHome").textContent=on?"الخروج من ملء الشاشة":"ملء الشاشة";if(J&&$("jump").classList.contains("on"))setTimeout(sizeCv,80)};
+const toggleFS=async()=>{SFX.tap();const d=document,el=d.documentElement;
+ if(d.fullscreenElement||d.webkitFullscreenElement){try{await (d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(e){}return fsUI()}
+ if(d.body.classList.contains("pfs")){d.body.classList.remove("pfs");return fsUI()}
+ try{const f=el.requestFullscreen||el.webkitRequestFullscreen;if(!f)throw 0;await f.call(el)}catch(e){d.body.classList.add("pfs");const n=$("fsNote");n.hidden=false;setTimeout(()=>n.hidden=true,6000)}fsUI()};
+document.querySelectorAll(".fsb,#fsHome").forEach(b=>b.onclick=toggleFS);
+document.addEventListener("fullscreenchange",fsUI);document.addEventListener("webkitfullscreenchange",fsUI);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("pfs")){document.body.classList.remove("pfs");fsUI()}});
+fsUI();
+
+const toast=(t,f=120)=>{J.toast={t,u:J.t+f}};
+const burst=(x,y,c,n=10)=>{for(let i=0;i<n;i++)J.parts.push({x,y,vx:(Math.random()-.5)*8,vy:-Math.random()*8-2,l:40,c})};
+
+function step(){const p=J.p,lv=J.lv;
+ const tgt=(K.r-K.l)*6.2;p.vx+=(tgt-p.vx)*(p.on?.28:.14);if(K.r!==K.l)p.face=K.r?1:-1;
+ if(K.jp){p.buf=7;K.jp=0}if(p.buf>0)p.buf--;
+ p.coy=p.on?7:Math.max(0,p.coy-1);
+ if(p.buf>0&&p.coy>0){p.vy=-19;p.on=false;p.coy=0;p.buf=0;tone(420,.08,"square",0,.06);tone(640,.1,"square",.05,.05)}
+ if(!K.j&&p.vy<-7)p.vy=-7;
+ p.vy=Math.min(18,p.vy+.9);
+ const r=moveCollide(p,p.vx,p.vy,hitBlock);p.on=r.land;if(r.hit)p.vx=0;
+ if(p.on){p.anim+=Math.abs(p.vx)*.08;const fx=Math.floor((p.x+2)/TS),fx2=Math.floor((p.x+p.w-2)/TS),fy=Math.floor((p.y+p.h+2)/TS);if(solid(fx,fy)&&solid(fx2,fy))J.safe={x:p.x,y:p.y}}
+ if(p.inv>0)p.inv--;
+ if(p.y>ROWS*TS+80){J.hearts--;tone(200,.3,"sawtooth",0,.1);if(J.hearts<=0)return reset();p.x=J.safe.x;p.y=J.safe.y-10;p.vx=p.vy=0;p.inv=70;toast("احذري الحفرة!")}
+ J.cam=Math.max(0,Math.min(lv.L*TS-VW,p.x-VW*.38));
+ lv.enemies.forEach(e=>{if(e.x<J.cam-200||e.x>J.cam+VW+200)return;
+  if(e.dead){e.dead++;return}
+  e.vy=Math.min(16,e.vy+.9);const rr=moveCollide(e,e.vx,e.vy);if(rr.hit)e.vx*=-1;
+  if(rr.land){const fx=Math.floor((e.vx<0?e.x-2:e.x+e.w+2)/TS),fy=Math.floor((e.y+e.h+4)/TS);if(!solid(fx,fy))e.vx*=-1}
+  if(e.y>ROWS*TS+100)e.dead=99;
+  if(p.x<e.x+e.w&&p.x+p.w>e.x&&p.y<e.y+e.h&&p.y+p.h>e.y){
+   if(p.vy>0&&p.y+p.h-e.y<24){e.dead=1;p.vy=-11;J.score+=50;burst(e.x+20,e.y+18,"#fff",8);tone(300,.1,"square",0,.08);tone(150,.12,"square",.06,.08)}
+   else if(!p.inv){J.hearts--;p.inv=90;p.vy=-9;p.vx=(p.x<e.x?-1:1)*7;tone(180,.3,"sawtooth",0,.12);if(J.hearts<=0)reset();else toast("اقفزي فوق "+J.th.enN+"!")}}});
+ lv.coins.forEach(c=>{if(c.t)return;if(Math.abs(p.x+p.w/2-c.x)<28&&Math.abs(p.y+p.h/2-c.y)<44){c.t=1;J.score+=10;S.coins++;tone(988,.06,"square",0,.05);tone(1318,.12,"square",.05,.05)}});
+ const d=lv.door;if(p.x<d.x+d.w&&p.x+p.w>d.x&&p.y<d.y+d.h&&p.y+p.h>d.y){if(J.keys>=NEED)return winJump();if(!J.toast||J.toast.u<J.t)toast(`تحتاجين ${NEED-J.keys} مفاتيح أخرى! اضربي صناديق ؟`,150)}
+ J.parts=J.parts.filter(q=>(q.x+=q.vx,q.y+=q.vy,q.vy+=.5,--q.l>0))}
+
+function reset(){J.hearts=3;const p=J.p;p.x=2*TS;p.y=8*TS;p.vx=p.vy=0;p.inv=90;J.safe={x:p.x,y:p.y};toast("لا بأس! حاولي من جديد، مفاتيحك محفوظة",180)}
+
+function hitBlock(tx,ty){const c=J.lv.g[ty][tx];tone(150,.06,"square",0,.07);if(c!=="?")return;J.lv.g[ty][tx]="U";J.bump={tx,ty,t:J.t};askQ(tx,ty)}
+
+function askQ(tx,ty){J.pause=true;K.l=K.r=K.j=0;const q=J.qpool[J.qi++%J.qpool.length],[qt,a,why]=q,tf=typeof a==="boolean";
+ const opts=tf?[["صح",a===true],["خطأ",a===false]]:shuf(a.map((o,i)=>[o,i===0]));const right=tf?(a?"صح":"خطأ"):a[0];
+ const tm=S.mode==="team"?S.teams[S.turn]:null;
+ $("jq").hidden=false;$("jq").innerHTML=`<div class="jqbox">${tm?`<div class="turn" style="background:${tm.c}">سؤال ${esc(tm.n)}</div>`:""}<div class="qbox"><span class="kind" style="background:${tf?'#ff8a3d':'#3d7bff'}">صندوق المفتاح · ${tf?"صح أم خطأ؟":"اختاري الإجابة"}</span><div class="q">${qt}</div></div>
+ <div class="answers ${tf?'tf':''}">${opts.map((o,i)=>`<button class="ans" data-c="${o[1]?1:0}">${tf?"":SH[i]}<span>${o[0]}</span></button>`).join("")}</div><div class="fb" id="jfb"><div class="t"><h3 id="jfbH"></h3><div id="jfbT"></div></div><button class="btn pk" id="jgo">تابعي اللعب</button></div></div>`;
+ const btns=[...$("jq").querySelectorAll(".ans")];let done=false;
+ btns.forEach(b=>b.onclick=()=>{if(done)return;done=true;const ok=b.dataset.c==="1";btns.forEach(x=>x.classList.add(x.dataset.c==="1"?"ok":"dim"));if(!ok){b.classList.remove("dim");b.classList.add("bad","shake")}
+  J.max++;if(ok){J.got++;J.keys++;J.score+=100;S.coins+=10;SFX.ok();burst((tx+.5)*TS,ty*TS,"#ffd23f",16);if(tm)tm.s+=100}else{SFX.bad();J.lv.g[ty][tx]="X";setTimeout(()=>{if(J&&J.lv.g[ty][tx]==="X")J.lv.g[ty][tx]="?"},5000)}
+  if(S.mode==="team")S.turn=(S.turn+1)%S.teams.length;
+  const fb=$("jfb");fb.className="fb on "+(ok?"good":"bad");$("jfbH").textContent=ok?`أحسنتِ! حصلتِ على مفتاح (${J.keys}/${NEED})`:"ليست هذه الإجابة، سيعود الصندوق بعد قليل";
+  $("jfbT").innerHTML=(ok?"":`الإجابة الصحيحة: <b>${right}</b><br>`)+why;$("jgo").focus()});
+ $("jgo").onclick=()=>{$("jq").hidden=true;J.pause=false;SFX.tap();if(J.keys===NEED)toast("فُتحت البوابة! اركضي إلى بوابة الهروب",200)}}
+
+function winJump(){J.pause=true;save();G={stage:"jump",got:J.got,max:J.max,score:J.score,hearts:3,i:1,tasks:[1]};setTimeout(endStage,300);SFX.win()}
+
+function showPick(){J.pause=true;const pk=$("jpick");pk.hidden=false;
+ pk.innerHTML=`<div class="jqbox pickbox"><h2>اختاري بطلتك</h2><div class="chars">${CHARS.map(c=>`<button class="char ${c.id===CH?"on":""}" data-c="${c.id}"><canvas width="160" height="180"></canvas><b>${c.n}</b><small>${c.d}</small></button>`).join("")}</div>
+ <ul class="how"><li>اركضي واقفزي بالأسهم ← → ومسافة، أو بأزرار الشاشة.</li><li>اضربي صناديق <b>؟</b> من الأسفل وأجيبي عن السؤال لتحصلي على <b>مفتاح</b>.</li><li>اجمعي <b>${NEED} مفاتيح</b> لتفتحي <b>بوابة الهروب</b> في نهاية المرحلة.</li><li>اقفزي فوق ${J.th.enN} لتتخلصي منها، واجمعي النجوم.</li></ul>
+ <button class="btn pk" id="jstart" style="font-size:28px;min-height:68px">انطلقي!</button></div>`;
+ pk.querySelectorAll(".char").forEach(b=>{const c=b.querySelector("canvas").getContext("2d");c.save();c.scale(2.2,2.2);drawHero(c,b.dataset.c,20,6,1,0,0);c.restore();b.onclick=()=>{CH=b.dataset.c;try{localStorage.setItem("g4r3ch",CH)}catch(e){}pk.querySelectorAll(".char").forEach(z=>z.classList.toggle("on",z===b));SFX.tap()}});
+ $("jstart").onclick=()=>{pk.hidden=true;J.pause=false;SFX.win();toast(`اجمعي ${NEED} مفاتيح من صناديق ؟`,200);cv.focus()}}
+
+/* ---------- drawing ---------- */
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)}
+function drawHero(c,id,x,y,face,anim,air){const lg=air?6:Math.sin(anim)*6;c.save();c.translate(x+17,y);c.scale(face,1);c.translate(-17,0);
+ c.lineWidth=2.5;c.strokeStyle="#1a1840";
+ if(id==="astro"){
+  c.fillStyle="#ff4fa3";rr(c,-6,30,12,22,4);c.fill();c.stroke();
+  c.fillStyle="#e9ecff";rr(c,6,52+(lg>0?-2:0),9,14,3);c.fill();c.stroke();rr(c,19,52+(lg<0?-2:0),9,14,3);c.fill();c.stroke();
+  c.fillStyle="#fff";rr(c,4,30,26,26,9);c.fill();c.stroke();c.fillStyle="#ff4fa3";c.fillRect(5,46,24,5);
+  c.fillStyle="#ffd23f";c.beginPath();c.arc(17,38,3.5,0,7);c.fill();
+  c.fillStyle="#fff";c.beginPath();c.arc(17,17,17,0,7);c.fill();c.stroke();
+  c.fillStyle="#bfe6ff";c.beginPath();c.arc(19,18,12.5,0,7);c.fill();
+  c.fillStyle="#f2c29a";c.beginPath();c.arc(19,20,9,0,7);c.fill();
+  c.fillStyle="#4a2a1a";c.beginPath();c.arc(19,14,9.5,Math.PI,0);c.fill();
+  c.fillStyle="#1a1840";c.beginPath();c.arc(16,20,1.8,0,7);c.arc(23,20,1.8,0,7);c.fill();
+  c.strokeStyle="#c0392b";c.lineWidth=1.6;c.beginPath();c.arc(19.5,23,3,.2,Math.PI-.2);c.stroke();
+  c.fillStyle="rgba(255,255,255,.7)";c.beginPath();c.ellipse(25,11,3,5,.5,0,7);c.fill();
+ }else if(id==="robo"){
+  c.strokeStyle="#1a1840";c.fillStyle="#c9d4ff";rr(c,7,52+(lg>0?-2:0),8,14,3);c.fill();c.stroke();rr(c,19,52+(lg<0?-2:0),8,14,3);c.fill();c.stroke();
+  c.fillStyle="#f2f5ff";rr(c,5,32,24,22,8);c.fill();c.stroke();c.fillStyle="#ffd23f";c.beginPath();c.arc(17,43,5,0,7);c.fill();
+  c.beginPath();c.moveTo(17,0);c.lineTo(17,6);c.stroke();c.fillStyle="#ff4fa3";c.beginPath();c.arc(17,0,4,0,7);c.fill();
+  c.fillStyle="#f2f5ff";rr(c,0,5,34,27,12);c.fill();c.stroke();c.fillStyle="#1a2266";rr(c,5,10,26,17,8);c.fill();
+  c.fillStyle="#7ff7ec";c.beginPath();c.ellipse(14,18,3,4,0,0,7);c.ellipse(24,18,3,4,0,0,7);c.fill();
+ }else{
+  c.fillStyle="#7b4fd6";rr(c,7,52+(lg>0?-2:0),8,14,4);c.fill();c.stroke();rr(c,19,52+(lg<0?-2:0),8,14,4);c.fill();c.stroke();
+  c.fillStyle="#a77bff";c.beginPath();c.ellipse(17,38,15,17,0,0,7);c.fill();c.stroke();
+  c.beginPath();c.moveTo(9,12);c.lineTo(4,0);c.moveTo(25,12);c.lineTo(30,0);c.stroke();c.fillStyle="#2ed47a";c.beginPath();c.arc(4,0,4,0,7);c.arc(30,0,4,0,7);c.fill();
+  c.fillStyle="#a77bff";c.beginPath();c.arc(17,20,15,0,7);c.fill();c.stroke();
+  c.fillStyle="#fff";c.beginPath();c.arc(12,19,6,0,7);c.arc(24,19,6,0,7);c.fill();c.fillStyle="#1a1840";c.beginPath();c.arc(14,20,3,0,7);c.arc(26,20,3,0,7);c.fill();
+  c.strokeStyle="#1a1840";c.lineWidth=1.8;c.beginPath();c.arc(19,26,4,.3,Math.PI-.3);c.stroke();
+  c.fillStyle="#ff9ed0";c.beginPath();c.arc(8,26,2.5,0,7);c.arc(29,26,2.5,0,7);c.fill();
+ }
+ c.restore()}
+
+function drawEnemy(c,e,type,t){const x=e.x-J.cam,y=e.y;c.save();
+ if(e.dead){c.globalAlpha=Math.max(0,1-e.dead/30);c.translate(x+20,y+36);c.scale(1.3,.3);c.translate(-20,-36)}else c.translate(x,y);
+ const bob=e.dead?0:Math.sin(t*.2+e.x)*2;c.lineWidth=2.5;c.strokeStyle="#1a1840";
+ if(type==="meteor"){c.fillStyle="#ff8a3d";c.beginPath();c.moveTo(e.vx>0?-4:44,14);c.lineTo(e.vx>0?-18:58,18+bob);c.lineTo(e.vx>0?-4:44,26);c.fill();
+  c.fillStyle="#9a8a7a";c.beginPath();c.arc(20,18+bob,18,0,7);c.fill();c.stroke();c.fillStyle="#7a6a5a";c.beginPath();c.arc(12,12+bob,4,0,7);c.arc(27,26+bob,3,0,7);c.fill()}
+ else if(type==="virus"){c.strokeStyle="#7a2fd0";c.lineWidth=4;for(let i=0;i<8;i++){const a=i*Math.PI/4+t*.03;c.beginPath();c.moveTo(20+Math.cos(a)*14,18+bob+Math.sin(a)*14);c.lineTo(20+Math.cos(a)*22,18+bob+Math.sin(a)*22);c.stroke();c.fillStyle="#ff4fa3";c.beginPath();c.arc(20+Math.cos(a)*23,18+bob+Math.sin(a)*23,3,0,7);c.fill()}
+  c.strokeStyle="#1a1840";c.lineWidth=2.5;c.fillStyle="#b56cff";c.beginPath();c.arc(20,18+bob,15,0,7);c.fill();c.stroke()}
+ else{c.fillStyle="#2ed47a";rr(c,0,6+bob,40,28,14);c.fill();c.stroke();c.strokeStyle="#1a8a4a";c.beginPath();c.moveTo(e.vx>0?0:40,20);c.quadraticCurveTo(e.vx>0?-10:50,10+Math.sin(t*.3)*6,e.vx>0?-16:56,22);c.stroke()}
+ c.fillStyle="#fff";c.beginPath();c.arc(14,16+bob,5,0,7);c.arc(27,16+bob,5,0,7);c.fill();c.fillStyle="#1a1840";const dx=e.vx>0?1.5:-1.5;c.beginPath();c.arc(14+dx,17+bob,2.5,0,7);c.arc(27+dx,17+bob,2.5,0,7);c.fill();
+ c.strokeStyle="#1a1840";c.lineWidth=2.5;c.beginPath();c.moveTo(9,9+bob);c.lineTo(18,12+bob);c.moveTo(32,9+bob);c.lineTo(23,12+bob);c.stroke();
+ c.restore()}
+
+function drawBg(c){const th=J.th,cam=J.cam,t=J.t;
+ if(J.th.bgk==="space"){c.fillStyle=th.bg;c.fillRect(0,0,VW,VH);J.stars.forEach(s=>{const x=((s[0]-cam*.15)%(VW*3)+VW*3)%(VW*3);if(x<VW){c.globalAlpha=.5+.5*Math.sin(t*.05+s[0]);c.fillStyle="#fff";c.fillRect(x,s[1],s[2],s[2])}});c.globalAlpha=1;
+  const pl=[[300,120,60,"#ff8a3d"],[900,90,34,"#19d3c5"],[1600,150,80,"#b56cff"],[2300,100,40,"#ffd23f"],[3000,130,70,"#3d7bff"]];pl.forEach(p=>{const x=p[0]-cam*.12;if(x>-120&&x<VW+120){c.fillStyle=p[3];c.beginPath();c.arc(x,p[1],p[2],0,7);c.fill();c.fillStyle="rgba(0,0,0,.18)";c.beginPath();c.arc(x+p[2]*.3,p[1]+p[2]*.2,p[2]*.8,0,7);c.fill()}});
+  const ex=1200-cam*.12;c.fillStyle="rgba(61,123,255,.25)";c.beginPath();c.arc(ex,560,260,0,7);c.fill()}
+ else if(J.th.bgk==="volcano"){const g=c.createLinearGradient(0,0,0,VH);g.addColorStop(0,"#ff9a5a");g.addColorStop(1,"#ffe3b8");c.fillStyle=g;c.fillRect(0,0,VW,VH);c.fillStyle="#fff3c0";c.beginPath();c.arc(800,90,40,0,7);c.fill();
+  for(let i=0;i<6;i++){const x=((i*520-cam*.18)%(VW+700)+VW+700)%(VW+700)-350;c.fillStyle="#8a4a3a";c.beginPath();c.moveTo(x-180,430);c.lineTo(x-30,200);c.lineTo(x+30,200);c.lineTo(x+180,430);c.fill();c.fillStyle="#ff5a2a";c.beginPath();c.moveTo(x-30,200);c.quadraticCurveTo(x,215,x+30,200);c.lineTo(x+14,260);c.lineTo(x-10,240);c.fill();
+   for(let k=0;k<3;k++){const p=((t*.5+k*40+i*20)%120)/120;c.fillStyle=`rgba(120,110,110,${.5*(1-p)})`;c.beginPath();c.arc(x+Math.sin(p*6+i)*10,200-p*150,14+p*30,0,7);c.fill()}}
+  c.fillStyle="#e8b067";for(let i=0;i<10;i++){const x=((i*420-cam*.4)%(VW+600)+VW+600)%(VW+600)-300;c.beginPath();c.ellipse(x,455,230,100,0,Math.PI,0);c.fill()}}
+ else if(J.th.bgk==="body"){c.fillStyle=th.bg;c.fillRect(0,0,VW,VH);for(let i=0;i<14;i++){const x=((i*260-cam*.3+t*.4)%(VW+300)+VW+300)%(VW+300)-150,y=60+((i*97)%300);c.fillStyle="rgba(232,52,78,.35)";c.beginPath();c.ellipse(x,y,34,22,i,0,7);c.fill();c.fillStyle="rgba(180,20,50,.25)";c.beginPath();c.ellipse(x,y,16,9,i,0,7);c.fill()}
+  c.strokeStyle="rgba(200,60,110,.25)";c.lineWidth=18;c.beginPath();for(let x=-50;x<VW+50;x+=20)c.lineTo(x,90+Math.sin((x+cam*.2)/90)*30);c.stroke()}
+ else{const g=c.createLinearGradient(0,0,0,VH);g.addColorStop(0,"#7cd0ff");g.addColorStop(1,"#d8f3ff");c.fillStyle=g;c.fillRect(0,0,VW,VH);c.fillStyle="#ffd23f";c.beginPath();c.arc(820,90,44,0,7);c.fill();
+  for(let i=0;i<8;i++){const x=((i*330-cam*.2)%(VW+400)+VW+400)%(VW+400)-200,y=60+(i*53)%140;c.fillStyle="#fff";c.beginPath();c.arc(x,y,26,0,7);c.arc(x+30,y-12,32,0,7);c.arc(x+62,y,24,0,7);c.fill()}
+  c.fillStyle="#7fdc8a";for(let i=0;i<10;i++){const x=((i*420-cam*.4)%(VW+600)+VW+600)%(VW+600)-300;c.beginPath();c.ellipse(x,450,220,120,0,Math.PI,0);c.fill()}}}
+
+function drawTiles(c){const th=J.th,g=J.lv.g,x0=Math.floor(J.cam/TS),x1=Math.min(J.lv.L-1,x0+Math.ceil(VW/TS)+1);
+ for(let ty=0;ty<ROWS;ty++)for(let tx=x0;tx<=x1;tx++){const ch=g[ty][tx];if(ch===".")continue;let x=tx*TS-J.cam,y=ty*TS;
+  if(J.bump&&J.bump.tx===tx&&J.bump.ty===ty&&J.t-J.bump.t<10)y-=Math.sin((J.t-J.bump.t)/10*Math.PI)*10;
+  if(ch==="="){c.fillStyle=th.dirt;c.fillRect(x,y,TS+1,TS+1);if(ty===10||g[ty-1][tx]==="."){c.fillStyle=th.top;c.fillRect(x,y,TS+1,12);c.fillStyle=th.dot;c.beginPath();c.arc(x+12,y+26,4,0,7);c.arc(x+32,y+36,3,0,7);c.fill()}}
+  else if(ch==="#"){c.fillStyle=th.brick;c.fillRect(x,y,TS,TS);c.strokeStyle=th.brick2;c.lineWidth=3;c.strokeRect(x+1.5,y+1.5,TS-3,TS-3);c.beginPath();c.moveTo(x,y+TS/2);c.lineTo(x+TS,y+TS/2);c.moveTo(x+TS/2,y);c.lineTo(x+TS/2,y+TS/2);c.moveTo(x+TS/4,y+TS/2);c.lineTo(x+TS/4,y+TS);c.stroke()}
+  else if(ch==="?"||ch==="U"||ch==="X"){const q=ch==="?";c.fillStyle=q?"#ffd23f":ch==="U"?"#b98a4a":"#9aa0b8";rr(c,x+1,y+1,TS-2,TS-2,8);c.fill();c.strokeStyle=q?"#c99a00":"#6a5030";c.lineWidth=3;c.stroke();
+   if(q){c.fillStyle="#7a4b00";c.font="800 32px 'Baloo Bhaijaan 2',sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("؟",x+TS/2,y+TS/2+2+Math.sin(J.t*.12)*2)}
+   else if(ch==="U"){c.fillStyle="#ffd23f";c.beginPath();c.arc(x+16,y+22,6,0,7);c.fill();c.fillRect(x+20,y+20,14,4);c.fillRect(x+28,y+20,4,9)}}}
+ // door
+ const d=J.lv.door,dx=d.x-J.cam;if(dx>-100&&dx<VW+100){const open=J.keys>=NEED;c.fillStyle="#2a1a50";rr(c,dx-8,d.y-8,d.w+16,d.h+8,[30,30,0,0]);c.fill();
+  c.fillStyle=open?"#7ff7ec":"#6a4a2a";rr(c,dx,d.y,d.w,d.h,[24,24,0,0]);c.fill();
+  if(open){c.globalAlpha=.4+.3*Math.sin(J.t*.15);c.fillStyle="#fff";rr(c,dx+8,d.y+8,d.w-16,d.h-8,[18,18,0,0]);c.fill();c.globalAlpha=1}
+  else{c.fillStyle="#ffd23f";c.beginPath();c.arc(dx+d.w/2,d.y+d.h/2,10,0,7);c.fill();c.fillStyle="#2a1a50";c.fillRect(dx+d.w/2-3,d.y+d.h/2,6,14)}
+  c.fillStyle="#fff";c.font="800 20px 'Baloo Bhaijaan 2',sans-serif";c.textAlign="center";c.fillText(open?"اخرجي!":"بوابة الهروب",dx+d.w/2,d.y-18)}}
+
+function drawHUD(c){c.direction="rtl";c.textAlign="right";c.textBaseline="middle";c.fillStyle="rgba(10,15,60,.65)";rr(c,VW-330,12,318,52,26);c.fill();
+ c.font="800 30px 'Baloo Bhaijaan 2',sans-serif";c.fillStyle="#ff4b5c";c.fillText("♥".repeat(J.hearts)+"♡".repeat(3-J.hearts),VW-28,40);
+ c.fillStyle="#ffd23f";c.fillText(`🔑 ${J.keys}/${NEED}`,VW-140,40);
+ c.fillStyle="rgba(10,15,60,.65)";rr(c,12,12,170,52,26);c.fill();c.textAlign="left";c.direction="ltr";c.fillStyle="#fff";c.fillText("★ "+J.score,30,40);
+ if(J.toast&&J.toast.u>J.t){c.direction="rtl";c.textAlign="center";c.font="800 28px 'Baloo Bhaijaan 2',sans-serif";const w=c.measureText(J.toast.t).width+50;c.fillStyle="rgba(255,79,163,.92)";rr(c,VW/2-w/2,80,w,54,27);c.fill();c.fillStyle="#fff";c.fillText(J.toast.t,VW/2,108)}}
+
+function draw(){if(!J)return;const s=cv.width/VW;cx.setTransform(s,0,0,s,0,0);drawBg(cx);drawTiles(cx);
+ const t=J.t;J.lv.coins.forEach(c=>{if(c.t)return;const x=c.x-J.cam;if(x<-30||x>VW+30)return;const w=Math.abs(Math.cos(t*.08+c.x))*12+2;cx.fillStyle="#ffd23f";cx.strokeStyle="#c99a00";cx.lineWidth=2.5;cx.beginPath();cx.ellipse(x,c.y,w,14,0,0,7);cx.fill();cx.stroke()});
+ J.lv.enemies.forEach(e=>{if(e.dead>30||e.x<J.cam-80||e.x>J.cam+VW+80)return;drawEnemy(cx,e,J.th.en,t)});
+ const p=J.p;if(!(p.inv&&Math.floor(p.inv/5)%2))drawHero(cx,CH,p.x-J.cam,p.y,p.face,p.anim,!p.on);
+ J.parts.forEach(q=>{cx.globalAlpha=q.l/40;cx.fillStyle=q.c;cx.fillRect(q.x-J.cam,q.y,7,7)});cx.globalAlpha=1;
+ drawHUD(cx)}
+
+/* ---------- input ---------- */
+document.addEventListener("keydown",e=>{if(!$("jump").classList.contains("on")||!J||J.pause)return;const k=e.code;
+ if(k==="ArrowLeft"||k==="KeyA")K.l=1;else if(k==="ArrowRight"||k==="KeyD")K.r=1;else if(k==="Space"||k==="ArrowUp"||k==="KeyW"){if(!K.j)K.jp=1;K.j=1}else return;e.preventDefault()});
+document.addEventListener("keyup",e=>{const k=e.code;if(k==="ArrowLeft"||k==="KeyA")K.l=0;if(k==="ArrowRight"||k==="KeyD")K.r=0;if(k==="Space"||k==="ArrowUp"||k==="KeyW")K.j=0});
+document.querySelectorAll("[data-k]").forEach(b=>{const k=b.dataset.k;const on=e=>{e.preventDefault();if(k==="j"){K.jp=1;K.j=1}else K[k]=1;b.classList.add("down")};const off=()=>{K[k]=0;b.classList.remove("down")};
+ b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);b.addEventListener("pointercancel",off);b.addEventListener("pointerleave",off)});
+$("jQuit").onclick=()=>{cancelAnimationFrame(jRaf);K.l=K.r=K.j=0;show("world")};
+$("jHelp").onclick=()=>{if(J&&$("jq").hidden)showPick()};
+
+}
+</script>
+</body>
+</html>

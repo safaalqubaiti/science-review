@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مغامرة المراجعة الكبرى</title>
+<meta name="claude:search" content="لعبة مراجعة تفاعلية باللغة العربية لعلوم الصف الرابع الابتدائي تغطي الفضاء وأجهزة جسم الإنسان والغذاء والصحة. يتنقل اللاعب بين ثلاثة كواكب، يتعلم ببطاقات مصورة ثم يلعب مرحلة قفز ومغامرات بشخصية يختارها يجمع فيها مفاتيح بوابة الهروب بالإجابة عن الأسئلة، وسباق أسئلة وترتيبًا وتصنيفًا ومطابقة وتحدي زعيم، فرديًا أو بتنافس خمس مجموعات. تصميم فضائي ملون بشخصية روبوت مرشد ونجوم ونقاط ومؤثرات صوتية، يشبه ألعاب المغامرات والمسابقات الصفية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky:#0b1446;--sky2:#16246b;--ink:#fff;--card:#fff;--cink:#1a1840;--pink:#ff4fa3;--yel:#ffd23f;--teal:#19d3c5;--org:#ff8a3d;--blue:#3d7bff;--red:#ff4b5c;--grn:#2ed47a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:500 20px/1.5 "Baloo Bhaijaan 2",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:4px solid var(--yel);outline-offset:3px}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:8px 28px;border-radius:20px;font-weight:800;font-size:24px;background:var(--yel);color:#2a1a00;box-shadow:0 6px 0 #c99a00;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c99a00}
+.btn.pk{background:var(--pink);color:#fff;box-shadow:0 6px 0 #b8216f}.btn.tl{background:var(--teal);color:#05302c;box-shadow:0 6px 0 #0f8f86}.btn.gh{background:rgba(255,255,255,.14);color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.screen{display:none;min-height:100vh;padding:16px clamp(12px,3vw,36px) 40px;position:relative;z-index:1}
+.screen.on{display:block;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}}
+@keyframes tw{50%{opacity:.25}}
+@keyframes breathe{50%{transform:scale(1.08)}}
+.shake{animation:shake .4s}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s infinite}
+#sky .neb1{position:absolute;width:60vmax;height:60vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,79,163,.22),transparent 65%);top:-20vmax;left:-20vmax}
+#sky .neb2{position:absolute;width:55vmax;height:55vmax;border-radius:50%;background:radial-gradient(circle,rgba(25,211,197,.18),transparent 65%);bottom:-22vmax;right:-15vmax}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.topbar .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:999px;padding:6px 16px;font-weight:800;font-size:20px}
+.ib{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:24px}
+.ib svg{width:28px;height:28px}
+#teams{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+#teams .tm{flex:1 1 130px;border-radius:16px;padding:6px 12px;background:rgba(255,255,255,.1);border:3px solid transparent;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:19px;transition:.2s}
+#teams .tm.cur{border-color:var(--yel);transform:scale(1.05);background:rgba(255,255,255,.2)}
+#teams .tm b{font-size:24px}
+@media(max-width:600px){#teams .tm{flex:1 1 30%;font-size:14px;padding:4px 8px;line-height:1.2}#teams .tm b{font-size:18px}}
+</style>
+<div id="sky"><div class="neb1"></div><div class="neb2"></div></div>
+
+<!-- HOME -->
+<style>
+#home .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;max-width:1240px;margin:0 auto;min-height:calc(100vh - 60px)}
+#home h1{font-size:clamp(44px,6.5vw,86px);line-height:1.02;text-shadow:0 6px 0 rgba(0,0,0,.25)}
+#home h1 span{color:var(--yel)}
+#home .sub{font-size:clamp(20px,2.2vw,28px);opacity:.9;margin:10px 0 22px}
+#home .credit{display:inline-flex;flex-wrap:wrap;gap:6px 18px;align-items:center;background:rgba(255,255,255,.12);border:2px solid rgba(255,210,63,.6);border-radius:18px;padding:8px 20px;margin:0 0 20px;font-size:clamp(20px,2vw,25px)}
+#home .credit b{color:var(--yel)}
+#home .tags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+#home .tags span{padding:6px 18px;border-radius:999px;font-weight:800;font-size:20px;color:#1a1840}
+.robo{width:100%;max-width:460px;margin:auto;display:block;animation:float 4s ease-in-out infinite}
+.setup{background:rgba(255,255,255,.1);border-radius:26px;padding:18px;margin-bottom:20px}
+.seg{display:flex;gap:8px;background:rgba(0,0,0,.25);padding:6px;border-radius:18px}
+.seg button{flex:1;min-height:52px;border-radius:14px;font-weight:800;font-size:22px}
+.seg button.on{background:var(--pink)}
+#tnames{display:none;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+#tnames.on{display:grid}
+#tnames input{width:100%;min-height:50px;border-radius:14px;border:0;padding:4px 14px;font-weight:800;font-size:19px;color:#1a1840}
+.opts{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:19px}
+.opts label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.opts input{width:24px;height:24px;accent-color:var(--pink)}
+@media(max-width:820px){#home .hero{grid-template-columns:1fr;text-align:center}#home .tags{justify-content:center}.robo{max-width:260px;order:-1}}
+</style>
+<section id="home" class="screen on">
+ <div class="hero">
+  <div>
+   <h1>مغامرة <span>المراجعة</span> الكبرى</h1>
+   <p class="sub">مراجعة الاختبار الثالث · علوم الصف الرابع</p>
+   <div class="credit"><span>إعداد: <b>أ. صفاء القبيطي</b></span><span>مدرسة هاجر الابتدائية للبنات</span></div>
+   <div class="tags"><span style="background:var(--teal)">الفضاء</span><span style="background:var(--pink);color:#fff">أجهزة الجسم</span><span style="background:var(--yel)">الغذاء والصحة</span></div>
+   <div class="setup">
+    <div class="seg" role="tablist"><button id="mSolo" class="on">لعب فردي / للصف</button><button id="mTeam">تحدي المجموعات</button></div>
+    <div id="tnames"></div>
+    <div class="opts"><label><input type="checkbox" id="optTimer" checked> مؤقت للأسئلة</label><label><input type="checkbox" id="optSound" checked> المؤثرات الصوتية</label></div>
+   </div>
+   <button class="btn gh fsb2" id="fsHome" style="margin-inline-end:10px">ملء الشاشة</button><button class="btn pk" id="goStart" style="font-size:30px;min-height:72px;padding:8px 44px">ابدئي المغامرة</button>
+  </div>
+  <svg class="robo" viewBox="0 0 300 320" aria-label="الروبوت نور مرشدة الرحلة">
+   <ellipse cx="150" cy="300" rx="90" ry="12" fill="rgba(0,0,0,.3)"/>
+   <rect x="138" y="18" width="24" height="34" rx="8" fill="#c9d4ff"/><circle cx="150" cy="16" r="14" fill="var(--pink)"><animate attributeName="r" values="12;16;12" dur="1.5s" repeatCount="indefinite"/></circle>
+   <rect x="52" y="48" width="196" height="150" rx="60" fill="#f2f5ff"/>
+   <rect x="72" y="70" width="156" height="100" rx="44" fill="#1a2266"/>
+   <g fill="#7ff7ec"><ellipse cx="118" cy="116" rx="16" ry="20"><animate attributeName="ry" values="20;20;2;20" keyTimes="0;.9;.95;1" dur="4s" repeatCount="indefinite"/></ellipse><ellipse cx="182" cy="116" rx="16" ry="20"><animate attributeName="ry" values="20;20;2;20" keyTimes="0;.9;.95;1" dur="4s" repeatCount="indefinite"/></ellipse></g>
+   <path d="M128 146q22 16 44 0" stroke="#7ff7ec" stroke-width="7" fill="none" stroke-linecap="round"/>
+   <circle cx="92" cy="146" r="9" fill="var(--pink)" opacity=".6"/><circle cx="208" cy="146" r="9" fill="var(--pink)" opacity=".6"/>
+   <rect x="86" y="196" width="128" height="86" rx="34" fill="#f2f5ff"/>
+   <circle cx="150" cy="236" r="22" fill="var(--yel)"/><path d="M150 222l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#fff"/>
+   <rect x="34" y="204" width="44" height="22" rx="11" fill="#c9d4ff" transform="rotate(-30 56 215)"/><rect x="222" y="204" width="44" height="22" rx="11" fill="#c9d4ff" transform="rotate(30 244 215)"/>
+   <rect x="104" y="276" width="30" height="24" rx="10" fill="#c9d4ff"/><rect x="166" y="276" width="30" height="24" rx="10" fill="#c9d4ff"/>
+  </svg>
+ </div>
+</section>
+
+<!-- MAP -->
+<style>
+#map h2{font-size:clamp(32px,4.4vw,52px);text-align:center;margin:6px 0 4px}
+#map .lead{text-align:center;font-size:22px;opacity:.85;margin:0 0 18px}
+.planets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.5vw,32px);max-width:1240px;margin:0 auto}
+.planet{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 8px;border-radius:30px;transition:transform .2s}
+.planet:hover{transform:translateY(-6px)}
+.orb{width:min(30vw,250px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;position:relative;animation:float 5s ease-in-out infinite}
+.orb::after{content:"";position:absolute;inset:-14%;border:4px dashed rgba(255,255,255,.35);border-radius:50%;animation:spin 30s linear infinite}
+.orb svg{width:52%;height:52%}
+.planet h3{font-size:clamp(24px,2.8vw,36px)}
+.planet .st{font-size:24px;letter-spacing:2px;color:var(--yel)}
+.p-space{background:radial-gradient(circle at 32% 28%,#a4ecff,#2f7cf0 55%,#1a2d8f);box-shadow:0 0 60px rgba(61,123,255,.6),inset -24px -24px 0 rgba(0,0,0,.18)}
+.p-body{background:radial-gradient(circle at 32% 28%,#ffc2df,#ff4fa3 55%,#a81565);box-shadow:0 0 60px rgba(255,79,163,.55),inset -24px -24px 0 rgba(0,0,0,.18)}
+.p-food{background:radial-gradient(circle at 32% 28%,#fff1a8,#ffb21f 55%,#d0620a);box-shadow:0 0 60px rgba(255,210,63,.5),inset -24px -24px 0 rgba(0,0,0,.18)}
+.boss-wide{display:flex;align-items:center;justify-content:center;gap:16px;max-width:760px;margin:26px auto 0;padding:16px 22px;border-radius:26px;background:linear-gradient(90deg,var(--red),var(--org));font-weight:800;font-size:clamp(22px,2.6vw,32px);box-shadow:0 8px 0 #a3202c;width:100%}
+.boss-wide svg{width:54px;height:54px;flex:none}
+@media(max-width:700px){.planets{grid-template-columns:1fr}.planet{flex-direction:row;justify-content:flex-start;gap:18px;background:rgba(255,255,255,.08)}.orb{width:110px}.planet>div{text-align:start}}
+</style>
+<section id="map" class="screen">
+ <div class="topbar"><button class="ib" data-go="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3z"/></svg></button><span class="sp"></span><span class="chip" id="coinChip"></span><button class="ib" id="sndBtn" aria-label="الصوت"></button><button class="ib fsb" aria-label="ملء الشاشة"></button></div>
+ <div id="teamsMap"></div>
+ <h2>اختاري كوكبًا لتبدأ الرحلة</h2>
+ <p class="lead" id="mapTip">في كل كوكب: تعلّمي أولًا ثم العبي التحديات واجمعي النجوم</p>
+ <div class="planets" id="planets"></div>
+ <button class="boss-wide" id="grandBtn"><svg viewBox="0 0 64 64"><path d="M8 46l6-28 12 14 6-20 6 20 12-14 6 28z" fill="var(--yel)" stroke="#7a4b00" stroke-width="3" stroke-linejoin="round"/><rect x="8" y="46" width="48" height="8" rx="3" fill="var(--yel)" stroke="#7a4b00" stroke-width="3"/></svg>التحدي الكبير: أسئلة من الكواكب الثلاثة</button>
+ <p style="text-align:center;margin:22px 0 0;font-size:20px;opacity:.85">إعداد: أ. صفاء القبيطي · مدرسة هاجر الابتدائية للبنات</p>
+</section>
+
+<!-- WORLD -->
+<style>
+#world .head{display:flex;align-items:center;gap:20px;max-width:1240px;margin:0 auto 18px}
+#world .head .orb{width:120px;flex:none;animation:none}
+#world .head .orb::after{display:none}
+#world h2{font-size:clamp(32px,4.4vw,54px)}
+#world .head p{margin:2px 0 0;font-size:22px;opacity:.85}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;max-width:1240px;margin:0 auto}
+.stage{display:flex;align-items:center;gap:16px;text-align:start;padding:18px;border-radius:24px;background:#fff;color:var(--cink);box-shadow:0 8px 0 rgba(0,0,0,.25);transition:transform .15s;min-height:120px}
+.stage:hover{transform:translateY(-4px)}
+.stage .ic{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;flex:none}
+.stage .ic svg{width:46px;height:46px}
+.stage h3{font-size:27px}
+.stage p{margin:0;font-size:18px;opacity:.75;line-height:1.3}
+.stage .s{color:#f0a500;font-size:22px;letter-spacing:2px}
+.stage.first{grid-column:1/-1;background:var(--yel)}
+.stage.feat{grid-column:1/-1;background:linear-gradient(90deg,#ff4fa3,#ff8a3d);color:#fff;min-height:140px}.stage.feat h3{font-size:34px}.stage.feat p{opacity:.95}.stage.feat .s{color:#fff}.stage.feat .ic{background:#2a1a50!important}
+</style>
+<section id="world" class="screen">
+ <div class="topbar"><button class="ib" data-go="map" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 4l8 8-8 8-2-2 6-6-6-6z"/></svg></button><span class="sp"></span><span class="chip" id="coinChip2"></span><button class="ib fsb" aria-label="ملء الشاشة"></button></div>
+ <div class="head"><div class="orb" id="wOrb"></div><div><h2 id="wName"></h2><p id="wDesc"></p></div></div>
+ <div class="stages" id="stages"></div>
+</section>
+
+<!-- LEARN -->
+<style>
+#learn .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;padding:6px 4px 16px;scrollbar-width:none;max-width:1240px;margin:0 auto}
+#learn .track::-webkit-scrollbar{display:none}
+.lcard{flex:0 0 100%;scroll-snap-align:center;background:#fff;color:var(--cink);border-radius:32px;padding:clamp(16px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(14px,3vw,36px);align-items:center;min-height:min(68vh,560px)}
+.lcard .art{background:var(--sky);border-radius:26px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
+.lcard .art svg{width:100%;height:100%}
+.lcard .art.food{background:#fff6d6;font-size:clamp(44px,6vw,74px);grid-template-columns:repeat(3,1fr);gap:4px;padding:10px;text-align:center;line-height:1.2}
+.lcard .art.food small{display:block;font-size:16px;font-weight:800;color:var(--cink)}
+.lcard .n{display:inline-block;background:var(--pink);color:#fff;border-radius:999px;padding:2px 16px;font-weight:800;font-size:18px;margin-bottom:8px}
+.lcard h3{font-size:clamp(30px,3.6vw,46px);margin-bottom:10px;color:#2a2a8a}
+.lcard ul{margin:0;padding-inline-start:26px;font-size:clamp(21px,2.2vw,27px);line-height:1.55}
+.lcard li{margin-bottom:6px}
+.lcard b{color:#d6247f}
+.lnav{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.3)}.dots i.on{background:var(--yel);width:30px;border-radius:6px}
+@media(max-width:780px){.lcard{grid-template-columns:1fr;min-height:0}.lcard .art{aspect-ratio:16/10}}
+</style>
+<section id="learn" class="screen">
+ <div class="topbar"><button class="ib" id="learnBack" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 4l8 8-8 8-2-2 6-6-6-6z"/></svg></button><h2 id="learnTitle" style="font-size:clamp(24px,3vw,36px)"></h2><span class="sp"></span><button class="ib fsb" aria-label="ملء الشاشة"></button></div>
+ <div class="track" id="track"></div>
+ <div class="lnav"><button class="btn gh" id="lPrev">السابق</button><div class="dots" id="dots"></div><button class="btn" id="lNext">التالي</button></div>
+</section>
+
+<!-- PLAY -->
+<style>
+#play .hud{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:1240px;margin:0 auto 10px}
+.bar{flex:1 1 200px;height:18px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--yel));border-radius:9px;transition:width .4s}
+.hearts{font-size:28px;color:var(--red);letter-spacing:2px}
+.ring{width:64px;height:64px;position:relative;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px}
+.turn{max-width:1240px;margin:0 auto 10px;text-align:center;font-size:clamp(22px,2.6vw,30px);font-weight:800;padding:6px;border-radius:16px}
+.qbox{max-width:1240px;margin:0 auto;background:#fff;color:var(--cink);border-radius:30px;padding:clamp(18px,3vw,34px);text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.qbox .kind{display:inline-block;border-radius:999px;padding:2px 18px;font-weight:800;font-size:19px;color:#fff;background:var(--blue);margin-bottom:10px}
+.qbox .q{font-size:clamp(28px,3.6vw,46px);font-weight:800;line-height:1.3}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1240px;margin:16px auto 0}
+.ans{min-height:96px;border-radius:24px;padding:12px 18px;font-weight:800;font-size:clamp(23px,2.7vw,34px);line-height:1.25;color:#fff;display:flex;align-items:center;gap:14px;text-align:start;box-shadow:0 7px 0 rgba(0,0,0,.3);transition:transform .1s,opacity .2s}
+.ans:active{transform:translateY(4px)}
+.ans .sh{width:46px;height:46px;flex:none}
+.ans:nth-child(1){background:#e8344e}.ans:nth-child(2){background:#2f6fe4}.ans:nth-child(3){background:#e0a000}.ans:nth-child(4){background:#1fa25a}
+.answers.tf .ans:nth-child(1){background:#1fa25a}.answers.tf .ans:nth-child(2){background:#e8344e}
+.ans.dim{opacity:.35}.ans.ok{outline:6px solid #fff;box-shadow:0 0 0 12px var(--grn)}.ans.bad{outline:6px solid #fff;box-shadow:0 0 0 12px var(--red)}
+.fb{max-width:1240px;margin:16px auto 0;border-radius:24px;padding:16px 20px;display:none;align-items:center;gap:16px;flex-wrap:wrap;font-size:clamp(21px,2.3vw,28px)}
+.fb.on{display:flex;animation:pop .3s}
+.fb.good{background:var(--grn);color:#043218}.fb.bad{background:#ffe1e5;color:#7a0f1c}
+.fb .t{flex:1 1 300px}.fb h3{font-size:clamp(26px,3vw,36px)}
+@media(max-width:640px){.answers{grid-template-columns:1fr}.ans{min-height:76px}}
+/* order / sort / match */
+.slots{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+.slot{min-width:140px;min-height:84px;border-radius:20px;border:4px dashed #b9bde6;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 10px;font-weight:800;font-size:22px;position:relative}
+.slot .num{position:absolute;top:-14px;inset-inline-start:-10px;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-size:18px;display:grid;place-items:center}
+.slot.fill{border-style:solid;border-color:var(--blue);background:#eef3ff}
+.slot.ok{border-color:var(--grn);background:#dcfbe9}.slot.bad{border-color:var(--red);background:#ffe1e5}
+.pool{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:8px}
+.tile{min-height:76px;min-width:120px;border-radius:20px;background:var(--sky2);color:#fff;padding:8px 18px;font-weight:800;font-size:clamp(21px,2.4vw,28px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 6px 0 rgba(0,0,0,.3);transition:transform .15s}
+.tile.sel{background:var(--pink);transform:scale(1.08)}
+.tile.gone{visibility:hidden}
+.tile .em{font-size:44px;line-height:1}
+.tile svg,.slot svg{width:56px;height:56px}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:18px}
+.bin{border-radius:24px;padding:12px;min-height:150px;color:#fff;display:flex;flex-direction:column;gap:6px;align-items:center;box-shadow:0 7px 0 rgba(0,0,0,.25);transition:transform .15s}
+.bin h4{margin:0;font-size:clamp(22px,2.4vw,28px)}
+.bin .in{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.bin .in span{background:rgba(255,255,255,.9);color:var(--cink);border-radius:12px;padding:2px 10px;font-size:18px;font-weight:800}
+.bin.hint{transform:scale(1.04);outline:4px solid var(--yel)}
+.mcols{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;margin-top:16px}
+.mcols>div{display:flex;flex-direction:column;gap:10px}
+.mi{min-height:74px;border-radius:18px;padding:8px 16px;font-weight:800;font-size:clamp(19px,2.2vw,26px);line-height:1.3;background:#eef0ff;color:var(--cink);border:4px solid #d4d8ff;text-align:center;transition:.15s}
+.mi.term{background:var(--sky2);color:#fff;border-color:var(--sky2)}
+.mi.sel{border-color:var(--pink);background:#ffe0f0;color:var(--cink);transform:scale(1.03)}
+.mi.done{background:#dcfbe9;border-color:var(--grn);color:#0b5a2f;pointer-events:none}
+.ctrl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.inst{font-size:20px;opacity:.75;margin-top:4px}
+</style>
+<section id="play" class="screen">
+ <div class="hud"><button class="ib" id="quit" aria-label="خروج"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 14-2 2L4 6zM18 4l2 2L6 20l-2-2z"/></svg></button><span class="chip" id="pScore">0</span><div class="bar"><i id="prog"></i></div><span class="hearts" id="hearts"></span><span class="chip" id="streak" hidden></span><button class="ib fsb" aria-label="ملء الشاشة"></button><div class="ring" id="ring" hidden><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" stroke="rgba(255,255,255,.2)" stroke-width="7" fill="none"/><circle id="ringC" cx="32" cy="32" r="27" stroke="var(--yel)" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="0"/></svg><b id="ringT"></b></div></div>
+ <div id="teamsPlay"></div>
+ <div class="turn" id="turn" hidden></div>
+ <div id="stageArea"></div>
+ <div class="fb" id="fb"><div class="t"><h3 id="fbH"></h3><div id="fbT"></div></div><button class="btn pk" id="nextBtn">التالي</button></div>
+</section>
+
+
+<!-- JUMP -->
+<style>
+#jump{padding-top:10px}
+#jwrap{position:relative;max-width:1240px;margin:0 auto;display:flex;justify-content:center}
+#jcv{display:block;border-radius:24px;box-shadow:0 10px 0 rgba(0,0,0,.3);background:#000;touch-action:none;outline:none}
+.pad{position:absolute;bottom:14px;display:flex;gap:12px;direction:ltr}
+.pad.l{left:14px}.pad.r{right:14px}
+.pad button{width:clamp(64px,8vw,92px);aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.28);border:3px solid rgba(255,255,255,.6);color:#fff;font-size:34px;font-weight:800;backdrop-filter:blur(4px);user-select:none;-webkit-user-select:none;touch-action:none}
+.pad button.down{background:rgba(255,210,63,.75)}
+.pad .jb{width:clamp(80px,10vw,116px);background:rgba(255,79,163,.6)}
+.jover{position:fixed;inset:0;z-index:5;background:rgba(5,10,40,.72);display:grid;place-items:center;padding:16px;overflow:auto}
+.jover[hidden]{display:none!important}
+.jqbox{width:min(1100px,100%)}
+.jqbox .turn{margin-bottom:10px;color:#fff}
+.pickbox{background:#fff;color:var(--cink);border-radius:32px;padding:clamp(16px,3vw,32px);text-align:center;max-width:900px}
+.pickbox h2{font-size:clamp(32px,4vw,48px);color:#2a2a8a}
+.chars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.char{border-radius:24px;border:5px solid #e3e6ff;background:#f3f5ff;padding:10px;display:flex;flex-direction:column;align-items:center;transition:.15s}
+.char canvas{width:min(100%,140px);height:auto}
+.char b{font-size:28px}.char small{font-size:17px;opacity:.7}
+.char.on{border-color:var(--pink);background:#ffe8f4;transform:scale(1.04)}
+.how{text-align:start;font-size:clamp(19px,2vw,23px);line-height:1.6;margin:0 0 16px;padding-inline-start:26px}
+.how b{color:#d6247f}
+</style>
+<section id="jump" class="screen">
+ <div class="topbar"><button class="ib" id="jQuit" aria-label="خروج"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6 4l14 14-2 2L4 6zM18 4l2 2L6 20l-2-2z"/></svg></button><h2 id="jName" style="font-size:clamp(22px,2.6vw,32px)"></h2><span class="sp"></span><button class="ib fsb" aria-label="ملء الشاشة"></button><button class="ib" id="jHelp" aria-label="الشخصيات والتعليمات"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-5 4-8 8-8s8 3 8 8z"/></svg></button></div>
+ <div id="jwrap"><canvas id="jcv" tabindex="0" aria-label="مرحلة لعبة القفز"></canvas>
+  <div class="pad l"><button data-k="l" aria-label="يسار">◀</button><button data-k="r" aria-label="يمين">▶</button></div>
+  <div class="pad r"><button class="jb" data-k="j" aria-label="قفز">⤒</button></div></div>
+ <div class="jover" id="jpick" hidden></div>
+ <div class="jover" id="jq" hidden></div>
+</section>
+
+<!-- END -->
+<style>
+#end{text-align:center}
+#end .box{max-width:760px;margin:4vh auto 0;background:#fff;color:var(--cink);border-radius:36px;padding:clamp(20px,4vw,44px);box-shadow:0 12px 0 rgba(0,0,0,.25)}
+#end h2{font-size:clamp(36px,5vw,60px);color:#2a2a8a}
+.bigstars{display:flex;justify-content:center;gap:10px;margin:14px 0}
+.bigstars svg{width:clamp(70px,12vw,110px);height:auto}
+.bigstars svg.on{animation:pop .5s both}
+#endTxt{font-size:clamp(22px,2.6vw,30px)}
+.podium{display:flex;flex-direction:column;gap:8px;margin:16px 0;text-align:start}
+.podium div{display:flex;justify-content:space-between;align-items:center;padding:8px 18px;border-radius:16px;color:#fff;font-weight:800;font-size:24px}
+#end .ctrl{margin-top:22px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:9}
+#fsNote{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:10;background:var(--pink);color:#fff;font-weight:800;font-size:19px;padding:10px 20px;border-radius:18px;max-width:min(92vw,720px);text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.3)}
+body.pfs .screen{padding-top:8px}body.pfs .topbar{margin-bottom:6px}
+</style>
+<section id="end" class="screen">
+ <div class="box"><h2 id="endH"></h2><div class="bigstars" id="bigStars"></div><p id="endTxt"></p><div class="podium" id="podium"></div>
+ <div class="ctrl"><button class="btn gh" style="background:#e9ebff;color:var(--cink);box-shadow:0 6px 0 #b9bde6" id="again">العبي مرة أخرى</button><button class="btn pk" id="toWorld">التحدي التالي</button></div></div>
+</section>
+<canvas id="confetti"></canvas>
+<div id="fsNote" hidden>المتصفح منع ملء الشاشة هنا، فكبّرتُ اللعبة داخل الصفحة. لملء الشاشة كاملًا: افتحي الصفحة في نافذة مستقلة، أو اضغطي ⌃⌘F على الماك.</div>
+
+<script>
+{
+/* ===================== DATA ===================== */
+const W={
+space:{name:"كوكب الفضاء",cls:"p-space",color:"#3d7bff",desc:"الأرض والقمر · النظام الشمسي والنجوم",
+ learn:[
+  {t:"الأرض تدور حول محورها",art:"rot",l:["<b>المحور</b>: خط وهمي يصل القطب الشمالي بالقطب الجنوبي، تدور حوله الأرض.","تُكمل الأرض دورة كاملة حول محورها كل <b>24 ساعة</b> (يوم واحد).","الجزء المواجه للشمس يكون <b>نهارًا</b>، والجزء البعيد عنها يكون <b>ليلًا</b>.","لذلك يتعاقب الليل والنهار."]},
+  {t:"الظلال والحركة الظاهرية للشمس",art:"shadow",l:["يتكوّن <b>الظل</b> عندما يحجب جسم غير شفاف أشعة الشمس.","الظل <b>طويل صباحًا</b>، و<b>أقصر ما يمكن عند الظهيرة</b>، ثم يطول في الاتجاه المعاكس قبل الغروب.","تبدو الشمس متحركة في السماء لأن الأرض تدور؛ وهذه هي <b>الحركة الظاهرية</b> للشمس."]},
+  {t:"دوران الأرض حول الشمس والفصول",art:"orbit",l:["<b>المدار</b>: المسار الذي يسلكه جسم حول جسم آخر.","مدار الأرض حول الشمس <b>إهليلجي (بيضاوي)</b>، وتستغرق الدورة <b>365.25 يومًا</b> = سنة.","محور الأرض <b>مائل 23.5 درجة</b>.","تحدث <b>الفصول الأربعة</b> بسبب ميل المحور ودوران الأرض حول الشمس."]},
+  {t:"القمر جارنا",art:"moon",l:["القمر <b>لا يُصدر ضوءًا</b>؛ بل يعكس ضوء الشمس.","هو أقرب الأجرام إلى الأرض، على بعد نحو <b>384000 كم</b>.","لا غلاف جوي ولا ماء على سطحه، لذلك <b>لا حياة</b> عليه.","تغطي سطحه حفر تسمى <b>فوهات</b> سببها سقوط <b>النيازك</b>.","الغلاف الجوي يحمي الأرض: معظم النيازك تحترق قبل أن تصل."]},
+  {t:"أطوار القمر",art:"phases",l:["يدور القمر حول الأرض في نحو <b>29.5 يومًا</b> (شهر)، وعليه يُحسب <b>التقويم الهجري</b>.","<b>أطوار القمر</b>: التغيرات الظاهرية في شكله.","محاق ← هلال ← تربيع أول ← أحدب ← بدر ← أحدب ← تربيع أخير ← هلال.","جاذبية القمر تسبب <b>المد والجزر</b>."]},
+  {t:"الخسوف والكسوف",art:"eclipse",l:["<b>خسوف القمر</b>: تقع الأرض بين الشمس والقمر، فيقع القمر في ظل الأرض.","<b>كسوف الشمس</b>: يقع القمر بين الأرض والشمس فيحجب ضوءها (كليًا أو جزئيًا).","لا ننظر مباشرة إلى الشمس أثناء الكسوف لأن ذلك يضر العين."]},
+  {t:"النظام الشمسي",art:"solar",l:["<b>النظام الشمسي</b>: الشمس في المركز، وحولها كواكب وأقمار وأجرام أخرى.","<b>التابع</b>: جسم يدور حول جسم أكبر منه، مثل القمر تابع للأرض.","<b>الكواكب</b> أجسام كروية تابعة للشمس، عددها 8، لا تضيء بل تعكس ضوء الشمس.","تدور الكواكب حول الشمس في مدارات <b>إهليلجية</b> (بيضاوية)."]},
+  {t:"الكواكب الصخرية والغازية",art:"planets",l:["<b>الصخرية</b> (الأقرب إلى الشمس): عطارد، الزهرة، الأرض، المريخ. سطحها صلب ولها لب من المعادن.","<b>الغازية العملاقة</b>: المشتري، زحل، أورانوس، نبتون. كبيرة ومعظمها غازات وسطحها غير صلب.","<b>المشتري</b> أكبر الكواكب."]},
+  {t:"المذنبات والكويكبات والشهب",art:"comet",l:["<b>المذنب</b>: من الجليد والغبار والصخور، إذا اقترب من الشمس سخن وتكوّن له ذيل من الغاز والغبار. (مذنب هالي)","<b>الكويكبات</b>: كتل صخرية، معظمها في حزام بين <b>المريخ والمشتري</b>.","الصخور التي تحترق في الغلاف الجوي نراها <b>شهبًا</b>، وما يصل منها إلى الأرض يسمى <b>نيازك</b>."]},
+  {t:"النجوم والمجرات والبروج",art:"stars",l:["<b>النجم</b>: كرة من الغازات الساخنة ينبعث منها الضوء والحرارة.","<b>الشمس</b> نجم متوسط الحجم، وتبدو أكبر وألمع لأنها <b>أقرب النجوم</b> إلينا.","تتجمع النجوم في <b>مجرات</b>؛ مجرتنا <b>درب التبانة</b>.","<b>البرج</b>: مجموعة نجوم تتخذ شكلًا معينًا في السماء، مثل الدب الأكبر."]}
+ ],
+ qs:[
+  ["ما سبب تعاقب الليل والنهار؟",["دوران الأرض حول محورها","دوران الأرض حول الشمس","دوران القمر حول الأرض","حركة الشمس حول الأرض"],"الأرض تدور حول محورها، فيواجه الشمس جزء (نهار) ويبتعد جزء (ليل)."],
+  ["كم تستغرق الأرض لتكمل دورة حول محورها؟",["24 ساعة","365.25 يومًا","29.5 يومًا","12 ساعة"],"دورة كاملة حول المحور كل 24 ساعة = يوم."],
+  ["كم يستغرق دوران الأرض حول الشمس؟",["365.25 يومًا","24 ساعة","29.5 يومًا","7 أيام"],"دورة الأرض حول الشمس = سنة = 365.25 يومًا."],
+  ["متى يكون الظل أقصر ما يمكن؟",["عند الظهيرة","في الصباح الباكر","قبل الغروب","في منتصف الليل"],"عند الظهيرة تكون الشمس في أعلى السماء فيقصر الظل."],
+  ["ما سبب حدوث الفصول الأربعة؟",["ميل محور الأرض ودورانها حول الشمس","دوران القمر حول الأرض","دوران الأرض حول محورها فقط","قرب القمر من الأرض"],"ميل المحور 23.5° مع الدوران حول الشمس يغيّر زاوية سقوط الأشعة."],
+  ["القمر يُصدر ضوءًا خاصًا به.",false,"القمر يعكس ضوء الشمس الساقط عليه."],
+  ["محور الأرض مائل بزاوية 23.5 درجة.",true,"نعم، ويبقى الميل في الاتجاه نفسه أثناء الدوران."],
+  ["ما الذي يسبب ظاهرة المد والجزر؟",["جاذبية القمر","الرياح","دوران الأرض حول الشمس","الغيوم"],"جاذبية القمر ترفع منسوب الماء في الجهة المواجهة له."],
+  ["متى يحدث خسوف القمر؟",["عندما تقع الأرض بين الشمس والقمر","عندما يقع القمر بين الأرض والشمس","عندما تقع الشمس بين الأرض والقمر","عندما تغطي الغيوم القمر"],"يمر القمر في ظل الأرض فيبدو معتمًا."],
+  ["متى يحدث كسوف الشمس؟",["عندما يقع القمر بين الأرض والشمس","عندما تقع الأرض بين الشمس والقمر","عندما تبتعد الشمس عن الأرض","في الليل فقط"],"القمر يحجب عنا ضوء الشمس كليًا أو جزئيًا."],
+  ["ما سبب الفوهات على سطح القمر؟",["سقوط النيازك","الأمطار","الرياح","الأنهار"],"الفوهات حفر ناشئة عن تساقط كتل صخرية تسمى نيازك."],
+  ["لا توجد حياة على القمر لأنه بلا غلاف جوي ولا ماء.",true,"صحيح، وحرارته عالية جدًا نهارًا ومنخفضة جدًا ليلًا."],
+  ["ما أكبر كواكب المجموعة الشمسية؟",["المشتري","الأرض","زحل","عطارد"],"المشتري أكبر الكواكب، وهو من الكواكب الغازية العملاقة."],
+  ["أي الكواكب التالية صخري؟",["المريخ","زحل","نبتون","المشتري"],"الصخرية: عطارد، الزهرة، الأرض، المريخ."],
+  ["أين يقع حزام الكويكبات؟",["بين المريخ والمشتري","بين الأرض والقمر","بين زحل وأورانوس","حول الشمس مباشرة"],"معظم الكويكبات في حزام بين المريخ والمشتري."],
+  ["الشمس هي:",["نجم متوسط الحجم","كوكب صخري","أكبر نجم في الكون","قمر"],"الشمس نجم عادي متوسط الحجم ودرجة حرارة سطحها متوسطة."],
+  ["لماذا تبدو الشمس أكبر وألمع من النجوم الأخرى؟",["لأنها أقرب النجوم إلى الأرض","لأنها أكبر النجوم","لأنها كوكب","لأنها أبرد النجوم"],"الشمس أقرب النجوم، والنجوم الأخرى بعيدة جدًا."],
+  ["ما اسم مجرتنا؟",["درب التبانة","المجرة الشمسية","مجرة القمر","مجرة المريخ"],"مجرتنا درب التبانة وتحوي بلايين النجوم."],
+  ["النجم كرة من الغازات الساخنة ينبعث منها الضوء والحرارة.",true,"هذا تعريف النجم."],
+  ["كم يستغرق القمر ليدور حول الأرض؟",["29.5 يومًا تقريبًا","24 ساعة","365 يومًا","7 أيام"],"نحو 29 يومًا ونصف، أي شهر تقريبًا."],
+  ["الكواكب تضيء بنفسها مثل النجوم.",false,"الكواكب تعكس أشعة الشمس الساقطة عليها."],
+  ["ما شكل مدارات الكواكب حول الشمس؟",["إهليلجي (بيضاوي)","مربع","خط مستقيم","مثلث"],"تدور الكواكب حول الشمس في مدارات بيضاوية الشكل."],
+  ["الغلاف الجوي يحمي الأرض لأن معظم النيازك تحترق قبل أن تصل.",true,"يعمل الغلاف الجوي درع حماية بفضل الله."],
+  ["ماذا يحدث للمذنب عندما يقترب من الشمس؟",["يسخن ويتكوّن له ذيل من الغاز والغبار","يتجمد أكثر","يصبح كوكبًا","يختفي تمامًا"],"الحرارة تكوّن ذيلًا ملتهبًا من الغاز والغبار."],
+  ["البرج مجموعة من النجوم تتخذ شكلًا معينًا في السماء.",true,"مثل برج الدب الأكبر."]
+ ],
+ order:[
+  {p:"رتّبي أطوار القمر من المحاق إلى البدر",items:[["محاق",0],["هلال",.14],["تربيع أول",.25],["أحدب",.37],["بدر",.5]],moon:1},
+  {p:"رتّبي الكواكب من الأقرب إلى الشمس إلى الأبعد",items:[["عطارد","#b5a99a"],["الزهرة","#e8c27a"],["الأرض","#3d8bff"],["المريخ","#e0603a"],["المشتري","#d9a066"],["زحل","#e8d08a"],["أورانوس","#8fe0e8"],["نبتون","#3f5fe0"]],planet:1}
+ ],
+ sort:[
+  {p:"صنّفي الكواكب",bins:[["كواكب صخرية","#e0603a"],["كواكب غازية عملاقة","#3d7bff"]],items:[["عطارد",0],["المشتري",1],["الأرض",0],["زحل",1],["المريخ",0],["نبتون",1],["الزهرة",0],["أورانوس",1]]},
+  {p:"ما سبب كل ظاهرة؟",bins:[["دوران الأرض حول محورها","#19a99c"],["دوران الأرض حول الشمس","#e09a00"]],items:[["الليل والنهار",0],["الفصول الأربعة",1],["الحركة الظاهرية للشمس",0],["السنة 365.25 يومًا",1],["تغيّر طول الظل خلال اليوم",0]]},
+  {p:"خسوف أم كسوف؟",bins:[["خسوف القمر","#4a3fb5"],["كسوف الشمس","#e0603a"]],items:[["الأرض بين الشمس والقمر",0],["القمر بين الأرض والشمس",1],["القمر يقع في ظل الأرض",0],["القمر يحجب ضوء الشمس عنا",1]]}
+ ],
+ match:[
+  {p:"صِلي كل مصطلح بمعناه",pairs:[["المحور","خط وهمي يدور حوله الجسم"],["المدار","مسار جسم يتحرك حول جسم آخر"],["التابع","جسم يدور حول جسم أكبر منه"],["الفوهات","حفر على سطح القمر من سقوط النيازك"]]},
+  {p:"صِلي كل مصطلح بمعناه",pairs:[["النجم","كرة غازات ساخنة تبعث الضوء والحرارة"],["البرج","مجموعة نجوم تتخذ شكلًا معينًا"],["الكويكبات","كتل صخرية بين المريخ والمشتري"],["أطوار القمر","التغيرات الظاهرية في شكل القمر"]]}
+ ]},
+body:{name:"كوكب أجهزة الجسم",cls:"p-body",color:"#ff4fa3",desc:"الهضم · الإخراج · التنفس · الدوران",
+ learn:[
+  {t:"الهضم: الفم والمريء",art:"gut",l:["<b>الهضم</b>: تفكيك الغذاء إلى جزيئات صغيرة ليستفيد منها الجسم.","في <b>الفم</b>: الأسنان تطحن الطعام، واللسان يخلطه مع <b>اللعاب</b> فيُهضم جزئيًا.","<b>المريء</b>: أنبوب عضلي ينقل الطعام إلى المعدة بانقباض عضلاته وانبساطها."]},
+  {t:"المعدة والأمعاء الدقيقة",art:"gut",l:["<b>المعدة</b> تفرز حمضًا يحطّم جزيئات الطعام جزئيًا.","في <b>الأمعاء الدقيقة</b> يتم الهضم بصورة <b>تامة</b> بعصارات <b>الكبد</b> و<b>البنكرياس</b> وإنزيمات الأمعاء.","نتوءات دقيقة في الأمعاء الدقيقة تلامس الأوعية الدموية فتمتص الغذاء المهضوم وتنقله إلى الدم."]},
+  {t:"الأمعاء الغليظة",art:"gut",l:["<b>الأمعاء الغليظة</b> تمتص <b>الماء</b> من الغذاء غير المهضوم.","ثم يتخلص الجسم من الفضلات الصلبة عن طريق فتحة الشرج.","مسار الطعام: الفم ← المريء ← المعدة ← الأمعاء الدقيقة ← الأمعاء الغليظة."]},
+  {t:"الإخراج",art:"excrete",l:["<b>الإخراج</b>: تخلص الجسم من الفضلات والماء الزائد والأملاح.","<b>الرئتان</b>: تتخلصان من غاز ثاني أكسيد الكربون.","<b>الجلد</b>: يخرج الماء والأملاح على شكل <b>عرق</b> (يزداد مع الرياضة).","<b>الكليتان</b>: تخلّصان الدم من الفضلات على شكل <b>بول</b>."]},
+  {t:"الجهاز البولي",art:"kidney",l:["في كل كلية ملايين المرشحات الدقيقة تسمى <b>النفرونات</b>.","تحيط بالنفرونات أوعية دموية كثيرة؛ فتفصل الفضلات وتعيد المواد المفيدة إلى الدم.","يسير البول: <b>الكليتان</b> ← <b>الحالبان</b> ← <b>المثانة</b> ← <b>مجرى البول</b>."]},
+  {t:"الجهاز التنفسي",art:"lungs",l:["يدخل الهواء من <b>الأنف</b> ← <b>القصبة الهوائية</b> ← <b>الشعبتان الهوائيتان</b> ← <b>الرئتان</b>.","في الرئتين ينتقل <b>الأكسجين</b> إلى الدم، ويخرج <b>ثاني أكسيد الكربون</b> مع هواء الزفير.","<b>التنفس الخلوي</b>: تحليل السكر (الجلوكوز) داخل الخلية بالأكسجين لإنتاج <b>الطاقة</b>."]},
+  {t:"القلب",art:"heart",l:["يتكوّن <b>جهاز الدوران</b> من القلب والأوعية الدموية والدم.","<b>القلب</b> عضو عضلي من <b>4 حجرات</b>: الأذين الأيمن، الأذين الأيسر، البطين الأيمن، البطين الأيسر.","ينبض نحو <b>70 مرة في الدقيقة</b>، ويزداد النبض عند ممارسة الرياضة."]},
+  {t:"الأوعية الدموية",art:"vessels",l:["<b>الشرايين</b>: تحمل الدم <b>من القلب</b> إلى أجزاء الجسم.","<b>الأوردة</b>: تعيد الدم <b>إلى القلب</b>.","<b>الشعيرات الدموية</b>: أوعية دقيقة جدرانها رقيقة، تنتقل عبرها المواد إلى الخلايا وتأخذ فضلاتها."]},
+  {t:"الدورة الدموية",art:"cycle",l:["<b>الدوران</b>: حركة الدم في الجسم، ينقل الأكسجين والغذاء (الجلوكوز) والفضلات.","البطين الأيمن يضخ الدم <b>غير المؤكسج</b> إلى الرئتين.","يأخذ الدم الأكسجين ويعود إلى القلب، ثم يضخه البطين الأيسر إلى الجسم كله.","أجهزة الجسم تعمل معًا وتتآزر للحفاظ على الحياة."]}
+ ],
+ qs:[
+  ["ما المقصود بالهضم؟",["تفكيك الغذاء إلى جزيئات صغيرة ليستفيد منها الجسم","التخلص من الفضلات","حركة الدم في الجسم","دخول الهواء إلى الرئتين"],"الهضم تفكيك الغذاء وتحليله إلى جزيئات صغيرة."],
+  ["أنبوب عضلي ينقل الطعام من الفم إلى المعدة:",["المريء","القصبة الهوائية","الحالب","الشريان"],"المريء أنبوب عضلي، ويتحرك الطعام فيه بانقباض عضلاته."],
+  ["أين يتم هضم الطعام بصورة تامة وامتصاصه؟",["الأمعاء الدقيقة","المعدة","المريء","الفم"],"في الأمعاء الدقيقة يكتمل الهضم ويُمتص الغذاء إلى الدم."],
+  ["ما وظيفة الأمعاء الغليظة؟",["امتصاص الماء","طحن الطعام","ضخ الدم","ترشيح الدم"],"الأمعاء الغليظة تمتص الماء من الغذاء غير المهضوم."],
+  ["تفرز المعدة حمضًا يساعد على تحطيم الطعام.",true,"صحيح، فيُهضم الطعام جزئيًا في المعدة."],
+  ["الكبد والبنكرياس يفرزان عصارات هاضمة تصل إلى الأمعاء الدقيقة.",true,"تعمل مع إنزيمات الأمعاء على هضم السكريات والبروتينات والدهون."],
+  ["العضو الذي يخلّص الدم من الفضلات ويكوّن البول:",["الكلية","القلب","الرئة","المعدة"],"الكليتان تنقيان الدم بواسطة النفرونات."],
+  ["ماذا تسمى المرشحات الدقيقة في الكلية؟",["النفرونات","الحويصلات","الشعيرات الدموية","الأذينات"],"النفرونات تفصل الفضلات عن المواد المفيدة."],
+  ["يتخلص الجسم من غاز ثاني أكسيد الكربون عن طريق:",["الرئتين","الكليتين","المعدة","المريء"],"يخرج ثاني أكسيد الكربون مع هواء الزفير."],
+  ["يخرج الماء والأملاح من الجلد على شكل:",["عرق","بول","لعاب","دم"],"العرق، ويزداد عند ممارسة التمارين الرياضية."],
+  ["ينتقل الهواء من القصبة الهوائية إلى الرئتين عبر:",["الشعبتين الهوائيتين","المريء","الحالبين","الأوردة"],"تتفرع القصبة الهوائية إلى شعبتين تدخلان الرئتين."],
+  ["ما التنفس الخلوي؟",["تحليل السكر داخل الخلية لإنتاج الطاقة","دخول الهواء من الأنف","ضخ الدم من القلب","هضم الطعام في المعدة"],"الخلية تستخدم الأكسجين لتحليل الجلوكوز وإنتاج الطاقة."],
+  ["كم عدد حجرات القلب؟",["4","2","3","6"],"أذينان وبطينان."],
+  ["الأوعية التي تحمل الدم من القلب إلى أجزاء الجسم:",["الشرايين","الأوردة","الحالبان","النفرونات"],"الشرايين من القلب، والأوردة إلى القلب."],
+  ["أوعية دقيقة جدرانها رقيقة تنتقل عبرها المواد إلى الخلايا:",["الشعيرات الدموية","الشرايين","الأوردة","القصبة الهوائية"],"عبر جدرانها الرقيقة يصل الأكسجين والغذاء إلى الخلايا."],
+  ["يزداد نبض القلب وسرعة التنفس عند ممارسة الرياضة.",true,"لأن الجسم يحتاج مزيدًا من الأكسجين."],
+  ["يضخ البطين الأيمن الدم غير المؤكسج إلى:",["الرئتين","الكليتين","المعدة","الدماغ"],"في الرئتين يتخلص من ثاني أكسيد الكربون ويأخذ الأكسجين."],
+  ["ينبض قلب الإنسان تقريبًا:",["70 مرة في الدقيقة","7 مرات في الدقيقة","700 مرة في الدقيقة","مرة في الساعة"],"نحو 70 مرة في الدقيقة، ويزداد مع النشاط."],
+  ["الأوردة تحمل الدم من القلب إلى أجزاء الجسم.",false,"الأوردة تعيد الدم إلى القلب؛ والشرايين تحمله من القلب."],
+  ["أين يُخزّن البول قبل خروجه من الجسم؟",["المثانة","الكلية","الحالب","الأمعاء الغليظة"],"عندما تمتلئ المثانة يخرج البول عبر مجرى البول."],
+  ["ماذا ينقل الدم إلى الخلايا؟",["الأكسجين والغذاء","البول","العرق","اللعاب"],"وينقل منها الفضلات."],
+  ["جهاز الدوران يتكون من القلب والأوعية الدموية والدم.",true,"هذه مكونات جهاز الدوران."]
+ ],
+ order:[
+  {p:"رتّبي رحلة الطعام في الجهاز الهضمي",items:[["الفم"],["المريء"],["المعدة"],["الأمعاء الدقيقة"],["الأمعاء الغليظة"]]},
+  {p:"رتّبي رحلة الهواء في الجهاز التنفسي",items:[["الأنف"],["القصبة الهوائية"],["الشعبتان الهوائيتان"],["الرئتان"]]},
+  {p:"رتّبي رحلة البول في الجهاز البولي",items:[["الكليتان"],["الحالبان"],["المثانة"],["مجرى البول"]]}
+ ],
+ sort:[
+  {p:"إلى أي جهاز ينتمي كل عضو؟",bins:[["الجهاز الهضمي","#e0603a"],["الجهاز التنفسي","#19a99c"],["جهاز الدوران","#d6247f"],["الجهاز البولي","#e09a00"]],items:[["المعدة",0],["الرئتان",1],["القلب",2],["الكليتان",3],["المريء",0],["القصبة الهوائية",1],["الشرايين",2],["المثانة",3],["الكبد",0],["الأوردة",2],["الحالبان",3],["الشعبتان الهوائيتان",1]]},
+  {p:"كيف يتخلص الجسم من فضلاته؟",bins:[["الرئتان","#19a99c"],["الجلد","#e09a00"],["الكليتان","#4a3fb5"]],items:[["ثاني أكسيد الكربون",0],["العرق",1],["البول",2],["بخار الماء مع الزفير",0],["ماء وأملاح تخرج مع النشاط الرياضي",1]]}
+ ],
+ match:[
+  {p:"صِلي كل مصطلح بمعناه",pairs:[["الهضم","تفكيك الغذاء إلى جزيئات صغيرة"],["الإخراج","تخلّص الجسم من الفضلات"],["الدوران","حركة الدم في الجسم"],["التنفس الخلوي","تحليل السكر في الخلية لإنتاج الطاقة"]]},
+  {p:"صِلي كل جزء بوظيفته",pairs:[["الشرايين","تحمل الدم من القلب"],["الأوردة","تعيد الدم إلى القلب"],["النفرونات","مرشحات دقيقة في الكلية"],["الأمعاء الغليظة","تمتص الماء"]]}
+ ]},
+food:{name:"كوكب الغذاء والصحة",cls:"p-food",color:"#ffb21f",desc:"أنواع الغذاء · الغذاء المتوازن · الجراثيم والعادات الصحية",
+ learn:[
+  {t:"ستة أنواع للغذاء",art:"f:🍞كربوهيدرات|🥕فيتامينات|🥛أملاح معدنية|🥚بروتينات|💧ماء|🧈دهون",l:["الغذاء ضروري لنمو الجسم وتزويده بالطاقة والمحافظة عليه سليمًا.","يُصنّف الغذاء إلى <b>6 أنواع</b> رئيسة: الكربوهيدرات، الفيتامينات، الأملاح المعدنية، البروتينات، الماء، الدهون."]},
+  {t:"الكربوهيدرات",art:"f:🍞خبز|🍚أرز|🥔بطاطا|🍝معكرونة|🍌موز|🍎تفاح",l:["<b>المصدر الرئيس للطاقة</b> في الجسم.","<b>النشويات</b> (الخبز، الأرز، البطاطا) تمد الجسم بالطاقة <b>مدة طويلة</b>.","<b>السكريات</b> في الفواكه تعطي طاقة <b>سريعة</b>.","نشاط البطاطا: يتغير لون <b>اليود</b> إلى الأزرق الداكن عند وجود النشا."]},
+  {t:"الفيتامينات",art:"f:🥕فيتامين أ|🍊فيتامين ج|🐟فيتامين د|🥦فيتامين أ|🍓فيتامين ج|🥛فيتامين د",l:["تحافظ على صحة الجسم وبناء خلايا جديدة.","<b>فيتامين أ</b> (الحليب، الجزر، الخضراوات الخضراء): سلامة العينين والأسنان واللثة والجلد والشعر.","<b>فيتامين ج</b> (الحمضيات، الفراولة، الطماطم): سلامة القلب والخلايا والعضلات.","<b>فيتامين د</b> (الحليب، الأسماك، البيض): صحة الأسنان والعظام."]},
+  {t:"الأملاح المعدنية",art:"f:🧀كالسيوم|🥛كالسيوم|🫘حديد|🥩حديد|🐟خارصين|🥚خارصين",l:["تساعد الجسم على العمل بشكل سليم.","<b>الكالسيوم</b> (الحليب، الأجبان، الخضراوات الخضراء): أسنان وعظام قوية.","<b>الحديد</b> (اللحوم، الفاصولياء، الأسماك): يساعد كريات الدم الحمراء على القيام بوظيفتها.","<b>الخارصين (الزنك)</b> (اللحوم، الأسماك، البيض): النمو والتئام الجروح."]},
+  {t:"البروتينات والدهون والماء",art:"f:🥚بروتين|🐟بروتين|🥜بروتين|🧈دهون|🫒زيوت|💧ماء",l:["<b>البروتينات</b>: بناء خلايا جديدة ونمو العظام والعضلات، وتساعد جهاز المناعة. (حليب، بيض، لحوم، أسماك، مكسرات)","<b>الدهون</b>: تخزين الطاقة وتوفير الدفء؛ بعضها مفيد، والإكثار منها يسبب مشاكل صحية.","<b>الماء</b>: يحافظ على درجة حرارة الجسم ثابتة."]},
+  {t:"الغذاء المتوازن",art:"f:🍞|🥦|🍗|🍎|🥛|💧",l:["<b>الغذاء المتوازن</b>: تناول جميع أنواع المواد الغذائية التي يحتاج إليها الجسم <b>وبكميات مناسبة</b>.","يمنحنا النشاط والحيوية والقدرة على مقاومة الأمراض.","تناول نوع واحد فقط (مثل البروتينات فقط) ليس غذاءً متوازنًا."]},
+  {t:"الفيروسات والبكتيريا",art:"germs",l:["<b>الفيروسات</b>: صغيرة جدًا تُرى بالمجهر الإلكتروني، تتكاثر داخل الخلايا الحية، وتسبب <b>الرشح والإنفلونزا</b>.","<b>البكتيريا</b>: مخلوقات حية تتكون من <b>خلية واحدة</b>، تعيش وتتكاثر خارج الخلايا الحية.","بعض البكتيريا ضار يسبب الأمراض، وبعضها <b>مفيد</b> يساعد على هضم الطعام."]},
+  {t:"عادات صحية تحميني",art:"f:🧼غسل اليدين|🥗غذاء متوازن|😴نوم 10 ساعات|🪥تنظيف الأسنان|⚽رياضة|🩺فحص سنوي",l:["أتناول الغذاء الصحي المتوازن.","أغسل يديّ قبل الطعام وبعده، ولا أشارك الآخرين أدوات الشرب أو الطعام.","أنام نحو <b>10 ساعات</b> يوميًا، وأنظف أسناني وأتمضمض بعد كل وجبة.","أمارس الرياضة، وأعمل فحصًا شاملًا لجسمي سنويًا."]}
+ ],
+ qs:[
+  ["كم عدد أنواع الغذاء الرئيسة؟",["6","4","3","8"],"كربوهيدرات، فيتامينات، أملاح معدنية، بروتينات، ماء، دهون."],
+  ["ما المصدر الرئيس للطاقة في الجسم؟",["الكربوهيدرات","الفيتامينات","الأملاح المعدنية","الماء"],"الكربوهيدرات (نشويات وسكريات)."],
+  ["أي الأطعمة التالية غنية بالنشويات؟",["الخبز والأرز والبطاطا","البرتقال والفراولة","السمك والبيض","الزيت والزبدة"],"النشويات تمد الجسم بالطاقة مدة طويلة."],
+  ["فيتامين أ مهم للمحافظة على سلامة:",["العينين","الكليتين","الدم","الرئتين"],"وكذلك الأسنان واللثة والجلد والشعر."],
+  ["من مصادر فيتامين ج:",["الحمضيات والفراولة والطماطم","الخبز والأرز","الزيت والزبدة","اللحوم والدجاج"],"فيتامين ج يحافظ على سلامة القلب والخلايا والعضلات."],
+  ["يحافظ فيتامين د على صحة:",["الأسنان والعظام","العينين","الشعر فقط","المعدة"],"مصادره الحليب والأسماك والبيض."],
+  ["أي ملح معدني يساعد كريات الدم الحمراء على القيام بوظيفتها؟",["الحديد","الكالسيوم","الخارصين","الملح"],"الحديد ومصادره اللحوم والفاصولياء والأسماك."],
+  ["أي ملح معدني يساعد على النمو والتئام الجروح؟",["الخارصين (الزنك)","الحديد","الكالسيوم"],"الخارصين ومصادره اللحوم والأسماك والبيض."],
+  ["تبني خلايا جديدة وتنمّي العضلات وتساعد جهاز المناعة:",["البروتينات","الدهون","السكريات","الماء"],"البروتينات في الحليب والبيض واللحوم والأسماك والمكسرات."],
+  ["الإكثار من تناول الدهون قد يسبب مشاكل صحية.",true,"بعض الدهون مفيد، لكن الإفراط فيها ضار."],
+  ["ما الغذاء المتوازن؟",["تناول جميع أنواع المواد الغذائية بكميات مناسبة","الإكثار من البروتينات فقط","تناول الحلويات فقط","تناول نوع واحد من الطعام"],"يحتاج الجسم إلى الأنواع الستة بكميات مناسبة."],
+  ["تناول الأطعمة الغنية بالبروتينات فقط يُعد غذاءً متوازنًا.",false,"الغذاء المتوازن يحتوي جميع أنواع المواد الغذائية."],
+  ["الفيروسات تُرى بالمجهر الإلكتروني وتسبب الرشح والإنفلونزا.",true,"وهي تتكاثر داخل الخلايا الحية."],
+  ["البكتيريا هي:",["مخلوقات حية تتكون من خلية واحدة","نوع من الفيتامينات","أملاح معدنية","أجزاء من الدم"],"تعيش وتتكاثر خارج الخلايا الحية."],
+  ["جميع أنواع البكتيريا ضارة.",false,"بعض البكتيريا مفيد، ويساعد على هضم الطعام."],
+  ["كم ساعة يحتاج التلميذ إلى النوم يوميًا تقريبًا؟",["10 ساعات","3 ساعات","15 ساعة","ساعة واحدة"],"النوم الكافي من العادات الصحية."],
+  ["ما الذي يحافظ على ثبات درجة حرارة الجسم؟",["الماء","السكر","الملح","الزيت"],"الماء من الأنواع الستة الرئيسة للغذاء."],
+  ["عند وضع اليود على البطاطا يتحول لونه إلى الأزرق الداكن لوجود:",["النشا","البروتين","الماء","الفيتامين"],"اليود يكشف وجود النشا."],
+  ["تمدّ الفواكه الجسم بطاقة سريعة لأنها تحتوي على:",["السكريات","البروتينات","الدهون","الأملاح"],"السكريات من الكربوهيدرات وتُستهلك طاقتها بسرعة."],
+  ["أي مما يلي عادة صحية؟",["غسل اليدين قبل الطعام وبعده","مشاركة كوب الماء مع الآخرين","السهر طوال الليل","ترك تنظيف الأسنان"],"غسل اليدين يحمينا من الجراثيم."]
+ ],
+ sort:[
+  {p:"صنّفي الأطعمة حسب ما تحتويه أكثر",bins:[["كربوهيدرات","#e09a00"],["بروتينات","#d6247f"],["فيتامين ج","#19a99c"]],items:[["🍞|خبز",0],["🥚|بيض",1],["🍊|برتقال",2],["🍚|أرز",0],["🐟|سمك",1],["🍓|فراولة",2],["🥔|بطاطا",0],["🍗|دجاج",1],["🍅|طماطم",2]]},
+  {p:"عادة صحية أم غير صحية؟",bins:[["عادة صحية","#1fa25a"],["عادة غير صحية","#e8344e"]],items:[["غسل اليدين قبل الأكل",0],["السهر حتى الصباح",1],["ممارسة الرياضة",0],["مشاركة أدوات الشرب",1],["تنظيف الأسنان بعد الوجبات",0],["الإكثار من الحلويات والدهون",1],["الفحص الشامل السنوي",0]]},
+  {p:"فيروسات أم بكتيريا؟",bins:[["الفيروسات","#4a3fb5"],["البكتيريا","#19a99c"]],items:[["تُرى بالمجهر الإلكتروني",0],["مخلوقات حية من خلية واحدة",1],["تتكاثر داخل الخلايا الحية",0],["بعضها مفيد يساعد على الهضم",1],["تسبب الرشح والإنفلونزا",0],["تعيش وتتكاثر خارج الخلايا",1]]}
+ ],
+ match:[
+  {p:"صِلي كل غذاء بفائدته",pairs:[["فيتامين أ","سلامة العينين والجلد والشعر"],["فيتامين د","صحة الأسنان والعظام"],["فيتامين ج","سلامة القلب والعضلات"],["الكربوهيدرات","المصدر الرئيس للطاقة"]]},
+  {p:"صِلي كل غذاء بفائدته",pairs:[["الحديد","يساعد كريات الدم الحمراء"],["الخارصين","النمو والتئام الجروح"],["الكالسيوم","أسنان وعظام قوية"],["الماء","ثبات درجة حرارة الجسم"]]}
+ ]}
+};
+const STG={
+ learn:{n:"تعلّمي أولًا",d:"بطاقات مصورة تشرح الدرس",c:"#ffd23f",i:'<path d="M6 10h20v36H6zM30 10h20v36H30z" fill="#fff" stroke="#2a1a00" stroke-width="3"/><path d="M10 18h12M10 25h12M10 32h9M34 18h12M34 25h12M34 32h9" stroke="#d6247f" stroke-width="3"/>'},
+ race:{n:"سباق الأسئلة",d:"8 أسئلة سريعة · اختيار وصح وخطأ",c:"#3d7bff",i:'<path d="M32 4L12 34h16l-4 22 22-32H30z" fill="#ffd23f" stroke="#7a4b00" stroke-width="3" stroke-linejoin="round"/>'},
+ order:{n:"تحدي الترتيب",d:"رتّبي الخطوات بالتسلسل الصحيح",c:"#19d3c5",i:'<g fill="#fff" stroke="#05302c" stroke-width="3"><rect x="8" y="8" width="40" height="11" rx="5"/><rect x="8" y="23" width="40" height="11" rx="5"/><rect x="8" y="38" width="40" height="11" rx="5"/></g><g fill="#05302c" font-size="10" font-weight="800"><text x="40" y="17">1</text><text x="40" y="32">2</text><text x="40" y="47">3</text></g>'},
+ sort:{n:"تحدي التصنيف",d:"ضعي كل بطاقة في سلّتها",c:"#ff8a3d",i:'<path d="M8 22h40l-5 28H13z" fill="#fff" stroke="#5a2a00" stroke-width="3" stroke-linejoin="round"/><path d="M18 22l10-14M38 22L28 8" stroke="#5a2a00" stroke-width="3"/><circle cx="22" cy="34" r="4" fill="#ff4fa3"/><circle cx="34" cy="38" r="4" fill="#3d7bff"/>'},
+ match:{n:"تحدي المطابقة",d:"صِلي المصطلح بمعناه",c:"#ff4fa3",i:'<rect x="4" y="12" width="18" height="12" rx="4" fill="#fff"/><rect x="34" y="32" width="18" height="12" rx="4" fill="#fff"/><path d="M22 18c14 0 0 20 12 20" stroke="#ffd23f" stroke-width="4" fill="none"/>'},
+ jump:{n:"مغامرة القفز والهروب",d:"العبي بشخصيتك: اقفزي، اضربي صناديق ؟ وأجيبي لتجمعي مفاتيح بوابة الهروب",c:"#ff4fa3",i:'<rect x="6" y="40" width="44" height="10" rx="3" fill="#fff"/><rect x="34" y="12" width="14" height="14" rx="3" fill="#ffd23f" stroke="#7a4b00" stroke-width="2.5"/><text x="41" y="24" font-size="11" text-anchor="middle" fill="#7a4b00" font-weight="800">؟</text><circle cx="18" cy="16" r="7" fill="#fff"/><path d="M12 24h12v10l-4 6M16 34l-6 6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>'},
+ boss:{n:"معركة الزعيم",d:"10 أسئلة · 3 قلوب · نقاط مضاعفة",c:"#e8344e",i:'<path d="M8 40l4-22 10 10 6-18 6 18 10-10 4 22z" fill="#ffd23f" stroke="#7a2000" stroke-width="3" stroke-linejoin="round"/><rect x="8" y="40" width="40" height="8" rx="3" fill="#ffd23f" stroke="#7a2000" stroke-width="3"/>'}
+};
+const WICON={
+ space:'<svg viewBox="0 0 64 64"><path d="M32 4c10 8 14 20 12 34H20C18 24 22 12 32 4z" fill="#fff"/><circle cx="32" cy="24" r="6" fill="#3d7bff" stroke="#1a2266" stroke-width="2"/><path d="M20 38l-8 10 10-2zM44 38l8 10-10-2z" fill="#ff4fa3"/><path d="M26 46h12l-6 14z" fill="#ffd23f"/></svg>',
+ body:'<svg viewBox="0 0 64 64"><path d="M32 56S6 40 6 22c0-9 7-15 14-15 6 0 10 3 12 8 2-5 6-8 12-8 7 0 14 6 14 15 0 18-26 34-26 34z" fill="#fff" style="transform-origin:center;animation:beat 1.2s infinite"/><path d="M12 30h12l4-8 6 16 4-8h14" stroke="#ff4fa3" stroke-width="4" fill="none" stroke-linejoin="round"/></svg>',
+ food:'<svg viewBox="0 0 64 64"><path d="M32 18c-6-6-24-4-22 18 2 18 14 24 22 20 8 4 20-2 22-20 2-22-16-24-22-18z" fill="#fff"/><path d="M32 18c0-6 2-10 6-12" stroke="#5a3a00" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M34 12c6-6 14-4 16 0-6 4-12 4-16 0z" fill="#2ed47a"/></svg>'
+};
+
+/* ===================== ART ===================== */
+const moon=(p,s=60)=>{const r=s/2-3,c=s/2,k=Math.cos(2*Math.PI*p),rx=Math.abs(k)*r,wax=p<=.5;
+ const d=wax?`M${c},${c-r} A${r},${r} 0 0 1 ${c},${c+r} A${rx},${r} 0 0 ${k>0?0:1} ${c},${c-r}Z`:`M${c},${c-r} A${r},${r} 0 0 0 ${c},${c+r} A${rx},${r} 0 0 ${k>0?1:0} ${c},${c-r}Z`;
+ return `<svg viewBox="0 0 ${s} ${s}" width="${s}" height="${s}"><circle cx="${c}" cy="${c}" r="${r}" fill="#2b2f55" stroke="#8a90c0" stroke-width="1.5"/>${p>.01?`<path d="${d}" fill="#fff6c8"/>`:''}</svg>`};
+const T=(x,y,t,s=16,c="#fff")=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" text-anchor="middle" font-weight="800" font-family="Baloo Bhaijaan 2">${t}</text>`;
+const SUN=(x,y,r)=>`<g><circle cx="${x}" cy="${y}" r="${r*1.35}" fill="#ffd23f" opacity=".25"/><circle cx="${x}" cy="${y}" r="${r}" fill="#ffc21f"/></g>`;
+const EARTH=(x,y,r)=>`<g><circle cx="${x}" cy="${y}" r="${r}" fill="#3d8bff"/><path d="M${x-r*.6},${y-r*.3}q${r*.3},-${r*.4} ${r*.6},-${r*.1}t${r*.3},${r*.5}q-${r*.4},${r*.3} -${r*.7},${r*.1}z" fill="#2ed47a"/><path d="M${x+r*.1},${y+r*.3}q${r*.3},-${r*.2} ${r*.5},${r*.1}q-${r*.1},${r*.4} -${r*.4},${r*.3}z" fill="#2ed47a"/></g>`;
+const ART={
+rot:()=>`<svg viewBox="0 0 400 300">${SUN(62,150,42)}${T(62,226,"الشمس",20)}
+ <g transform="rotate(23 250 150)"><line x1="250" y1="40" x2="250" y2="260" stroke="#ffd23f" stroke-width="3" stroke-dasharray="8 6"/>${T(250,32,"القطب الشمالي",15,"#ffd23f")}</g>
+ ${EARTH(250,150,80)}<path d="M250 70a80 80 0 0 1 0 160z" fill="#0b1446" opacity=".6"/>
+ ${T(195,155,"نهار",24)}${T(305,155,"ليل",24)}
+ <path d="M175 262q75 26 150 0" stroke="#ff4fa3" stroke-width="5" fill="none"/><path d="M325 262l-14-10 2 16z" fill="#ff4fa3"/>${T(250,295,"دورة كل 24 ساعة",17,"#ff9ed0")}</svg>`,
+shadow:()=>`<svg viewBox="0 0 400 300"><rect y="230" width="400" height="70" fill="#1f8a4c"/>
+ ${SUN(50,190,22)}${SUN(200,40,22)}${SUN(350,190,22)}${T(50,232,"صباحًا",16)}${T(200,85,"ظهرًا",16)}${T(350,232,"مساءً",16)}
+ <path d="M200 230v-70" stroke="#fff" stroke-width="10" stroke-linecap="round"/><circle cx="200" cy="148" r="14" fill="#fff"/>
+ <path d="M200 232h150" stroke="#000" stroke-width="10" opacity=".35"/><path d="M200 236h-150" stroke="#000" stroke-width="10" opacity=".2"/><path d="M190 240h20" stroke="#000" stroke-width="12" opacity=".6"/>
+ ${T(270,268,"ظل الصباح طويل",15)}${T(110,268,"ظل المساء طويل",15)}${T(200,292,"الظهيرة: أقصر ظل",16,"#ffd23f")}</svg>`,
+orbit:()=>`<svg viewBox="0 0 400 300"><ellipse id="eo" cx="200" cy="150" rx="165" ry="95" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-dasharray="6 6"/>${SUN(200,150,40)}${T(200,157,"الشمس",17,"#5a3a00")}
+ <g><g transform="rotate(23)"><line x1="0" y1="-30" x2="0" y2="30" stroke="#ffd23f" stroke-width="2"/></g>${EARTH(0,0,18)}<animateMotion dur="12s" repeatCount="indefinite" path="M365,150 A165,95 0 1,1 35,150 A165,95 0 1,1 365,150"/></g>
+ ${T(200,40,"مدار إهليلجي (بيضاوي)",17,"#ffd23f")}${T(200,282,"365.25 يومًا · ميل المحور 23.5°",17)}</svg>`,
+moon:()=>`<svg viewBox="0 0 400 300">${EARTH(70,150,52)}${T(70,228,"الأرض",18)}<circle cx="320" cy="150" r="40" fill="#c9cbd8"/><g fill="#9a9db0"><circle cx="305" cy="135" r="9"/><circle cx="332" cy="165" r="12"/><circle cx="335" cy="130" r="5"/><circle cx="300" cy="170" r="5"/></g>${T(320,222,"القمر · فوهات",18)}
+ <path d="M130 150h140" stroke="#ffd23f" stroke-width="3" stroke-dasharray="6 6"/><path d="M270 150l-12-7v14z" fill="#ffd23f"/>${T(200,138,"384000 كم",20,"#ffd23f")}
+ <path d="M240 50l40 40" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round"/><circle cx="283" cy="93" r="7" fill="#ff8a3d"/>${T(220,46,"نيزك",15,"#ff8a3d")}</svg>`,
+phases:()=>{const ps=[[0,"محاق"],[.13,"هلال"],[.25,"تربيع أول"],[.38,"أحدب"],[.5,"بدر"],[.62,"أحدب"],[.75,"تربيع أخير"],[.87,"هلال"]];
+ return `<svg viewBox="0 0 400 300">${ps.map((p,i)=>{const x=360-(i%4)*107,y=i<4?40:170;return `<g transform="translate(${x-30},${y})">${moon(p[0],60).replace('<svg ','<svg x="0" y="0" ')}</g>${T(x,y+88,p[1],17)}`}).join('')}${T(200,292,"دورة كاملة ≈ 29.5 يومًا",17,"#ffd23f")}</svg>`},
+eclipse:()=>`<svg viewBox="0 0 400 300">${T(200,24,"خسوف القمر",20,"#ffd23f")}${SUN(40,80,30)}${EARTH(220,80,26)}<path d="M246 62l90 10v16l-90 10z" fill="#000" opacity=".5"/><circle cx="330" cy="80" r="14" fill="#8a3a2a"/>${T(40,130,"الشمس",14)}${T(220,130,"الأرض",14)}${T(330,130,"القمر",14)}
+ ${T(200,170,"كسوف الشمس",20,"#ffd23f")}${SUN(40,230,30)}<circle cx="170" cy="230" r="14" fill="#c9cbd8"/><path d="M184 222l120 -8v32l-120 -8z" fill="#000" opacity=".5"/>${EARTH(320,230,26)}${T(40,280,"الشمس",14)}${T(170,280,"القمر",14)}${T(320,280,"الأرض",14)}</svg>`,
+solar:()=>{const pl=[[38,5,"#b5a99a",3],[52,7,"#e8c27a",5],[68,7,"#3d8bff",7],[82,6,"#e0603a",9],[104,15,"#d9a066",14],[126,12,"#e8d08a",18],[142,9,"#8fe0e8",24],[158,9,"#3f5fe0",30]];
+ return `<svg viewBox="0 0 400 300"><g transform="translate(200 150)">${pl.map(p=>`<circle r="${p[0]}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1.5" transform="scale(1.2 .82)"/>`).join('')}${SUN(0,0,24)}
+ ${pl.map(p=>`<g transform="scale(1.2 .82)"><g><circle cx="${p[0]}" cy="0" r="${p[1]/1.1}" fill="${p[2]}"/><animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="${p[3]}s" repeatCount="indefinite"/></g></g>`).join('')}</g>${T(200,292,"الشمس في المركز وحولها 8 كواكب",17,"#ffd23f")}</svg>`},
+planets:()=>`<svg viewBox="0 0 400 300">${T(100,30,"صخرية",22,"#ff8a3d")}${T(300,30,"غازية عملاقة",22,"#7fb2ff")}<line x1="200" y1="20" x2="200" y2="280" stroke="rgba(255,255,255,.3)" stroke-width="2" stroke-dasharray="6 6"/>
+ ${[["عطارد","#b5a99a",12,55,90],["الزهرة","#e8c27a",18,145,90],["الأرض","#3d8bff",19,55,190],["المريخ","#e0603a",14,145,190]].map(p=>`<circle cx="${p[3]}" cy="${p[4]}" r="${p[2]}" fill="${p[1]}"/>${T(p[3],p[4]+p[2]+22,p[0],16)}`).join('')}
+ <circle cx="255" cy="105" r="44" fill="#d9a066"/><path d="M215 95q40 10 80 0M213 115q42 10 84 0" stroke="#a8673a" stroke-width="5" fill="none"/>${T(255,172,"المشتري الأكبر",15)}
+ <ellipse cx="350" cy="95" rx="40" ry="9" fill="none" stroke="#f2e3b0" stroke-width="4"/><circle cx="350" cy="95" r="24" fill="#e8d08a"/>${T(350,140,"زحل",15)}
+ <circle cx="270" cy="230" r="22" fill="#8fe0e8"/>${T(270,272,"أورانوس",15)}<circle cx="345" cy="230" r="21" fill="#3f5fe0"/>${T(345,272,"نبتون",15)}</svg>`,
+comet:()=>`<svg viewBox="0 0 400 300"><defs><linearGradient id="tail" x1="1" x2="0"><stop offset="0" stop-color="#9fe8ff"/><stop offset="1" stop-color="#9fe8ff" stop-opacity="0"/></linearGradient></defs>
+ <path d="M300 70L70 20L60 50z" fill="url(#tail)"/><circle cx="305" cy="72" r="16" fill="#e8fbff"/>${SUN(370,60,20)}${T(250,110,"مذنب وذيله",17)}
+ <path d="M40 170l60 30" stroke="#ff8a3d" stroke-width="4" stroke-linecap="round" opacity=".9"/>${T(70,225,"شهاب",16,"#ff8a3d")}
+ <g fill="#a39a8e">${[[230,190,14],[262,206,9],[290,184,12],[318,212,8],[200,214,7],[345,190,10]].map(a=>`<path d="M${a[0]-a[2]},${a[1]}q${a[2]*.3},-${a[2]} ${a[2]},-${a[2]*.9}q${a[2]},${a[2]*.2} ${a[2]*.8},${a[2]}q-${a[2]*.2},${a[2]} -${a[2]},${a[2]*.8}z"/>`).join('')}</g>
+ ${T(275,255,"حزام الكويكبات",17)}${T(275,280,"بين المريخ والمشتري",15,"#ffd23f")}</svg>`,
+stars:()=>{const d=[[60,80],[120,70],[170,95],[220,110],[240,170],[310,175],[300,115]];
+ return `<svg viewBox="0 0 400 300"><polyline points="${d.map(p=>p.join(',')).join(' ')} 220,110" fill="none" stroke="#7fb2ff" stroke-width="2"/>${d.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#fff"><animate attributeName="opacity" values="1;.4;1" dur="${2+i*.3}s" repeatCount="indefinite"/></circle>`).join('')}${T(190,215,"برج الدب الأكبر",19,"#ffd23f")}
+ <g transform="translate(320 255)"><ellipse rx="60" ry="18" fill="#c9b6ff" opacity=".35"/><ellipse rx="30" ry="9" fill="#fff" opacity=".6"/></g>${T(150,268,"مجرة درب التبانة",17)}</svg>`},
+gut:()=>`<svg viewBox="0 0 400 300"><circle cx="200" cy="40" r="30" fill="#ffd9b8"/><path d="M188 52q12 8 24 0" stroke="#c0392b" stroke-width="4" fill="none"/>${T(140,46,"الفم",16)}
+ <path id="tract" d="M200 70V120Q200 140 215 145Q250 160 235 185Q170 190 175 205Q250 210 235 225Q165 230 180 245Q215 250 210 262" fill="none" stroke="#ff9ed0" stroke-width="10" stroke-linecap="round"/>
+ <path d="M190 128q50-10 60 25q-10 25-50 15q-20-15-10-40z" fill="#ff6fa8" opacity=".9"/>${T(300,150,"المعدة",16)}
+ <path d="M120 180h160v70H120z" fill="none" stroke="#ff8a3d" stroke-width="10" stroke-linejoin="round" opacity=".85"/>${T(330,222,"الأمعاء الغليظة",15)}${T(70,215,"الأمعاء الدقيقة",15)}
+ <path d="M140 125q30-20 50 0q-20 20-50 10z" fill="#8a3a2a"/>${T(105,125,"الكبد",15)}${T(150,95,"المريء",15)}
+ <circle r="9" fill="#ffd23f"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#tract"/></animateMotion></circle></svg>`,
+excrete:()=>`<svg viewBox="0 0 400 300">
+ <g transform="translate(70 120)"><path d="M0-50v30" stroke="#fff" stroke-width="8"/><path d="M-5-20q-40 0-40 50q0 30 30 20q10-20 15-70z" fill="#ff7fb0"/><path d="M5-20q40 0 40 50q0 30-30 20q-10-20-15-70z" fill="#ff7fb0"/></g>${T(70,200,"الرئتان",20)}${T(70,228,"ثاني أكسيد الكربون",14,"#ffd23f")}
+ <g transform="translate(200 120)"><path d="M0-50q35 45 0 80q-35-35 0-80z" fill="#7fd8ff"/></g>${T(200,200,"الجلد",20)}${T(200,228,"العرق",15,"#ffd23f")}
+ <g transform="translate(330 120)"><path d="M-10-40q-35 5-30 45q5 35 30 25q-15-35 0-70z" fill="#b54a5a" transform="translate(-6 0)"/><path d="M10-40q35 5 30 45q-5 35-30 25q15-35 0-70z" fill="#b54a5a" transform="translate(6 0)"/></g>${T(330,200,"الكليتان",20)}${T(330,228,"البول",15,"#ffd23f")}
+ ${T(200,280,"الإخراج: التخلص من الفضلات",19,"#ff9ed0")}</svg>`,
+kidney:()=>`<svg viewBox="0 0 400 300"><path d="M130 60q-45 5-40 55q5 45 40 35q-20-45 0-90z" fill="#b54a5a"/><path d="M270 60q45 5 40 55q-5 45-40 35q20-45 0-90z" fill="#b54a5a"/>
+ <path d="M135 110Q180 150 185 210M265 110Q220 150 215 210" stroke="#ffd23f" stroke-width="6" fill="none"/><path d="M165 205q35-20 70 0q10 40-35 45q-45-5-35-45z" fill="#ffd23f" opacity=".9"/><path d="M200 250v30" stroke="#ffd23f" stroke-width="6"/>
+ ${T(70,50,"الكلية",17)}${T(330,50,"الكلية",17)}${T(120,170,"الحالب",16)}${T(290,235,"المثانة",17)}${T(275,285,"مجرى البول",15)}
+ <circle r="6" fill="#fff"><animateMotion dur="3s" repeatCount="indefinite" path="M135 110Q180 150 185 210L200 280"/></circle></svg>`,
+lungs:()=>`<svg viewBox="0 0 400 300"><path d="M200 30v80M200 110l-40 30M200 110l40 30" stroke="#dfe6ff" stroke-width="12" stroke-linecap="round" fill="none"/>
+ <g style="transform-origin:200px 170px;animation:breathe 3s ease-in-out infinite"><path d="M185 125q-90-10-95 95q0 45 55 30q30-15 40-125z" fill="#ff7fb0"/><path d="M215 125q90-10 95 95q0 45-55 30q-30-15-40-125z" fill="#ff7fb0"/>
+ <g fill="#ffc2df">${[[130,190],[150,215],[120,225],[270,190],[250,215],[280,225]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="9"/>`).join('')}</g></g>
+ ${T(270,60,"القصبة الهوائية",17)}${T(330,130,"الشعبتان",16)}${T(200,290,"الرئتان والحويصلات الهوائية",17,"#ffd23f")}
+ <circle r="6" fill="#7ff7ec"><animateMotion dur="2.5s" repeatCount="indefinite" path="M200 30v80l-50 50"/></circle></svg>`,
+heart:()=>`<svg viewBox="0 0 400 300"><g style="transform-origin:200px 150px;animation:beat 1.1s infinite"><path d="M200 265S80 190 80 110c0-40 30-65 62-65 28 0 46 15 58 38 12-23 30-38 58-38 32 0 62 25 62 65 0 80-120 155-120 155z" fill="#e8344e"/>
+ <path d="M200 85v170M90 150h220" stroke="#fff" stroke-width="5" opacity=".9"/></g>
+ ${T(140,125,"الأذين الأيمن",15)}${T(262,125,"الأذين الأيسر",15)}${T(150,195,"البطين الأيمن",15)}${T(255,195,"البطين الأيسر",15)}${T(200,30,"~70 نبضة في الدقيقة",19,"#ffd23f")}</svg>`,
+vessels:()=>`<svg viewBox="0 0 400 300"><path d="M20 80h120" stroke="#e8344e" stroke-width="26" stroke-linecap="round"/><path d="M260 80h120" stroke="#3d7bff" stroke-width="26" stroke-linecap="round"/>
+ <g stroke="#c84cd0" stroke-width="5" fill="none">${[0,1,2,3,4].map(i=>`<path d="M140 80Q170 ${40+i*20} 200 ${60+i*10}T260 80"/>`).join('')}</g>
+ ${T(80,135,"شريان",22)}${T(80,160,"من القلب",15,"#ffd23f")}${T(320,135,"وريد",22)}${T(320,160,"إلى القلب",15,"#ffd23f")}${T(200,175,"شعيرات دموية",20)}${T(200,200,"جدران رقيقة",15,"#ffd23f")}
+ <circle r="7" fill="#fff"><animateMotion dur="3s" repeatCount="indefinite" path="M20 80H140Q170 60 200 70T260 80H380"/></circle>
+ ${T(200,270,"الدم ينقل الأكسجين والغذاء والفضلات",17,"#ff9ed0")}</svg>`,
+cycle:()=>`<svg viewBox="0 0 400 300"><path d="M200 175S130 135 130 100c0-18 13-28 27-28 13 0 21 7 25 16 4-9 12-16 25-16 14 0 27 10 27 28 0 35-34 75-34 75z" fill="#e8344e" transform="translate(-6 10)"/>
+ <ellipse cx="200" cy="40" rx="80" ry="24" fill="#ff7fb0"/>${T(200,47,"الرئتان",17)}<rect x="110" y="235" width="180" height="46" rx="20" fill="#2a3a9a"/>${T(200,265,"خلايا الجسم",17)}
+ <path d="M150 140Q80 100 140 55" stroke="#3d7bff" stroke-width="7" fill="none"/><path d="M250 55Q320 100 250 140" stroke="#e8344e" stroke-width="7" fill="none"/>
+ <path d="M240 180Q330 210 270 240" stroke="#e8344e" stroke-width="7" fill="none"/><path d="M130 240Q70 210 160 180" stroke="#3d7bff" stroke-width="7" fill="none"/>
+ ${T(60,105,"غير مؤكسج",14,"#9fc0ff")}${T(345,105,"مؤكسج",14,"#ff9ea8")}
+ <circle r="7" fill="#fff"><animateMotion dur="5s" repeatCount="indefinite" path="M250 55Q320 100 250 140L240 180Q330 210 270 240L130 240Q70 210 160 180L150 140Q80 100 140 55Z"/></circle></svg>`,
+germs:()=>`<svg viewBox="0 0 400 300"><g transform="translate(100 120)" style="animation:spin 14s linear infinite"><circle r="45" fill="#b56cff"/>${Array.from({length:12},(_,i)=>`<g transform="rotate(${i*30})"><line y1="-45" y2="-66" stroke="#b56cff" stroke-width="5"/><circle cy="-68" r="7" fill="#ff4fa3"/></g>`).join('')}</g>${T(100,225,"فيروس",22)}${T(100,252,"مجهر إلكتروني",15,"#ffd23f")}
+ <g transform="translate(300 120) rotate(-20)"><rect x="-60" y="-26" width="120" height="52" rx="26" fill="#2ed47a"/><path d="M60 0q20 -15 40 0t40 0" stroke="#2ed47a" stroke-width="4" fill="none"/><circle cx="-20" cy="0" r="8" fill="#0a7a3c"/></g>${T(300,225,"بكتيريا",22)}${T(300,252,"خلية واحدة",15,"#ffd23f")}</svg>`
+};
+const artHTML=k=>{if(k.startsWith('f:')){return `<div class="art food">${k.slice(2).split('|').map(s=>{const em=[...s][0];const rest=s.slice(em.length);return `<div>${em}${rest?`<small>${rest}</small>`:''}</div>`}).join('')}</div>`}return `<div class="art">${ART[k]()}</div>`};
+
+/* ===================== STATE ===================== */
+const $=id=>document.getElementById(id);
+const TC=["#ff4fa3","#3d7bff","#ffb21f","#19c9a0","#a77bff"];
+const S={mode:"solo",teams:["النجمات","الكواكب","الأقمار","الشهب","المجرات"].map((n,i)=>({n:"فريق "+n,c:TC[i],s:0})),turn:0,timer:true,sound:true,coins:0,stars:{},world:null};
+try{const sv=JSON.parse(localStorage.getItem("g4r3")||"{}");if(sv.stars)S.stars=sv.stars;if(sv.coins)S.coins=sv.coins}catch(e){}
+const save=()=>{try{localStorage.setItem("g4r3",JSON.stringify({stars:S.stars,coins:S.coins}))}catch(e){}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const STAR=(on)=>`<svg viewBox="0 0 64 64" class="${on?'on':''}"><path d="M32 4l8 18 20 2-15 13 4 20-17-10-17 10 4-20L4 24l20-2z" fill="${on?'#ffd23f':'#d9dcf2'}" stroke="${on?'#c99a00':'#b9bde6'}" stroke-width="3" stroke-linejoin="round"/></svg>`;
+const starTxt=n=>"★".repeat(n)+"☆".repeat(3-n);
+
+/* sound */
+let AC=null;
+const tone=(f,d=.12,type="sine",dl=0,v=.18)=>{if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+dl;o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}};
+const SFX={ok:()=>{tone(660,.12,"triangle");tone(990,.2,"triangle",.1)},bad:()=>{tone(180,.25,"sawtooth",0,.12);tone(140,.3,"sawtooth",.12,.1)},tap:()=>tone(520,.06,"square",0,.06),win:()=>[523,659,784,1046].forEach((f,i)=>tone(f,.25,"triangle",i*.13)),tick:()=>tone(880,.04,"square",0,.04)};
+
+/* screens */
+const show=id=>{document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));window.scrollTo(0,0);if(id==="map")renderMap();if(id==="world")renderWorld()};
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{SFX.tap();show(b.dataset.go)});
+
+/* starfield */
+(()=>{const sk=$("sky");let h="";for(let i=0;i<90;i++){const s=Math.random()*2.5+1;h+=`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;width:${s}px;height:${s}px;animation-delay:${Math.random()*3}s;opacity:${.4+Math.random()*.6}"></i>`}sk.insertAdjacentHTML("beforeend",h)})();
+
+/* ===================== HOME ===================== */
+const renderNames=()=>{$("tnames").innerHTML=S.teams.map((t,i)=>`<input aria-label="اسم المجموعة ${i+1}" data-i="${i}" style="background:${t.c};color:#fff" value="">`).join('');$("tnames").querySelectorAll("input").forEach(inp=>{inp.value=S.teams[inp.dataset.i].n;inp.oninput=()=>S.teams[inp.dataset.i].n=inp.value||("فريق "+(+inp.dataset.i+1))})};
+renderNames();
+$("mSolo").onclick=()=>{S.mode="solo";$("mSolo").classList.add("on");$("mTeam").classList.remove("on");$("tnames").classList.remove("on");SFX.tap()};
+$("mTeam").onclick=()=>{S.mode="team";$("mTeam").classList.add("on");$("mSolo").classList.remove("on");$("tnames").classList.add("on");SFX.tap()};
+$("optTimer").onchange=e=>S.timer=e.target.checked;
+$("optSound").onchange=e=>{S.sound=e.target.checked;sndIcon()};
+const sndIcon=()=>{$("sndBtn").innerHTML=`<svg viewBox="0 0 24 24" fill="#fff"><path d="M4 9h4l5-4v14l-5-4H4z"/>${S.sound?'<path d="M16 8q3 4 0 8M18.5 5.5q5 6.5 0 13" stroke="#fff" stroke-width="2" fill="none"/>':'<path d="M16 9l6 6M22 9l-6 6" stroke="#fff" stroke-width="2"/>'}</svg>`};
+sndIcon();$("sndBtn").onclick=()=>{S.sound=!S.sound;$("optSound").checked=S.sound;sndIcon();SFX.tap()};
+$("goStart").onclick=()=>{S.teams.forEach(t=>t.s=0);S.turn=0;SFX.win();show("map")};
+
+const teamBar=()=>S.mode!=="team"?"":`<div id="teams">${S.teams.map((t,i)=>`<div class="tm ${i===S.turn?'cur':''}" style="background:${t.c}33;border-color:${i===S.turn?'#ffd23f':t.c}"><span>${esc(t.n)}</span><b>${t.s}</b></div>`).join('')}</div>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const coinsTxt=()=>`<svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd23f" stroke="#c99a00" stroke-width="2"/><path d="M12 6l2 4 4 .5-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.5z" fill="#fff"/></svg> ${S.coins}`;
+
+/* ===================== MAP ===================== */
+const wStars=k=>Object.keys(STG).filter(s=>s!=="learn"&&(k!=="food"||s!=="order")).reduce((a,s)=>a+(S.stars[k+"."+s]||0),0);
+const wMax=k=>(k==="food"?5:6)*3;
+const TIPS=["تذكّري: الأرض تدور حول محورها كل 24 ساعة!","القلب ينبض نحو 70 مرة في الدقيقة","الغذاء المتوازن = كل الأنواع بكميات مناسبة","المشتري أكبر الكواكب","كل كوكب فيه بطاقات تعلّم قبل التحديات"];
+function renderMap(){$("coinChip").innerHTML=coinsTxt();$("teamsMap").innerHTML=teamBar();$("mapTip").textContent=TIPS[Math.floor(Math.random()*TIPS.length)];
+ $("planets").innerHTML=Object.entries(W).map(([k,w])=>`<button class="planet" data-w="${k}"><div class="orb ${w.cls}">${WICON[k]}</div><div><h3>${w.name.replace("كوكب ","")}</h3><div class="st">★ ${wStars(k)} / ${wMax(k)}</div></div></button>`).join('');
+ $("planets").querySelectorAll(".planet").forEach(b=>b.onclick=()=>{SFX.tap();S.world=b.dataset.w;show("world")})}
+$("grandBtn").onclick=()=>{SFX.tap();S.world="all";startStage("boss")};
+
+/* ===================== WORLD ===================== */
+function renderWorld(){const w=W[S.world];$("coinChip2").innerHTML=coinsTxt();$("wOrb").className="orb "+w.cls;$("wOrb").innerHTML=WICON[S.world];$("wName").textContent=w.name;$("wDesc").textContent=w.desc;
+ const list=["learn","jump","race","order","sort","match","boss"].filter(s=>s==="learn"||w[s==="race"||s==="boss"||s==="jump"?"qs":s]);
+ $("stages").innerHTML=list.map(s=>{const st=STG[s],n=S.stars[S.world+"."+s]||0;return `<button class="stage ${s==="learn"?"first":s==="jump"?"feat":""}" data-s="${s}"><div class="ic" style="background:${st.c}"><svg viewBox="0 0 56 56">${st.i}</svg></div><div><h3>${st.n}</h3><p>${st.d}${s==="learn"?" · "+w.learn.length+" بطاقات":""}</p>${s==="learn"?"":`<div class="s">${starTxt(n)}</div>`}</div></button>`}).join('');
+ $("stages").querySelectorAll(".stage").forEach(b=>b.onclick=()=>{SFX.tap();b.dataset.s==="learn"?openLearn():startStage(b.dataset.s)})}
+
+/* ===================== LEARN ===================== */
+let li=0;
+function openLearn(){const w=W[S.world];$("learnTitle").textContent="تعلّمي أولًا · "+w.name;
+ $("track").innerHTML=w.learn.map((c,i)=>`<article class="lcard">${artHTML(c.art)}<div><span class="n">${i+1} / ${w.learn.length}</span><h3>${c.t}</h3><ul>${c.l.map(x=>`<li>${x}</li>`).join('')}</ul></div></article>`).join('');
+ $("dots").innerHTML=w.learn.map(()=>"<i></i>").join('');li=0;show("learn");goCard(0,true)}
+function goCard(i,inst){const n=W[S.world].learn.length;li=Math.max(0,Math.min(n-1,i));const c=$("track").children[li];c.scrollIntoView({inline:"center",block:"nearest",behavior:inst?"auto":"smooth"});upDots()}
+function upDots(){const n=W[S.world].learn.length;[...$("dots").children].forEach((d,j)=>d.classList.toggle("on",j===li));$("lNext").textContent=li===n-1?"ابدئي مغامرة القفز":"التالي";$("lPrev").style.visibility=li?"visible":"hidden"}
+$("track").addEventListener("scroll",()=>{const t=$("track"),w=t.clientWidth+20;const i=Math.round(Math.abs(t.scrollLeft)/w);if(i!==li&&i<W[S.world].learn.length){li=i;upDots()}},{passive:true});
+$("lPrev").onclick=()=>{SFX.tap();goCard(li-1)};
+$("lNext").onclick=()=>{SFX.tap();if(li===W[S.world].learn.length-1)startStage("jump");else goCard(li+1)};
+$("learnBack").onclick=()=>show("world");
+document.addEventListener("keydown",e=>{if(!$("learn").classList.contains("on"))return;if(e.key==="ArrowLeft")goCard(li+1);if(e.key==="ArrowRight")goCard(li-1)});
+
+/* ===================== PLAY ENGINE ===================== */
+let G=null,timerId=null;
+function startStage(stage){
+ if(stage==="jump")return startJump();
+ const pool=S.world==="all"?Object.values(W).flatMap(w=>w.qs):W[S.world].qs;
+ let tasks=[];
+ if(stage==="race")tasks=shuf(pool).slice(0,8).map(q=>({t:"q",q}));
+ else if(stage==="boss")tasks=shuf(pool).slice(0,S.world==="all"?12:10).map(q=>({t:"q",q}));
+ else tasks=W[S.world][stage].map(x=>({t:stage,x}));
+ G={stage,tasks,i:0,score:0,got:0,max:0,hearts:stage==="boss"?3:0,streak:0,lock:false};
+ $("ring").hidden=!(S.timer&&(stage==="race"||stage==="boss"));
+ show("play");nextTask()}
+function hud(){$("pScore").innerHTML=coinsTxt().replace(/ \d+$/," "+G.score);$("prog").style.width=(G.i/G.tasks.length*100)+"%";
+ $("hearts").textContent=G.stage==="boss"?"♥".repeat(G.hearts)+"♡".repeat(3-G.hearts):"";
+ $("streak").hidden=G.streak<2;$("streak").textContent="سلسلة ×"+G.streak;
+ $("teamsPlay").innerHTML=teamBar();
+ const tn=$("turn");if(S.mode==="team"){const t=S.teams[S.turn];tn.hidden=false;tn.style.background=t.c;tn.textContent="الدور الآن: "+t.n}else tn.hidden=true}
+function nextTask(){clearInterval(timerId);$("fb").className="fb";G.lock=false;G.bonus=0;
+ if(G.i>=G.tasks.length||(G.stage==="boss"&&G.hearts<=0))return endStage();
+ hud();const k=G.tasks[G.i];({q:renderQ,order:renderOrder,sort:renderSort,match:renderMatch})[k.t](k)}
+function award(frac,why,head){
+ const pts=Math.round(frac*100*(G.stage==="boss"?2:1))+(frac===1&&G.streak>0?G.streak*20:0)+(G.bonus||0);
+ G.max+=1;G.got+=frac;
+ if(frac>=.99){G.streak++;SFX.ok()}else{G.streak=0;SFX.bad();if(G.stage==="boss")G.hearts--}
+ G.score+=frac>0?pts:0;S.coins+=frac>0?Math.round(pts/10):0;
+ if(S.mode==="team"&&frac>0)S.teams[S.turn].s+=pts;
+ const good=frac>=.99;$("fb").className="fb on "+(good?"good":"bad");
+ $("fbH").textContent=head||(good?["رائع! إجابة صحيحة","ممتاز يا بطلة!","أحسنتِ! استمري","عبقرية علمية!"][Math.floor(Math.random()*4)]+(pts&&good?"  +"+pts:""):"لا بأس، نتعلم من الخطأ");
+ $("fbT").innerHTML=why||"";G.i++;hud();
+ $("prog").style.width=(G.i/G.tasks.length*100)+"%";
+ if(S.mode==="team")S.turn=(S.turn+1)%S.teams.length;
+ $("nextBtn").textContent=G.i>=G.tasks.length||(G.stage==="boss"&&G.hearts<=0)?"النتيجة":"التالي";
+ setTimeout(()=>$("fb").scrollIntoView({behavior:"smooth",block:"nearest"}),60)}
+$("nextBtn").onclick=()=>{SFX.tap();if(S.mode==="team"){hud()}nextTask()};
+$("quit").onclick=()=>{clearInterval(timerId);show(S.world==="all"?"map":"world")};
+
+const SH=['<svg class="sh" viewBox="0 0 40 40"><path d="M20 4l16 30H4z" fill="#fff"/></svg>','<svg class="sh" viewBox="0 0 40 40"><path d="M20 3l17 17-17 17L3 20z" fill="#fff"/></svg>','<svg class="sh" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#fff"/></svg>','<svg class="sh" viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="4" fill="#fff"/></svg>'];
+function renderQ(k){const [q,a,why]=k.q,tf=typeof a==="boolean";
+ const opts=tf?[["صح",a===true],["خطأ",a===false]]:shuf(a.map((o,i)=>[o,i===0]));
+ $("stageArea").innerHTML=`<div class="qbox"><span class="kind" style="background:${tf?'#ff8a3d':'#3d7bff'}">${tf?"صح أم خطأ؟":"اختاري الإجابة الصحيحة"}${G.stage==="boss"?" · نقاط ×2":""}</span><div class="q">${q}</div></div>
+ <div class="answers ${tf?'tf':''}">${opts.map((o,i)=>`<button class="ans" data-c="${o[1]?1:0}">${tf?(i?'<svg class="sh" viewBox="0 0 40 40"><path d="M8 8l24 24M32 8L8 32" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>':'<svg class="sh" viewBox="0 0 40 40"><path d="M6 21l10 10L34 9" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></svg>'):SH[i]}<span>${o[0]}</span></button>`).join('')}</div>`;
+ const right=tf?(a?"صح":"خطأ"):a[0];
+ const btns=[...$("stageArea").querySelectorAll(".ans")];
+ const finish=(b)=>{if(G.lock)return;G.lock=true;clearInterval(timerId);btns.forEach(x=>{x.classList.add(x.dataset.c==="1"?"ok":"dim")});if(b&&b.dataset.c!=="1"){b.classList.remove("dim");b.classList.add("bad","shake")}
+  const ok=b&&b.dataset.c==="1";award(ok?1:0,`${ok?"":"الإجابة الصحيحة: <b>"+right+"</b><br>"}${why}`,b?null:"انتهى الوقت!")};
+ btns.forEach(b=>b.onclick=()=>finish(b));
+ G.bonus=0;if(!$("ring").hidden){const tot=G.stage==="boss"?15:20;let t=tot;const C=$("ringC");$("ringT").textContent=t;C.style.strokeDashoffset=0;
+  timerId=setInterval(()=>{t--;$("ringT").textContent=t;C.style.strokeDashoffset=169.6*(1-t/tot);G.bonus=t*3;if(t<=5&&t>0)SFX.tick();if(t<=0){G.bonus=0;finish(null)}},1000);G.bonus=tot*3}}
+
+function renderOrder(k){const x=k.x,n=x.items.length;
+ const lab=(it)=>x.moon?`${moon(it[1],56)}<span>${it[0]}</span>`:x.planet?`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="${it[1]}"/></svg><span>${it[0]}</span>`:`<span>${it[0]}</span>`;
+ const items=x.items.map((it,i)=>({it,i}));let order=shuf(items);if(order.every((o,j)=>o.i===j))order=order.reverse();
+ const placed=[];
+ $("stageArea").innerHTML=`<div class="qbox"><span class="kind" style="background:#19a99c">تحدي الترتيب</span><div class="q">${x.p}</div><div class="inst">اضغطي البطاقات بالترتيب الصحيح</div>
+ <div class="slots">${items.map((_,j)=>`<div class="slot" data-j="${j}"><span class="num">${j+1}</span></div>`).join('')}</div>
+ <div class="pool">${order.map(o=>`<button class="tile" data-i="${o.i}">${lab(o.it)}</button>`).join('')}</div>
+ <div class="ctrl"><button class="btn gh" style="background:#e9ebff;color:#1a1840;box-shadow:0 6px 0 #b9bde6" id="undo">تراجع</button><button class="btn tl" id="check">تحقّقي</button></div></div>`;
+ const slots=[...$("stageArea").querySelectorAll(".slot")];
+ const paint=()=>slots.forEach((s,j)=>{const p=placed[j];s.classList.toggle("fill",p!==undefined);s.innerHTML=`<span class="num">${j+1}</span>${p!==undefined?lab(x.items[p]):""}`});
+ $("stageArea").querySelectorAll(".tile").forEach(t=>t.onclick=()=>{if(G.lock||placed.length>=n)return;SFX.tap();placed.push(+t.dataset.i);t.classList.add("gone");paint()});
+ $("undo").onclick=()=>{if(G.lock||!placed.length)return;const v=placed.pop();$("stageArea").querySelector(`.tile[data-i="${v}"]`).classList.remove("gone");paint()};
+ $("check").onclick=()=>{if(G.lock)return;if(placed.length<n){$("check").classList.add("shake");setTimeout(()=>$("check").classList.remove("shake"),400);return}G.lock=true;
+  let c=0;slots.forEach((s,j)=>{const ok=placed[j]===j;if(ok)c++;s.classList.add(ok?"ok":"bad")});
+  award(c/n,`الترتيب الصحيح: <b>${x.items.map(i=>i[0]).join(" ← ")}</b>`,c===n?"ترتيب مثالي!":`${c} من ${n} في مكانها الصحيح`)}}
+
+function renderSort(k){const x=k.x;let sel=null,errs=0,done=0;const items=shuf(x.items.map((it,i)=>({it,i})));
+ const lab=s=>s.includes("|")?`<span class="em">${s.split("|")[0]}</span><span>${s.split("|")[1]}</span>`:`<span>${s}</span>`;
+ $("stageArea").innerHTML=`<div class="qbox"><span class="kind" style="background:#ff8a3d">تحدي التصنيف</span><div class="q">${x.p}</div><div class="inst">اختاري بطاقة ثم اضغطي السلة المناسبة</div>
+ <div class="pool">${items.map(o=>`<button class="tile" data-i="${o.i}">${lab(o.it[0])}</button>`).join('')}</div>
+ <div class="bins">${x.bins.map((b,j)=>`<button class="bin" data-b="${j}" style="background:${b[1]}"><h4>${b[0]}</h4><div class="in"></div></button>`).join('')}</div></div>`;
+ const tiles=[...$("stageArea").querySelectorAll(".tile")],bins=[...$("stageArea").querySelectorAll(".bin")];
+ tiles.forEach(t=>t.onclick=()=>{if(G.lock)return;SFX.tap();tiles.forEach(z=>z.classList.remove("sel"));t.classList.add("sel");sel=+t.dataset.i;bins.forEach(b=>b.classList.add("hint"))});
+ bins.forEach(b=>b.onclick=()=>{if(sel===null||G.lock)return;const it=x.items[sel],t=tiles.find(z=>+z.dataset.i===sel);
+  if(it[1]===+b.dataset.b){SFX.ok();t.classList.add("gone");b.querySelector(".in").insertAdjacentHTML("beforeend",`<span>${it[0].replace("|"," ")}</span>`);done++}
+  else{SFX.bad();errs++;b.classList.add("shake");t.classList.add("shake");setTimeout(()=>{b.classList.remove("shake");t.classList.remove("shake")},400)}
+  t.classList.remove("sel");sel=null;bins.forEach(z=>z.classList.remove("hint"));
+  if(done===x.items.length){G.lock=true;const f=Math.max(0,(x.items.length-errs)/x.items.length);award(errs===0?1:f,errs?`عدد المحاولات الخاطئة: ${errs}`:"صنّفتِ كل البطاقات من أول مرة!",errs===0?"تصنيف مثالي!":"أكملتِ التصنيف!")}})}
+
+function renderMatch(k){const x=k.x;let st=null,errs=0,done=0;const L=shuf(x.pairs.map((p,i)=>({t:p[0],i}))),R=shuf(x.pairs.map((p,i)=>({t:p[1],i})));
+ $("stageArea").innerHTML=`<div class="qbox"><span class="kind" style="background:#ff4fa3">تحدي المطابقة</span><div class="q">${x.p}</div><div class="inst">اضغطي المصطلح ثم معناه</div>
+ <div class="mcols"><div>${L.map(o=>`<button class="mi term" data-i="${o.i}" data-s="L">${o.t}</button>`).join('')}</div><div>${R.map(o=>`<button class="mi" data-i="${o.i}" data-s="R">${o.t}</button>`).join('')}</div></div></div>`;
+ const all=[...$("stageArea").querySelectorAll(".mi")];
+ all.forEach(b=>b.onclick=()=>{if(G.lock)return;
+  if(!st||st.dataset.s===b.dataset.s){all.forEach(z=>z.classList.remove("sel"));b.classList.add("sel");st=b;SFX.tap();return}
+  if(st.dataset.i===b.dataset.i){SFX.ok();st.classList.remove("sel");st.classList.add("done");b.classList.add("done");done++}
+  else{SFX.bad();errs++;[st,b].forEach(z=>{z.classList.add("shake");setTimeout(()=>z.classList.remove("shake"),400)});st.classList.remove("sel")}
+  st=null;if(done===x.pairs.length){G.lock=true;award(errs===0?1:Math.max(0,(x.pairs.length-errs)/x.pairs.length),errs?`عدد المحاولات الخاطئة: ${errs}`:"كل الأزواج صحيحة من أول مرة!",errs===0?"مطابقة مثالية!":"أكملتِ المطابقة!")}})}
+
+/* ===================== END ===================== */
+function endStage(){clearInterval(timerId);const frac=G.max?G.got/G.max:0;const lost=G.stage==="boss"&&G.hearts<=0&&G.i<G.tasks.length;
+ const n=lost?0:frac>=.9?3:frac>=.65?2:frac>=.35?1:0;const key=S.world+"."+G.stage;
+ if(n>(S.stars[key]||0))S.stars[key]=n;save();
+ $("endH").textContent=lost?"نفدت القلوب!":n===3?"أسطورة العلوم!":n===2?"عمل رائع!":n===1?"بداية جيدة!":"حاولي مرة أخرى";
+ $("bigStars").innerHTML=[0,1,2].map(i=>STAR(i<n).replace('class="on"',`class="on" style="animation-delay:${i*.25}s"`)).join('');
+ $("endTxt").innerHTML=`${STG[G.stage].n} · النقاط: <b>${G.score}</b> · الدقة: <b>${Math.round(frac*100)}%</b>`;
+ $("podium").innerHTML=S.mode==="team"?[...S.teams].sort((a,b)=>b.s-a.s).map((t,i)=>`<div style="background:${t.c}"><span>${i+1}. ${esc(t.n)}</span><span>${t.s}</span></div>`).join(''):"";
+ const w=S.world;const order=["jump","race","order","sort","match","boss"].filter(s=>w!=="all"&&W[w][s==="race"||s==="boss"||s==="jump"?"qs":s]);const nx=order[order.indexOf(G.stage)+1];
+ $("toWorld").textContent=w==="all"?"خريطة الكواكب":nx?STG[nx].n:"العودة للكوكب";
+ $("toWorld").onclick=()=>{SFX.tap();if(w==="all")show("map");else if(nx)startStage(nx);else show("world")};
+ $("again").onclick=()=>{SFX.tap();startStage(G.stage)};
+ show("end");if(n>=2){SFX.win();confetti()}else if(n===1)SFX.ok()}
+
+function confetti(){const c=$("confetti"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;
+ const cols=["#ff4fa3","#ffd23f","#19d3c5","#3d7bff","#ff8a3d","#fff"];const P=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.5,v:2+Math.random()*4,s:6+Math.random()*8,r:Math.random()*6,w:Math.random()*.2-.1,c:cols[Math.floor(Math.random()*6)]}));
+ let f=0;const step=()=>{x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.x+=Math.sin((f+p.r*10)/15)*1.5;p.r+=p.w;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<220)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height)};step()}
+/* ===================== JUMP ADVENTURE (platformer + escape) ===================== */
+const TS=45,ROWS=12,VW=960,VH=540,NEED=6;
+const CHARS=[{id:"astro",n:"نجمة",d:"رائدة الفضاء"},{id:"robo",n:"نور",d:"الروبوت الذكي"},{id:"alien",n:"كوكو",d:"الصديق الفضائي"}];
+let CH="astro";try{CH=localStorage.getItem("g4r3ch")||"astro"}catch(e){}
+const THEME={
+ space:{bg:"#0b1446",top:"#c9cde6",dirt:"#6d74a0",dot:"#575d88",brick:"#4f5aa8",brick2:"#3c4590",en:"meteor",enN:"النيازك"},
+ body:{bg:"#ffd3e4",top:"#ff7aa8",dirt:"#c2456f",dot:"#a8335a",brick:"#e05a8a",brick2:"#b83d6a",en:"virus",enN:"الفيروسات"},
+ food:{bg:"#8fd8ff",top:"#46d36a",dirt:"#a8672e",dot:"#8a5222",brick:"#e0913f",brick2:"#b86e25",en:"germ",enN:"البكتيريا الضارة"}
+};
+let J=null,jRaf=0;
+const K={l:0,r:0,j:0,jp:0};
+const cv=$("jcv"),cx=cv.getContext("2d");
+
+function buildLevel(){const L=150,g=Array.from({length:ROWS},()=>Array(L).fill("."));
+ for(let x=0;x<L;x++){g[10][x]="=";g[11][x]="="}
+ const gaps=[[22,24],[48,50],[78,81],[108,110]];
+ gaps.forEach(([a,b])=>{for(let x=a;x<=b;x++){g[10][x]=".";g[11][x]="."}});
+ [8,16,30,40,57,68,88,98,118,128].forEach(x=>g[6][x]="?");
+ [15,17,39,41,56,58,97,99,117,119].forEach(x=>g[6][x]="#");
+ [[64,2],[65,2],[92,1],[93,2],[102,1]].forEach(([x,h])=>{for(let i=0;i<h;i++)g[9-i][x]="#"});
+ for(let i=0;i<5;i++)for(let h=0;h<=i;h++)g[9-h][134+i]="#";
+ const coins=[];const C=(x,y)=>coins.push({x:x*TS+TS/2,y:y*TS+TS/2,t:0});
+ gaps.forEach(([a,b])=>{for(let x=a-1;x<=b+1;x++)C(x,7)});
+ [4,5,6,44,45,72,73,74,113,114].forEach(x=>C(x,8));
+ [15,16,17,39,40,41,97,98,99].forEach(x=>C(x,4));
+ for(let i=0;i<5;i++)C(134+i,8-i-1);
+ const enemies=[12,27,36,45,54,70,85,95,104,115,124,131].map(x=>({x:x*TS,y:9*TS+9,w:40,h:36,vx:-1.3,vy:0,dead:0}));
+ return {g,L,gaps,coins,enemies,door:{x:143*TS,y:8*TS-10,w:TS*1.5,h:2*TS+10}}}
+
+const solid=(tx,ty)=>{if(!J)return false;if(tx<0||tx>=J.lv.L)return true;if(ty<0||ty>=ROWS)return false;return "=#?UXS".includes(J.lv.g[ty][tx])};
+function moveCollide(o,dx,dy,onHead){
+ o.x+=dx;let hit=false;
+ let x0=Math.floor(o.x/TS),x1=Math.floor((o.x+o.w-.01)/TS),y0=Math.floor(o.y/TS),y1=Math.floor((o.y+o.h-.01)/TS);
+ for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++)if(solid(tx,ty)){if(dx>0)o.x=tx*TS-o.w;else if(dx<0)o.x=(tx+1)*TS;hit=true}
+ o.y+=dy;let land=false,head=null;
+ x0=Math.floor(o.x/TS);x1=Math.floor((o.x+o.w-.01)/TS);y0=Math.floor(o.y/TS);y1=Math.floor((o.y+o.h-.01)/TS);
+ for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++)if(solid(tx,ty)){
+  if(dy>0){o.y=ty*TS-o.h;land=true}else if(dy<0){o.y=(ty+1)*TS;const c=Math.abs((tx+.5)*TS-(o.x+o.w/2));if(!head||c<head.c)head={tx,ty,c}}
+  o.vy=0}
+ if(head&&onHead)onHead(head.tx,head.ty);
+ return {hit,land}}
+
+function startJump(){const w=S.world;J={w,th:THEME[w],lv:buildLevel(),p:{x:2*TS,y:8*TS,w:34,h:66,vx:0,vy:0,on:false,face:1,inv:0,anim:0,coy:0,buf:0},
+ cam:0,hearts:3,keys:0,score:0,got:0,max:0,pause:true,toast:null,parts:[],safe:{x:2*TS,y:8*TS},t:0,qpool:shuf(W[w].qs),qi:0,stars:Array.from({length:120},()=>[Math.random()*VW*3,Math.random()*VH*.75,Math.random()*2+1])};
+ $("jName").textContent=W[w].name;show("jump");sizeCv();showPick();cancelAnimationFrame(jRaf);let last=performance.now(),acc=0;
+ const loop=now=>{if(!$("jump").classList.contains("on"))return;acc+=Math.min(100,now-last);last=now;while(acc>=16.67){if(!J.pause)step();J.t++;acc-=16.67}draw();jRaf=requestAnimationFrame(loop)};jRaf=requestAnimationFrame(loop)}
+
+function sizeCv(){const wrap=$("jwrap"),r=Math.min(wrap.clientWidth,(innerHeight-(isFS()?80:120))*16/9);cv.style.width=r+"px";cv.style.height=r*9/16+"px";const d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r*d);cv.height=Math.round(r*9/16*d)}
+addEventListener("resize",()=>{if(J&&$("jump").classList.contains("on"))sizeCv()});
+const FSI=on=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round">${on?'<path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6"/>':'<path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/>'}</svg>`;
+const isFS=()=>!!(document.fullscreenElement||document.webkitFullscreenElement)||document.body.classList.contains("pfs");
+const fsUI=()=>{const on=isFS();document.querySelectorAll(".fsb").forEach(b=>{b.innerHTML=FSI(on);b.setAttribute("aria-label",on?"الخروج من ملء الشاشة":"ملء الشاشة")});$("fsHome").textContent=on?"الخروج من ملء الشاشة":"ملء الشاشة";if(J&&$("jump").classList.contains("on"))setTimeout(sizeCv,80)};
+const toggleFS=async()=>{SFX.tap();const d=document,el=d.documentElement;
+ if(d.fullscreenElement||d.webkitFullscreenElement){try{await (d.exitFullscreen||d.webkitExitFullscreen).call(d)}catch(e){}return fsUI()}
+ if(d.body.classList.contains("pfs")){d.body.classList.remove("pfs");return fsUI()}
+ try{const f=el.requestFullscreen||el.webkitRequestFullscreen;if(!f)throw 0;await f.call(el)}catch(e){d.body.classList.add("pfs");const n=$("fsNote");n.hidden=false;setTimeout(()=>n.hidden=true,6000)}fsUI()};
+document.querySelectorAll(".fsb,#fsHome").forEach(b=>b.onclick=toggleFS);
+document.addEventListener("fullscreenchange",fsUI);document.addEventListener("webkitfullscreenchange",fsUI);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("pfs")){document.body.classList.remove("pfs");fsUI()}});
+fsUI();
+
+const toast=(t,f=120)=>{J.toast={t,u:J.t+f}};
+const burst=(x,y,c,n=10)=>{for(let i=0;i<n;i++)J.parts.push({x,y,vx:(Math.random()-.5)*8,vy:-Math.random()*8-2,l:40,c})};
+
+function step(){const p=J.p,lv=J.lv;
+ const tgt=(K.r-K.l)*6.2;p.vx+=(tgt-p.vx)*(p.on?.28:.14);if(K.r!==K.l)p.face=K.r?1:-1;
+ if(K.jp){p.buf=7;K.jp=0}if(p.buf>0)p.buf--;
+ p.coy=p.on?7:Math.max(0,p.coy-1);
+ if(p.buf>0&&p.coy>0){p.vy=-19;p.on=false;p.coy=0;p.buf=0;tone(420,.08,"square",0,.06);tone(640,.1,"square",.05,.05)}
+ if(!K.j&&p.vy<-7)p.vy=-7;
+ p.vy=Math.min(18,p.vy+.9);
+ const r=moveCollide(p,p.vx,p.vy,hitBlock);p.on=r.land;if(r.hit)p.vx=0;
+ if(p.on){p.anim+=Math.abs(p.vx)*.08;const fx=Math.floor((p.x+2)/TS),fx2=Math.floor((p.x+p.w-2)/TS),fy=Math.floor((p.y+p.h+2)/TS);if(solid(fx,fy)&&solid(fx2,fy))J.safe={x:p.x,y:p.y}}
+ if(p.inv>0)p.inv--;
+ if(p.y>ROWS*TS+80){J.hearts--;tone(200,.3,"sawtooth",0,.1);if(J.hearts<=0)return reset();p.x=J.safe.x;p.y=J.safe.y-10;p.vx=p.vy=0;p.inv=70;toast("احذري الحفرة!")}
+ J.cam=Math.max(0,Math.min(lv.L*TS-VW,p.x-VW*.38));
+ lv.enemies.forEach(e=>{if(e.x<J.cam-200||e.x>J.cam+VW+200)return;
+  if(e.dead){e.dead++;return}
+  e.vy=Math.min(16,e.vy+.9);const rr=moveCollide(e,e.vx,e.vy);if(rr.hit)e.vx*=-1;
+  if(rr.land){const fx=Math.floor((e.vx<0?e.x-2:e.x+e.w+2)/TS),fy=Math.floor((e.y+e.h+4)/TS);if(!solid(fx,fy))e.vx*=-1}
+  if(e.y>ROWS*TS+100)e.dead=99;
+  if(p.x<e.x+e.w&&p.x+p.w>e.x&&p.y<e.y+e.h&&p.y+p.h>e.y){
+   if(p.vy>0&&p.y+p.h-e.y<24){e.dead=1;p.vy=-11;J.score+=50;burst(e.x+20,e.y+18,"#fff",8);tone(300,.1,"square",0,.08);tone(150,.12,"square",.06,.08)}
+   else if(!p.inv){J.hearts--;p.inv=90;p.vy=-9;p.vx=(p.x<e.x?-1:1)*7;tone(180,.3,"sawtooth",0,.12);if(J.hearts<=0)reset();else toast("اقفزي فوق "+J.th.enN+"!")}}});
+ lv.coins.forEach(c=>{if(c.t)return;if(Math.abs(p.x+p.w/2-c.x)<28&&Math.abs(p.y+p.h/2-c.y)<44){c.t=1;J.score+=10;S.coins++;tone(988,.06,"square",0,.05);tone(1318,.12,"square",.05,.05)}});
+ const d=lv.door;if(p.x<d.x+d.w&&p.x+p.w>d.x&&p.y<d.y+d.h&&p.y+p.h>d.y){if(J.keys>=NEED)return winJump();if(!J.toast||J.toast.u<J.t)toast(`تحتاجين ${NEED-J.keys} مفاتيح أخرى! اضربي صناديق ؟`,150)}
+ J.parts=J.parts.filter(q=>(q.x+=q.vx,q.y+=q.vy,q.vy+=.5,--q.l>0))}
+
+function reset(){J.hearts=3;const p=J.p;p.x=2*TS;p.y=8*TS;p.vx=p.vy=0;p.inv=90;J.safe={x:p.x,y:p.y};toast("لا بأس! حاولي من جديد، مفاتيحك محفوظة",180)}
+
+function hitBlock(tx,ty){const c=J.lv.g[ty][tx];tone(150,.06,"square",0,.07);if(c!=="?")return;J.lv.g[ty][tx]="U";J.bump={tx,ty,t:J.t};askQ(tx,ty)}
+
+function askQ(tx,ty){J.pause=true;K.l=K.r=K.j=0;const q=J.qpool[J.qi++%J.qpool.length],[qt,a,why]=q,tf=typeof a==="boolean";
+ const opts=tf?[["صح",a===true],["خطأ",a===false]]:shuf(a.map((o,i)=>[o,i===0]));const right=tf?(a?"صح":"خطأ"):a[0];
+ const tm=S.mode==="team"?S.teams[S.turn]:null;
+ $("jq").hidden=false;$("jq").innerHTML=`<div class="jqbox">${tm?`<div class="turn" style="background:${tm.c}">سؤال ${esc(tm.n)}</div>`:""}<div class="qbox"><span class="kind" style="background:${tf?'#ff8a3d':'#3d7bff'}">صندوق المفتاح · ${tf?"صح أم خطأ؟":"اختاري الإجابة"}</span><div class="q">${qt}</div></div>
+ <div class="answers ${tf?'tf':''}">${opts.map((o,i)=>`<button class="ans" data-c="${o[1]?1:0}">${tf?"":SH[i]}<span>${o[0]}</span></button>`).join("")}</div><div class="fb" id="jfb"><div class="t"><h3 id="jfbH"></h3><div id="jfbT"></div></div><button class="btn pk" id="jgo">تابعي اللعب</button></div></div>`;
+ const btns=[...$("jq").querySelectorAll(".ans")];let done=false;
+ btns.forEach(b=>b.onclick=()=>{if(done)return;done=true;const ok=b.dataset.c==="1";btns.forEach(x=>x.classList.add(x.dataset.c==="1"?"ok":"dim"));if(!ok){b.classList.remove("dim");b.classList.add("bad","shake")}
+  J.max++;if(ok){J.got++;J.keys++;J.score+=100;S.coins+=10;SFX.ok();burst((tx+.5)*TS,ty*TS,"#ffd23f",16);if(tm)tm.s+=100}else{SFX.bad();J.lv.g[ty][tx]="X";setTimeout(()=>{if(J&&J.lv.g[ty][tx]==="X")J.lv.g[ty][tx]="?"},5000)}
+  if(S.mode==="team")S.turn=(S.turn+1)%S.teams.length;
+  const fb=$("jfb");fb.className="fb on "+(ok?"good":"bad");$("jfbH").textContent=ok?`أحسنتِ! حصلتِ على مفتاح (${J.keys}/${NEED})`:"ليست هذه الإجابة، سيعود الصندوق بعد قليل";
+  $("jfbT").innerHTML=(ok?"":`الإجابة الصحيحة: <b>${right}</b><br>`)+why;$("jgo").focus()});
+ $("jgo").onclick=()=>{$("jq").hidden=true;J.pause=false;SFX.tap();if(J.keys===NEED)toast("فُتحت البوابة! اركضي إلى بوابة الهروب",200)}}
+
+function winJump(){J.pause=true;save();G={stage:"jump",got:J.got,max:J.max,score:J.score,hearts:3,i:1,tasks:[1]};setTimeout(endStage,300);SFX.win()}
+
+function showPick(){J.pause=true;const pk=$("jpick");pk.hidden=false;
+ pk.innerHTML=`<div class="jqbox pickbox"><h2>اختاري بطلتك</h2><div class="chars">${CHARS.map(c=>`<button class="char ${c.id===CH?"on":""}" data-c="${c.id}"><canvas width="160" height="180"></canvas><b>${c.n}</b><small>${c.d}</small></button>`).join("")}</div>
+ <ul class="how"><li>اركضي واقفزي بالأسهم ← → ومسافة، أو بأزرار الشاشة.</li><li>اضربي صناديق <b>؟</b> من الأسفل وأجيبي عن السؤال لتحصلي على <b>مفتاح</b>.</li><li>اجمعي <b>${NEED} مفاتيح</b> لتفتحي <b>بوابة الهروب</b> في نهاية المرحلة.</li><li>اقفزي فوق ${J.th.enN} لتتخلصي منها، واجمعي النجوم.</li></ul>
+ <button class="btn pk" id="jstart" style="font-size:28px;min-height:68px">انطلقي!</button></div>`;
+ pk.querySelectorAll(".char").forEach(b=>{const c=b.querySelector("canvas").getContext("2d");c.save();c.scale(2.2,2.2);drawHero(c,b.dataset.c,20,6,1,0,0);c.restore();b.onclick=()=>{CH=b.dataset.c;try{localStorage.setItem("g4r3ch",CH)}catch(e){}pk.querySelectorAll(".char").forEach(z=>z.classList.toggle("on",z===b));SFX.tap()}});
+ $("jstart").onclick=()=>{pk.hidden=true;J.pause=false;SFX.win();toast(`اجمعي ${NEED} مفاتيح من صناديق ؟`,200);cv.focus()}}
+
+/* ---------- drawing ---------- */
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)}
+function drawHero(c,id,x,y,face,anim,air){const lg=air?6:Math.sin(anim)*6;c.save();c.translate(x+17,y);c.scale(face,1);c.translate(-17,0);
+ c.lineWidth=2.5;c.strokeStyle="#1a1840";
+ if(id==="astro"){
+  c.fillStyle="#ff4fa3";rr(c,-6,30,12,22,4);c.fill();c.stroke();
+  c.fillStyle="#e9ecff";rr(c,6,52+(lg>0?-2:0),9,14,3);c.fill();c.stroke();rr(c,19,52+(lg<0?-2:0),9,14,3);c.fill();c.stroke();
+  c.fillStyle="#fff";rr(c,4,30,26,26,9);c.fill();c.stroke();c.fillStyle="#ff4fa3";c.fillRect(5,46,24,5);
+  c.fillStyle="#ffd23f";c.beginPath();c.arc(17,38,3.5,0,7);c.fill();
+  c.fillStyle="#fff";c.beginPath();c.arc(17,17,17,0,7);c.fill();c.stroke();
+  c.fillStyle="#bfe6ff";c.beginPath();c.arc(19,18,12.5,0,7);c.fill();
+  c.fillStyle="#f2c29a";c.beginPath();c.arc(19,20,9,0,7);c.fill();
+  c.fillStyle="#4a2a1a";c.beginPath();c.arc(19,14,9.5,Math.PI,0);c.fill();
+  c.fillStyle="#1a1840";c.beginPath();c.arc(16,20,1.8,0,7);c.arc(23,20,1.8,0,7);c.fill();
+  c.strokeStyle="#c0392b";c.lineWidth=1.6;c.beginPath();c.arc(19.5,23,3,.2,Math.PI-.2);c.stroke();
+  c.fillStyle="rgba(255,255,255,.7)";c.beginPath();c.ellipse(25,11,3,5,.5,0,7);c.fill();
+ }else if(id==="robo"){
+  c.strokeStyle="#1a1840";c.fillStyle="#c9d4ff";rr(c,7,52+(lg>0?-2:0),8,14,3);c.fill();c.stroke();rr(c,19,52+(lg<0?-2:0),8,14,3);c.fill();c.stroke();
+  c.fillStyle="#f2f5ff";rr(c,5,32,24,22,8);c.fill();c.stroke();c.fillStyle="#ffd23f";c.beginPath();c.arc(17,43,5,0,7);c.fill();
+  c.beginPath();c.moveTo(17,0);c.lineTo(17,6);c.stroke();c.fillStyle="#ff4fa3";c.beginPath();c.arc(17,0,4,0,7);c.fill();
+  c.fillStyle="#f2f5ff";rr(c,0,5,34,27,12);c.fill();c.stroke();c.fillStyle="#1a2266";rr(c,5,10,26,17,8);c.fill();
+  c.fillStyle="#7ff7ec";c.beginPath();c.ellipse(14,18,3,4,0,0,7);c.ellipse(24,18,3,4,0,0,7);c.fill();
+ }else{
+  c.fillStyle="#7b4fd6";rr(c,7,52+(lg>0?-2:0),8,14,4);c.fill();c.stroke();rr(c,19,52+(lg<0?-2:0),8,14,4);c.fill();c.stroke();
+  c.fillStyle="#a77bff";c.beginPath();c.ellipse(17,38,15,17,0,0,7);c.fill();c.stroke();
+  c.beginPath();c.moveTo(9,12);c.lineTo(4,0);c.moveTo(25,12);c.lineTo(30,0);c.stroke();c.fillStyle="#2ed47a";c.beginPath();c.arc(4,0,4,0,7);c.arc(30,0,4,0,7);c.fill();
+  c.fillStyle="#a77bff";c.beginPath();c.arc(17,20,15,0,7);c.fill();c.stroke();
+  c.fillStyle="#fff";c.beginPath();c.arc(12,19,6,0,7);c.arc(24,19,6,0,7);c.fill();c.fillStyle="#1a1840";c.beginPath();c.arc(14,20,3,0,7);c.arc(26,20,3,0,7);c.fill();
+  c.strokeStyle="#1a1840";c.lineWidth=1.8;c.beginPath();c.arc(19,26,4,.3,Math.PI-.3);c.stroke();
+  c.fillStyle="#ff9ed0";c.beginPath();c.arc(8,26,2.5,0,7);c.arc(29,26,2.5,0,7);c.fill();
+ }
+ c.restore()}
+
+function drawEnemy(c,e,type,t){const x=e.x-J.cam,y=e.y;c.save();
+ if(e.dead){c.globalAlpha=Math.max(0,1-e.dead/30);c.translate(x+20,y+36);c.scale(1.3,.3);c.translate(-20,-36)}else c.translate(x,y);
+ const bob=e.dead?0:Math.sin(t*.2+e.x)*2;c.lineWidth=2.5;c.strokeStyle="#1a1840";
+ if(type==="meteor"){c.fillStyle="#ff8a3d";c.beginPath();c.moveTo(e.vx>0?-4:44,14);c.lineTo(e.vx>0?-18:58,18+bob);c.lineTo(e.vx>0?-4:44,26);c.fill();
+  c.fillStyle="#9a8a7a";c.beginPath();c.arc(20,18+bob,18,0,7);c.fill();c.stroke();c.fillStyle="#7a6a5a";c.beginPath();c.arc(12,12+bob,4,0,7);c.arc(27,26+bob,3,0,7);c.fill()}
+ else if(type==="virus"){c.strokeStyle="#7a2fd0";c.lineWidth=4;for(let i=0;i<8;i++){const a=i*Math.PI/4+t*.03;c.beginPath();c.moveTo(20+Math.cos(a)*14,18+bob+Math.sin(a)*14);c.lineTo(20+Math.cos(a)*22,18+bob+Math.sin(a)*22);c.stroke();c.fillStyle="#ff4fa3";c.beginPath();c.arc(20+Math.cos(a)*23,18+bob+Math.sin(a)*23,3,0,7);c.fill()}
+  c.strokeStyle="#1a1840";c.lineWidth=2.5;c.fillStyle="#b56cff";c.beginPath();c.arc(20,18+bob,15,0,7);c.fill();c.stroke()}
+ else{c.fillStyle="#2ed47a";rr(c,0,6+bob,40,28,14);c.fill();c.stroke();c.strokeStyle="#1a8a4a";c.beginPath();c.moveTo(e.vx>0?0:40,20);c.quadraticCurveTo(e.vx>0?-10:50,10+Math.sin(t*.3)*6,e.vx>0?-16:56,22);c.stroke()}
+ c.fillStyle="#fff";c.beginPath();c.arc(14,16+bob,5,0,7);c.arc(27,16+bob,5,0,7);c.fill();c.fillStyle="#1a1840";const dx=e.vx>0?1.5:-1.5;c.beginPath();c.arc(14+dx,17+bob,2.5,0,7);c.arc(27+dx,17+bob,2.5,0,7);c.fill();
+ c.strokeStyle="#1a1840";c.lineWidth=2.5;c.beginPath();c.moveTo(9,9+bob);c.lineTo(18,12+bob);c.moveTo(32,9+bob);c.lineTo(23,12+bob);c.stroke();
+ c.restore()}
+
+function drawBg(c){const th=J.th,cam=J.cam,t=J.t;
+ if(J.w==="space"){c.fillStyle=th.bg;c.fillRect(0,0,VW,VH);J.stars.forEach(s=>{const x=((s[0]-cam*.15)%(VW*3)+VW*3)%(VW*3);if(x<VW){c.globalAlpha=.5+.5*Math.sin(t*.05+s[0]);c.fillStyle="#fff";c.fillRect(x,s[1],s[2],s[2])}});c.globalAlpha=1;
+  const pl=[[300,120,60,"#ff8a3d"],[900,90,34,"#19d3c5"],[1600,150,80,"#b56cff"],[2300,100,40,"#ffd23f"],[3000,130,70,"#3d7bff"]];pl.forEach(p=>{const x=p[0]-cam*.12;if(x>-120&&x<VW+120){c.fillStyle=p[3];c.beginPath();c.arc(x,p[1],p[2],0,7);c.fill();c.fillStyle="rgba(0,0,0,.18)";c.beginPath();c.arc(x+p[2]*.3,p[1]+p[2]*.2,p[2]*.8,0,7);c.fill()}});
+  const ex=1200-cam*.12;c.fillStyle="rgba(61,123,255,.25)";c.beginPath();c.arc(ex,560,260,0,7);c.fill()}
+ else if(J.w==="body"){c.fillStyle=th.bg;c.fillRect(0,0,VW,VH);for(let i=0;i<14;i++){const x=((i*260-cam*.3+t*.4)%(VW+300)+VW+300)%(VW+300)-150,y=60+((i*97)%300);c.fillStyle="rgba(232,52,78,.35)";c.beginPath();c.ellipse(x,y,34,22,i,0,7);c.fill();c.fillStyle="rgba(180,20,50,.25)";c.beginPath();c.ellipse(x,y,16,9,i,0,7);c.fill()}
+  c.strokeStyle="rgba(200,60,110,.25)";c.lineWidth=18;c.beginPath();for(let x=-50;x<VW+50;x+=20)c.lineTo(x,90+Math.sin((x+cam*.2)/90)*30);c.stroke()}
+ else{const g=c.createLinearGradient(0,0,0,VH);g.addColorStop(0,"#7cd0ff");g.addColorStop(1,"#d8f3ff");c.fillStyle=g;c.fillRect(0,0,VW,VH);c.fillStyle="#ffd23f";c.beginPath();c.arc(820,90,44,0,7);c.fill();
+  for(let i=0;i<8;i++){const x=((i*330-cam*.2)%(VW+400)+VW+400)%(VW+400)-200,y=60+(i*53)%140;c.fillStyle="#fff";c.beginPath();c.arc(x,y,26,0,7);c.arc(x+30,y-12,32,0,7);c.arc(x+62,y,24,0,7);c.fill()}
+  c.fillStyle="#7fdc8a";for(let i=0;i<10;i++){const x=((i*420-cam*.4)%(VW+600)+VW+600)%(VW+600)-300;c.beginPath();c.ellipse(x,450,220,120,0,Math.PI,0);c.fill()}}}
+
+function drawTiles(c){const th=J.th,g=J.lv.g,x0=Math.floor(J.cam/TS),x1=Math.min(J.lv.L-1,x0+Math.ceil(VW/TS)+1);
+ for(let ty=0;ty<ROWS;ty++)for(let tx=x0;tx<=x1;tx++){const ch=g[ty][tx];if(ch===".")continue;let x=tx*TS-J.cam,y=ty*TS;
+  if(J.bump&&J.bump.tx===tx&&J.bump.ty===ty&&J.t-J.bump.t<10)y-=Math.sin((J.t-J.bump.t)/10*Math.PI)*10;
+  if(ch==="="){c.fillStyle=th.dirt;c.fillRect(x,y,TS+1,TS+1);if(ty===10||g[ty-1][tx]==="."){c.fillStyle=th.top;c.fillRect(x,y,TS+1,12);c.fillStyle=th.dot;c.beginPath();c.arc(x+12,y+26,4,0,7);c.arc(x+32,y+36,3,0,7);c.fill()}}
+  else if(ch==="#"){c.fillStyle=th.brick;c.fillRect(x,y,TS,TS);c.strokeStyle=th.brick2;c.lineWidth=3;c.strokeRect(x+1.5,y+1.5,TS-3,TS-3);c.beginPath();c.moveTo(x,y+TS/2);c.lineTo(x+TS,y+TS/2);c.moveTo(x+TS/2,y);c.lineTo(x+TS/2,y+TS/2);c.moveTo(x+TS/4,y+TS/2);c.lineTo(x+TS/4,y+TS);c.stroke()}
+  else if(ch==="?"||ch==="U"||ch==="X"){const q=ch==="?";c.fillStyle=q?"#ffd23f":ch==="U"?"#b98a4a":"#9aa0b8";rr(c,x+1,y+1,TS-2,TS-2,8);c.fill();c.strokeStyle=q?"#c99a00":"#6a5030";c.lineWidth=3;c.stroke();
+   if(q){c.fillStyle="#7a4b00";c.font="800 32px 'Baloo Bhaijaan 2',sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("؟",x+TS/2,y+TS/2+2+Math.sin(J.t*.12)*2)}
+   else if(ch==="U"){c.fillStyle="#ffd23f";c.beginPath();c.arc(x+16,y+22,6,0,7);c.fill();c.fillRect(x+20,y+20,14,4);c.fillRect(x+28,y+20,4,9)}}}
+ // door
+ const d=J.lv.door,dx=d.x-J.cam;if(dx>-100&&dx<VW+100){const open=J.keys>=NEED;c.fillStyle="#2a1a50";rr(c,dx-8,d.y-8,d.w+16,d.h+8,[30,30,0,0]);c.fill();
+  c.fillStyle=open?"#7ff7ec":"#6a4a2a";rr(c,dx,d.y,d.w,d.h,[24,24,0,0]);c.fill();
+  if(open){c.globalAlpha=.4+.3*Math.sin(J.t*.15);c.fillStyle="#fff";rr(c,dx+8,d.y+8,d.w-16,d.h-8,[18,18,0,0]);c.fill();c.globalAlpha=1}
+  else{c.fillStyle="#ffd23f";c.beginPath();c.arc(dx+d.w/2,d.y+d.h/2,10,0,7);c.fill();c.fillStyle="#2a1a50";c.fillRect(dx+d.w/2-3,d.y+d.h/2,6,14)}
+  c.fillStyle="#fff";c.font="800 20px 'Baloo Bhaijaan 2',sans-serif";c.textAlign="center";c.fillText(open?"اخرجي!":"بوابة الهروب",dx+d.w/2,d.y-18)}}
+
+function drawHUD(c){c.direction="rtl";c.textAlign="right";c.textBaseline="middle";c.fillStyle="rgba(10,15,60,.65)";rr(c,VW-330,12,318,52,26);c.fill();
+ c.font="800 30px 'Baloo Bhaijaan 2',sans-serif";c.fillStyle="#ff4b5c";c.fillText("♥".repeat(J.hearts)+"♡".repeat(3-J.hearts),VW-28,40);
+ c.fillStyle="#ffd23f";c.fillText(`🔑 ${J.keys}/${NEED}`,VW-140,40);
+ c.fillStyle="rgba(10,15,60,.65)";rr(c,12,12,170,52,26);c.fill();c.textAlign="left";c.direction="ltr";c.fillStyle="#fff";c.fillText("★ "+J.score,30,40);
+ if(J.toast&&J.toast.u>J.t){c.direction="rtl";c.textAlign="center";c.font="800 28px 'Baloo Bhaijaan 2',sans-serif";const w=c.measureText(J.toast.t).width+50;c.fillStyle="rgba(255,79,163,.92)";rr(c,VW/2-w/2,80,w,54,27);c.fill();c.fillStyle="#fff";c.fillText(J.toast.t,VW/2,108)}}
+
+function draw(){if(!J)return;const s=cv.width/VW;cx.setTransform(s,0,0,s,0,0);drawBg(cx);drawTiles(cx);
+ const t=J.t;J.lv.coins.forEach(c=>{if(c.t)return;const x=c.x-J.cam;if(x<-30||x>VW+30)return;const w=Math.abs(Math.cos(t*.08+c.x))*12+2;cx.fillStyle="#ffd23f";cx.strokeStyle="#c99a00";cx.lineWidth=2.5;cx.beginPath();cx.ellipse(x,c.y,w,14,0,0,7);cx.fill();cx.stroke()});
+ J.lv.enemies.forEach(e=>{if(e.dead>30||e.x<J.cam-80||e.x>J.cam+VW+80)return;drawEnemy(cx,e,J.th.en,t)});
+ const p=J.p;if(!(p.inv&&Math.floor(p.inv/5)%2))drawHero(cx,CH,p.x-J.cam,p.y,p.face,p.anim,!p.on);
+ J.parts.forEach(q=>{cx.globalAlpha=q.l/40;cx.fillStyle=q.c;cx.fillRect(q.x-J.cam,q.y,7,7)});cx.globalAlpha=1;
+ drawHUD(cx)}
+
+/* ---------- input ---------- */
+document.addEventListener("keydown",e=>{if(!$("jump").classList.contains("on")||!J||J.pause)return;const k=e.code;
+ if(k==="ArrowLeft"||k==="KeyA")K.l=1;else if(k==="ArrowRight"||k==="KeyD")K.r=1;else if(k==="Space"||k==="ArrowUp"||k==="KeyW"){if(!K.j)K.jp=1;K.j=1}else return;e.preventDefault()});
+document.addEventListener("keyup",e=>{const k=e.code;if(k==="ArrowLeft"||k==="KeyA")K.l=0;if(k==="ArrowRight"||k==="KeyD")K.r=0;if(k==="Space"||k==="ArrowUp"||k==="KeyW")K.j=0});
+document.querySelectorAll("[data-k]").forEach(b=>{const k=b.dataset.k;const on=e=>{e.preventDefault();if(k==="j"){K.jp=1;K.j=1}else K[k]=1;b.classList.add("down")};const off=()=>{K[k]=0;b.classList.remove("down")};
+ b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);b.addEventListener("pointercancel",off);b.addEventListener("pointerleave",off)});
+$("jQuit").onclick=()=>{cancelAnimationFrame(jRaf);K.l=K.r=K.j=0;show("world")};
+$("jHelp").onclick=()=>{if(J&&$("jq").hidden)showPick()};
+
+}
+</script>
+</body>
+</html>
